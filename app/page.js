@@ -2153,7 +2153,7 @@ export default function StreetsOSApp() {
 
       <div className="container mx-auto px-4 py-8">
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7">
+          <TabsList className="grid w-full grid-cols-8 text-xs">
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
               <BarChart3 className="h-4 w-4" />
               Dashboard
@@ -2165,6 +2165,10 @@ export default function StreetsOSApp() {
             <TabsTrigger value="competitor-intel" className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               Competitor Intel
+            </TabsTrigger>
+            <TabsTrigger value="dj-discovery" className="flex items-center gap-2">
+              <Radio className="h-4 w-4" />
+              DJ Discovery
             </TabsTrigger>
             <TabsTrigger value="tracks" className="flex items-center gap-2">
               <PlayCircle className="h-4 w-4" />
