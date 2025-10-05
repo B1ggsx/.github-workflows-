@@ -1075,15 +1075,56 @@ export default function StreetsOSApp() {
 
   // Rest of the components remain the same (TracksPage, InstagramMappingPage, WinsPage, SetupPage)
   const TracksPage = () => {
+    const [activeTab, setActiveTab] = useState('overview');
     const [newTrack, setNewTrack] = useState({
       title: '',
+      artist: '',
+      genre: 'Hip-Hop',
+      release_date: '',
+      distribution_platform: 'distrokid',
       youtube_video_id: '',
-      is_focus: false
+      spotify_url: '',
+      apple_music_url: '',
+      isrc_code: '',
+      is_focus: false,
+      collaborators: '',
+      description: ''
     });
+    const [distributionPlatforms, setDistributionPlatforms] = useState(null);
+    const [selectedTrack, setSelectedTrack] = useState(null);
+    const [trackPerformance, setTrackPerformance] = useState(null);
+
+    useEffect(() => {
+      loadDistributionPlatforms();
+    }, []);
+
+    const loadDistributionPlatforms = async () => {
+      try {
+        const platforms = await apiCall('tracks/distribution-platforms');
+        setDistributionPlatforms(platforms);
+      } catch (error) {
+        addAlert('Failed to load distribution platforms', 'error');
+      }
+    };
+
+    const loadTrackPerformance = async (trackId) => {
+      try {
+        setLoadingState('trackPerformance', true);
+        const [performance, streaming] = await Promise.all([
+          apiCall(`tracks/platform-performance?track_id=${trackId}`),
+          apiCall(`tracks/streaming-platforms?track_id=${trackId}`)
+        ]);
+        setTrackPerformance({ performance, streaming });
+      } catch (error) {
+        addAlert('Failed to load track performance', 'error');
+      } finally {
+        setLoadingState('trackPerformance', false);
+      }
+    };
 
     const addTrack = async () => {
-      if (!newTrack.title) {
-        addAlert('Track title is required', 'error');
+      if (!newTrack.title || !newTrack.artist) {
+        addAlert('Track title and artist are required', 'error');
         return;
       }
 
@@ -1092,10 +1133,24 @@ export default function StreetsOSApp() {
         await apiCall('tracks', 'POST', {
           ...newTrack,
           id: crypto.randomUUID(),
-          release_id: crypto.randomUUID()
+          release_id: crypto.randomUUID(),
+          created_at: new Date().toISOString()
         });
         addAlert('Track added successfully', 'success');
-        setNewTrack({ title: '', youtube_video_id: '', is_focus: false });
+        setNewTrack({
+          title: '',
+          artist: '',
+          genre: 'Hip-Hop',
+          release_date: '',
+          distribution_platform: 'distrokid',
+          youtube_video_id: '',
+          spotify_url: '',
+          apple_music_url: '',
+          isrc_code: '',
+          is_focus: false,
+          collaborators: '',
+          description: ''
+        });
         const tracks = await apiCall('tracks');
         setData(prev => ({ ...prev, tracks }));
       } catch (error) {
@@ -1105,83 +1160,595 @@ export default function StreetsOSApp() {
       }
     };
 
+    const getDistributionPlatformInfo = (platformId) => {
+      return distributionPlatforms?.platforms?.find(p => p.id === platformId) || null;
+    };
+
     return (
       <div className="space-y-6">
+        {/* Track Management Tabs */}
         <Card>
           <CardHeader>
-            <CardTitle>Add New Track</CardTitle>
-            <CardDescription>Add a new track to monitor</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="title">Track Title</Label>
-              <Input
-                id="title"
-                value={newTrack.title}
-                onChange={(e) => setNewTrack(prev => ({ ...prev, title: e.target.value }))}
-                placeholder="Enter track title"
-              />
-            </div>
-            <div>
-              <Label htmlFor="youtube_id">YouTube Video ID</Label>
-              <Input
-                id="youtube_id"
-                value={newTrack.youtube_video_id}
-                onChange={(e) => setNewTrack(prev => ({ ...prev, youtube_video_id: e.target.value }))}
-                placeholder="e.g., gOzEtUZECYg"
-              />
-            </div>
-            <div className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                id="is_focus"
-                checked={newTrack.is_focus}
-                onChange={(e) => setNewTrack(prev => ({ ...prev, is_focus: e.target.checked }))}
-                className="rounded"
-              />
-              <Label htmlFor="is_focus">Focus Track</Label>
-            </div>
-            <Button onClick={addTrack} disabled={loading.addTrack}>
-              {loading.addTrack ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Add Track
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Existing Tracks</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-primary" />
+              🎵 Comprehensive Track Manager
+            </CardTitle>
+            <CardDescription>
+              Professional release and distribution management for independent artists
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            {data.tracks.length > 0 ? (
-              <div className="space-y-4">
-                {data.tracks.map(track => (
-                  <div key={track.id} className="border rounded-lg p-4">
-                    <div className="flex items-start justify-between">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+              <TabsList className="grid w-full grid-cols-5">
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="add-track">Add Track</TabsTrigger>
+                <TabsTrigger value="distribution">Distribution</TabsTrigger>
+                <TabsTrigger value="performance">Performance</TabsTrigger>
+                <TabsTrigger value="release-tools">Release Tools</TabsTrigger>
+              </TabsList>
+
+              {/* Overview Tab */}
+              <TabsContent value="overview" className="space-y-4">
+                {data.tracks.length > 0 ? (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {data.tracks.map(track => (
+                      <Card key={track.id} className={`cursor-pointer transition-all ${track.is_focus ? 'border-primary bg-primary/5' : ''}`}>
+                        <CardHeader>
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <CardTitle className="text-lg">{track.title}</CardTitle>
+                              <CardDescription>
+                                {track.artist || track.releases?.artists?.stage_name || 'Unknown Artist'}
+                              </CardDescription>
+                            </div>
+                            <div className="flex flex-col gap-2">
+                              {track.is_focus && <Badge className="bg-primary">Focus Track</Badge>}
+                              <Badge variant="outline">{track.genre || 'Unknown'}</Badge>
+                            </div>
+                          </div>
+                        </CardHeader>
+                        
+                        <CardContent className="space-y-3">
+                          {/* Platform Links */}
+                          <div className="flex flex-wrap gap-2">
+                            {track.spotify_url && (
+                              <Badge variant="outline" className="text-green-600">
+                                <Music className="h-3 w-3 mr-1" />
+                                Spotify
+                              </Badge>
+                            )}
+                            {track.apple_music_url && (
+                              <Badge variant="outline" className="text-gray-600">
+                                <Music className="h-3 w-3 mr-1" />
+                                Apple Music
+                              </Badge>
+                            )}
+                            {track.youtube_video_id && (
+                              <Badge variant="outline" className="text-red-600">
+                                <PlayCircle className="h-3 w-3 mr-1" />
+                                YouTube
+                              </Badge>
+                            )}
+                          </div>
+
+                          {/* Track Details */}
+                          <div className="grid grid-cols-2 gap-2 text-sm">
+                            {track.release_date && (
+                              <div>
+                                <span className="text-muted-foreground">Release:</span>
+                                <span className="ml-1">{new Date(track.release_date).toLocaleDateString()}</span>
+                              </div>
+                            )}
+                            {track.distribution_platform && (
+                              <div>
+                                <span className="text-muted-foreground">Platform:</span>
+                                <span className="ml-1 capitalize">{track.distribution_platform}</span>
+                              </div>
+                            )}
+                            {track.isrc_code && (
+                              <div>
+                                <span className="text-muted-foreground">ISRC:</span>
+                                <span className="ml-1 font-mono text-xs">{track.isrc_code}</span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex items-center justify-between pt-2 border-t">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setSelectedTrack(track);
+                                loadTrackPerformance(track.id);
+                                setActiveTab('performance');
+                              }}
+                            >
+                              📊 View Analytics
+                            </Button>
+                            <Button size="sm" variant="ghost">
+                              ⚙️ Manage
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12">
+                    <Music className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+                    <h3 className="text-lg font-medium mb-2">No tracks yet</h3>
+                    <p className="text-muted-foreground mb-4">Add your first track to start managing your releases</p>
+                    <Button onClick={() => setActiveTab('add-track')}>
+                      Add Your First Track
+                    </Button>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Add Track Tab */}
+              <TabsContent value="add-track" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Add New Track</CardTitle>
+                    <CardDescription>Complete track information for professional release management</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <h3 className="font-semibold">{track.title}</h3>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          Release: {track.releases?.title || 'Unknown'}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          Artist: {track.releases?.artists?.stage_name || 'Unknown'}
-                        </p>
-                        {track.youtube_video_id && (
-                          <p className="text-sm text-blue-600 mt-2">
-                            YouTube: {track.youtube_video_id}
-                          </p>
-                        )}
+                        <Label htmlFor="title">Track Title *</Label>
+                        <Input
+                          id="title"
+                          value={newTrack.title}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, title: e.target.value }))}
+                          placeholder="Enter track title"
+                        />
                       </div>
-                      <div className="flex flex-col gap-2">
-                        {track.is_focus && <Badge>Focus Track</Badge>}
+                      <div>
+                        <Label htmlFor="artist">Artist Name *</Label>
+                        <Input
+                          id="artist"
+                          value={newTrack.artist}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, artist: e.target.value }))}
+                          placeholder="Artist or band name"
+                        />
                       </div>
                     </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label htmlFor="genre">Genre</Label>
+                        <Select value={newTrack.genre} onValueChange={(value) => setNewTrack(prev => ({ ...prev, genre: value }))}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Hip-Hop">Hip-Hop</SelectItem>
+                            <SelectItem value="Pop">Pop</SelectItem>
+                            <SelectItem value="R&B">R&B</SelectItem>
+                            <SelectItem value="Electronic">Electronic</SelectItem>
+                            <SelectItem value="Rock">Rock</SelectItem>
+                            <SelectItem value="Country">Country</SelectItem>
+                            <SelectItem value="Jazz">Jazz</SelectItem>
+                            <SelectItem value="Alternative">Alternative</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="release_date">Release Date</Label>
+                        <Input
+                          id="release_date"
+                          type="date"
+                          value={newTrack.release_date}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, release_date: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="distribution_platform">Distribution Platform</Label>
+                        <Select value={newTrack.distribution_platform} onValueChange={(value) => setNewTrack(prev => ({ ...prev, distribution_platform: value }))}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="distrokid">DistroKid</SelectItem>
+                            <SelectItem value="cdbaby">CD Baby</SelectItem>
+                            <SelectItem value="tunecore">TuneCore</SelectItem>
+                            <SelectItem value="landr">LANDR</SelectItem>
+                            <SelectItem value="amuse">Amuse</SelectItem>
+                            <SelectItem value="stem">Stem</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="spotify_url">Spotify URL</Label>
+                        <Input
+                          id="spotify_url"
+                          value={newTrack.spotify_url}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, spotify_url: e.target.value }))}
+                          placeholder="https://open.spotify.com/track/..."
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="apple_music_url">Apple Music URL</Label>
+                        <Input
+                          id="apple_music_url"
+                          value={newTrack.apple_music_url}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, apple_music_url: e.target.value }))}
+                          placeholder="https://music.apple.com/..."
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="youtube_video_id">YouTube Video ID</Label>
+                        <Input
+                          id="youtube_video_id"
+                          value={newTrack.youtube_video_id}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, youtube_video_id: e.target.value }))}
+                          placeholder="e.g., gOzEtUZECYg"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="isrc_code">ISRC Code</Label>
+                        <Input
+                          id="isrc_code"
+                          value={newTrack.isrc_code}
+                          onChange={(e) => setNewTrack(prev => ({ ...prev, isrc_code: e.target.value }))}
+                          placeholder="e.g., USRC17607839"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="collaborators">Collaborators</Label>
+                      <Input
+                        id="collaborators"
+                        value={newTrack.collaborators}
+                        onChange={(e) => setNewTrack(prev => ({ ...prev, collaborators: e.target.value }))}
+                        placeholder="Producer, Featured Artist, etc."
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="description">Track Description</Label>
+                      <Textarea
+                        id="description"
+                        value={newTrack.description}
+                        onChange={(e) => setNewTrack(prev => ({ ...prev, description: e.target.value }))}
+                        placeholder="Brief description for press kits and submissions..."
+                        rows={3}
+                      />
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id="is_focus"
+                        checked={newTrack.is_focus}
+                        onChange={(e) => setNewTrack(prev => ({ ...prev, is_focus: e.target.checked }))}
+                        className="rounded"
+                      />
+                      <Label htmlFor="is_focus">Focus Track (prioritize in analytics)</Label>
+                    </div>
+
+                    <Button onClick={addTrack} disabled={loading.addTrack} className="w-full">
+                      {loading.addTrack ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Music className="h-4 w-4 mr-2" />}
+                      Add Track to Catalog
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Distribution Platform Info */}
+                {distributionPlatforms && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Selected Distribution Platform</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {(() => {
+                        const platform = getDistributionPlatformInfo(newTrack.distribution_platform);
+                        if (!platform) return null;
+                        
+                        return (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                              <h4 className="font-medium text-lg">{platform.name}</h4>
+                              <p className="text-primary font-medium">{platform.pricing}</p>
+                              <p className="text-sm text-muted-foreground mt-2">
+                                {platform.supported_platforms}+ platforms • {platform.payout_frequency} payouts
+                              </p>
+                            </div>
+                            <div>
+                              <h5 className="font-medium mb-2">Key Features:</h5>
+                              <ul className="text-sm space-y-1">
+                                {platform.features.slice(0, 3).map((feature, i) => (
+                                  <li key={i} className="flex items-center gap-2">
+                                    <CheckCircle className="h-3 w-3 text-green-500" />
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </CardContent>
+                  </Card>
+                )}
+              </TabsContent>
+
+              {/* Distribution Tab */}
+              <TabsContent value="distribution" className="space-y-4">
+                {distributionPlatforms && (
+                  <div className="space-y-4">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Choose Your Distribution Platform</CardTitle>
+                        <CardDescription>Compare platforms and find the best fit for your needs</CardDescription>
+                      </CardHeader>
+                    </Card>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                      {distributionPlatforms.platforms.map(platform => (
+                        <Card key={platform.id} className={`cursor-pointer transition-all hover:border-primary ${newTrack.distribution_platform === platform.id ? 'border-primary bg-primary/5' : ''}`}>
+                          <CardHeader>
+                            <div className="flex items-start justify-between">
+                              <div>
+                                <CardTitle className="flex items-center gap-2">
+                                  {platform.name}
+                                  {platform.beginner_friendly && <Badge variant="outline" className="text-green-600">Beginner Friendly</Badge>}
+                                </CardTitle>
+                                <CardDescription className="text-lg font-medium text-primary">
+                                  {platform.pricing}
+                                </CardDescription>
+                              </div>
+                              <Badge variant="secondary">{platform.popularity}% Popular</Badge>
+                            </div>
+                          </CardHeader>
+                          
+                          <CardContent className="space-y-4">
+                            <div>
+                              <p className="text-sm text-muted-foreground mb-2">
+                                {platform.supported_platforms}+ platforms • {platform.payout_frequency} payouts
+                              </p>
+                            </div>
+
+                            <div>
+                              <h5 className="font-medium mb-2">Features:</h5>
+                              <ul className="text-sm space-y-1">
+                                {platform.features.map((feature, i) => (
+                                  <li key={i} className="flex items-center gap-2">
+                                    <CheckCircle className="h-3 w-3 text-green-500" />
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {platform.pro_features.length > 0 && (
+                              <div>
+                                <h5 className="font-medium mb-2">Pro Features:</h5>
+                                <ul className="text-sm space-y-1">
+                                  {platform.pro_features.slice(0, 2).map((feature, i) => (
+                                    <li key={i} className="flex items-center gap-2">
+                                      <Star className="h-3 w-3 text-yellow-500" />
+                                      {feature}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            <Button 
+                              variant={newTrack.distribution_platform === platform.id ? "default" : "outline"}
+                              className="w-full"
+                              onClick={() => setNewTrack(prev => ({ ...prev, distribution_platform: platform.id }))}
+                            >
+                              {newTrack.distribution_platform === platform.id ? 'Selected' : 'Select Platform'}
+                            </Button>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    {/* Recommendations */}
+                    <Card className="border-blue-200 bg-blue-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <Brain className="h-5 w-5 text-blue-600" />
+                          AI Recommendations
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <h5 className="font-medium mb-1">🎯 For Beginners:</h5>
+                            <p>{distributionPlatforms.recommendations.beginner} - Easiest to use</p>
+                          </div>
+                          <div>
+                            <h5 className="font-medium mb-1">💼 For Professionals:</h5>
+                            <p>{distributionPlatforms.recommendations.professional} - Advanced features</p>
+                          </div>
+                          <div>
+                            <h5 className="font-medium mb-1">🤝 For Collaboration:</h5>
+                            <p>{distributionPlatforms.recommendations.collaborative} - Split payments</p>
+                          </div>
+                          <div>
+                            <h5 className="font-medium mb-1">💰 Budget Option:</h5>
+                            <p>{distributionPlatforms.recommendations.budget} - Free tier available</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-muted-foreground text-center py-8">No tracks yet. Add your first track above!</p>
-            )}
+                )}
+              </TabsContent>
+
+              {/* Performance Tab */}
+              <TabsContent value="performance" className="space-y-4">
+                {selectedTrack ? (
+                  <div className="space-y-4">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Performance Analytics: {selectedTrack.title}</CardTitle>
+                        <CardDescription>Cross-platform streaming and revenue data</CardDescription>
+                      </CardHeader>
+                    </Card>
+
+                    {loading.trackPerformance ? (
+                      <Card>
+                        <CardContent className="flex items-center justify-center py-12">
+                          <Loader2 className="h-8 w-8 animate-spin mr-2" />
+                          Loading performance data...
+                        </CardContent>
+                      </Card>
+                    ) : trackPerformance ? (
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        {/* Performance Summary */}
+                        <Card>
+                          <CardHeader>
+                            <CardTitle>Performance Summary</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="text-center p-3 bg-blue-50 rounded">
+                                <div className="text-2xl font-bold text-blue-600">
+                                  {trackPerformance.streaming.summary.total_streams.toLocaleString()}
+                                </div>
+                                <p className="text-sm text-muted-foreground">Total Streams</p>
+                              </div>
+                              <div className="text-center p-3 bg-green-50 rounded">
+                                <div className="text-2xl font-bold text-green-600">
+                                  ${trackPerformance.streaming.summary.total_revenue}
+                                </div>
+                                <p className="text-sm text-muted-foreground">Total Revenue</p>
+                              </div>
+                              <div className="text-center p-3 bg-purple-50 rounded">
+                                <div className="text-lg font-bold text-purple-600">
+                                  {trackPerformance.streaming.summary.best_performer}
+                                </div>
+                                <p className="text-sm text-muted-foreground">Best Platform</p>
+                              </div>
+                              <div className="text-center p-3 bg-orange-50 rounded">
+                                <div className="text-lg font-bold text-orange-600">
+                                  {trackPerformance.streaming.summary.fastest_growing}
+                                </div>
+                                <p className="text-sm text-muted-foreground">Fastest Growing</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        {/* Platform Breakdown */}
+                        <Card>
+                          <CardHeader>
+                            <CardTitle>Platform Performance</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-3">
+                              {trackPerformance.streaming.platforms.map(platform => (
+                                <div key={platform.id} className="flex items-center justify-between p-3 border rounded">
+                                  <div className="flex items-center gap-3">
+                                    <Music className="h-4 w-4" />
+                                    <div>
+                                      <h5 className="font-medium">{platform.name}</h5>
+                                      <p className="text-sm text-muted-foreground">{platform.streams.toLocaleString()} streams</p>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="font-medium">${platform.revenue}</p>
+                                    <Badge variant={platform.growth > 0 ? "default" : "secondary"} className="text-xs">
+                                      {platform.growth > 0 ? '+' : ''}{platform.growth}%
+                                    </Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : (
+                  <Card>
+                    <CardContent className="text-center py-12">
+                      <BarChart3 className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+                      <h3 className="text-lg font-medium mb-2">Select a track to view performance</h3>
+                      <p className="text-muted-foreground">Go to Overview tab and click "View Analytics" on any track</p>
+                    </CardContent>
+                  </Card>
+                )}
+              </TabsContent>
+
+              {/* Release Tools Tab */}
+              <TabsContent value="release-tools" className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Calendar className="h-5 w-5" />
+                        Release Checklist Generator
+                      </CardTitle>
+                      <CardDescription>AI-powered release planning and task management</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Get a comprehensive checklist for your next release, including pre-release, launch, and post-release tasks.
+                      </p>
+                      <Button variant="outline" className="w-full">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Generate Release Plan
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Zap className="h-5 w-5" />
+                        AI Track Optimization
+                      </CardTitle>
+                      <CardDescription>Get personalized recommendations to boost performance</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        AI analyzes your track performance and provides specific strategies to increase streams and revenue.
+                      </p>
+                      <Button variant="outline" className="w-full">
+                        <Brain className="h-4 w-4 mr-2" />
+                        Get Optimization Tips
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Professional Tools</CardTitle>
+                    <CardDescription>Advanced features for serious artists</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <Button variant="outline" className="h-20 flex flex-col items-center justify-center">
+                        <Mail className="h-6 w-6 mb-2" />
+                        <span className="text-sm">Generate Press Kit</span>
+                      </Button>
+                      <Button variant="outline" className="h-20 flex flex-col items-center justify-center">
+                        <Download className="h-6 w-6 mb-2" />
+                        <span className="text-sm">Export Metadata</span>
+                      </Button>
+                      <Button variant="outline" className="h-20 flex flex-col items-center justify-center">
+                        <Building className="h-6 w-6 mb-2" />
+                        <span className="text-sm">Rights Management</span>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
       </div>
