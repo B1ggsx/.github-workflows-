@@ -152,6 +152,68 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'spotify/mock':
+        {
+          // Mock Spotify data for demo purposes
+          const mockSpotifyData = {
+            monthly_listeners: 15420,
+            streams_28d: 45680,
+            saves_28d: 892,
+            playlist_adds_28d: 234,
+            top_tracks: [
+              { name: "Track 1", streams: 12340, saves: 234 },
+              { name: "Track 2", streams: 9876, saves: 189 },
+              { name: "Track 3", streams: 7654, saves: 156 }
+            ],
+            growth: {
+              monthly_listeners: 12.5,
+              streams: 8.3,
+              saves: 15.7
+            }
+          };
+          return NextResponse.json(mockSpotifyData);
+        }
+
+      case 'analytics/summary':
+        {
+          // Get comprehensive analytics summary
+          try {
+            const [todayData, totalsData, spotifyData] = await Promise.all([
+              callSupabase(`daily_metrics?metric_date=eq.${new Date().toISOString().split('T')[0]}&source=in.(youtube,instagram)`).then(r => r.json()),
+              callSupabase('v_kpis_rolling_28').then(r => r.json()),
+              // Mock Spotify data - replace with actual API call when available
+              Promise.resolve({
+                monthly_listeners: 15420,
+                streams_28d: 45680,
+                growth: { monthly_listeners: 12.5 }
+              })
+            ]);
+
+            const youtube = todayData.find(d => d.source === 'youtube');
+            const instagram = todayData.find(d => d.source === 'instagram');
+
+            const summary = {
+              today: {
+                youtube_views: youtube?.metric?.views || 0,
+                instagram_views: instagram?.metric?.views || 0,
+                total_social_views: (youtube?.metric?.views || 0) + (instagram?.metric?.views || 0)
+              },
+              spotify: {
+                monthly_listeners: spotifyData.monthly_listeners,
+                streams_28d: spotifyData.streams_28d,
+                growth_rate: spotifyData.growth?.monthly_listeners || 0
+              },
+              totals: totalsData,
+              performance_score: calculatePerformanceScore(todayData, spotifyData),
+              recommendations: generateRecommendations(todayData, spotifyData)
+            };
+
+            return NextResponse.json(summary);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
