@@ -86,7 +86,8 @@ export default function StreetsOSApp() {
     geoData: null,
     revenueData: null,
     engagementScore: null,
-    performancePrediction: null
+    performancePrediction: null,
+    nextActions: null
   });
   const [alerts, setAlerts] = useState([]);
   const [timeRange, setTimeRange] = useState('7days');
