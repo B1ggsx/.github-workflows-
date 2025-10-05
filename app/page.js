@@ -40,7 +40,6 @@ import {
   Sparkles,
   MapPin,
   MessageCircle,
-  TrendingUpIcon,
   Users2,
   Shield,
   Eye,
