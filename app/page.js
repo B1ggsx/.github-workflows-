@@ -620,6 +620,291 @@ export default function StreetsOSApp() {
         </Card>
       </div>
 
+      {/* Game-Changing Features Section */}
+      <div className="space-y-6">
+        <div className="flex items-center gap-2 mb-4">
+          <Sparkles className="h-6 w-6 text-primary" />
+          <h2 className="text-2xl font-bold">AI-Powered Insights</h2>
+        </div>
+
+        {/* AI Music Insights & Fan Engagement */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="h-5 w-5 text-purple-500" />
+                AI Music Insights
+              </CardTitle>
+              <CardDescription>AI analysis of your track potential</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.aiInsights ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">Commercial Potential</span>
+                    <div className="flex items-center gap-2">
+                      <div className="text-2xl font-bold text-primary">{data.aiInsights.insights.commercial_potential}/10</div>
+                      <Star className="h-4 w-4 text-yellow-500" />
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">Target Audience:</p>
+                    <p className="text-sm">{data.aiInsights.insights.target_audience}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">AI Recommendations:</p>
+                    <ul className="text-sm space-y-1">
+                      {data.aiInsights.insights.promotion_strategy?.slice(0, 2).map((tip, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <Zap className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                          {tip}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    AI Confidence: {data.aiInsights.insights.ai_confidence}%
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Generating AI insights...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Heart className="h-5 w-5 text-red-500" />
+                Fan Sentiment
+              </CardTitle>
+              <CardDescription>How your fans are feeling</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.fanSentiment ? (
+                <div className="space-y-4">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold mb-1">
+                      {data.fanSentiment.fan_mood}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Overall Fan Mood</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Positive</span>
+                      <div className="flex-1 bg-gray-200 rounded-full h-2 mx-3">
+                        <div 
+                          className="bg-green-500 h-2 rounded-full" 
+                          style={{ width: `${(data.fanSentiment.sentiment_distribution.positive / data.fanSentiment.total_comments) * 100}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm font-medium">{data.fanSentiment.sentiment_distribution.positive}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Neutral</span>
+                      <div className="flex-1 bg-gray-200 rounded-full h-2 mx-3">
+                        <div 
+                          className="bg-yellow-500 h-2 rounded-full" 
+                          style={{ width: `${(data.fanSentiment.sentiment_distribution.neutral / data.fanSentiment.total_comments) * 100}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm font-medium">{data.fanSentiment.sentiment_distribution.neutral}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Negative</span>
+                      <div className="flex-1 bg-gray-200 rounded-full h-2 mx-3">
+                        <div 
+                          className="bg-red-500 h-2 rounded-full" 
+                          style={{ width: `${(data.fanSentiment.sentiment_distribution.negative / data.fanSentiment.total_comments) * 100}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm font-medium">{data.fanSentiment.sentiment_distribution.negative}</span>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <Badge variant={data.fanSentiment.engagement_quality === 'High Quality' ? 'default' : 'secondary'}>
+                      {data.fanSentiment.engagement_quality}
+                    </Badge>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Analyzing fan sentiment...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <DollarSign className="h-5 w-5 text-green-500" />
+                Revenue Tracker
+              </CardTitle>
+              <CardDescription>Estimated earnings from your content</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.revenueData ? (
+                <div className="space-y-4">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-green-600">
+                      ${data.revenueData.current_revenue.total}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Current Period</p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm flex items-center gap-1">
+                        <PlayCircle className="h-3 w-3 text-red-500" />
+                        YouTube
+                      </span>
+                      <span className="text-sm font-medium">${data.revenueData.current_revenue.youtube}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm flex items-center gap-1">
+                        <Instagram className="h-3 w-3 text-purple-500" />
+                        Instagram
+                      </span>
+                      <span className="text-sm font-medium">${data.revenueData.current_revenue.instagram}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm flex items-center gap-1">
+                        <Music className="h-3 w-3 text-green-500" />
+                        Spotify
+                      </span>
+                      <span className="text-sm font-medium">${data.revenueData.current_revenue.spotify}</span>
+                    </div>
+                  </div>
+                  <div className="pt-2 border-t">
+                    <div className="flex justify-between text-sm">
+                      <span>Monthly Projection:</span>
+                      <span className="font-bold">${data.revenueData.projections.monthly}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Calculating revenue...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Fan Engagement Score & Geographic Data */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <TrendingUpIcon className="h-5 w-5 text-blue-500" />
+                Fan Engagement Score
+              </CardTitle>
+              <CardDescription>Comprehensive engagement analysis</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.engagementScore ? (
+                <div className="space-y-4">
+                  <div className="text-center">
+                    <div className="text-4xl font-bold text-primary mb-2">
+                      {data.engagementScore.overall_score}
+                    </div>
+                    <Badge className={`text-lg ${
+                      data.engagementScore.grade.includes('A') ? 'bg-green-500' :
+                      data.engagementScore.grade.includes('B') ? 'bg-blue-500' : 'bg-yellow-500'
+                    }`}>
+                      Grade: {data.engagementScore.grade}
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-3 bg-muted rounded-lg">
+                      <div className="font-bold">{data.engagementScore.breakdown.fan_sentiment}</div>
+                      <div className="text-xs text-muted-foreground">Fan Sentiment</div>
+                    </div>
+                    <div className="text-center p-3 bg-muted rounded-lg">
+                      <div className="font-bold">{data.engagementScore.breakdown.viral_potential}</div>
+                      <div className="text-xs text-muted-foreground">Viral Potential</div>
+                    </div>
+                    <div className="text-center p-3 bg-muted rounded-lg">
+                      <div className="font-bold">{data.engagementScore.breakdown.fan_loyalty}</div>
+                      <div className="text-xs text-muted-foreground">Fan Loyalty</div>
+                    </div>
+                    <div className="text-center p-3 bg-muted rounded-lg">
+                      <div className="font-bold">{data.engagementScore.breakdown.social_buzz}</div>
+                      <div className="text-xs text-muted-foreground">Social Buzz</div>
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <Badge variant="outline">{data.engagementScore.trending_status}</Badge>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Computing engagement score...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Globe className="h-5 w-5 text-blue-500" />
+                Global Fan Base
+              </CardTitle>
+              <CardDescription>Where your fans are listening from</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.geoData ? (
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm mb-3">Top Countries</h4>
+                    {data.geoData.top_countries.slice(0, 5).map((country, i) => (
+                      <div key={i} className="flex justify-between items-center">
+                        <span className="text-sm flex items-center gap-2">
+                          <MapPin className="h-3 w-3" />
+                          {country.country}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div 
+                              className="bg-primary h-2 rounded-full" 
+                              style={{ width: `${country.percentage * 2}%` }}
+                            ></div>
+                          </div>
+                          <span className="text-sm font-medium w-12 text-right">{country.percentage}%</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="pt-3 border-t">
+                    <h4 className="font-medium text-sm mb-2">Growth Regions</h4>
+                    {data.geoData.growth_regions.slice(0, 3).map((region, i) => (
+                      <div key={i} className="flex justify-between items-center text-sm">
+                        <span>{region.region}</span>
+                        <Badge variant="outline" className="text-green-600">
+                          {region.growth_rate}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Loading fan locations...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
       {/* Tracks Overview */}
       <Card>
         <CardHeader>
