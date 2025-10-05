@@ -343,7 +343,7 @@ export default function StreetsOSApp() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `streets-os-analytics-${format(new Date(), 'yyyy-MM-dd')}.csv`;
+      link.download = `go-platinum-with-me-analytics-${format(new Date(), 'yyyy-MM-dd')}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
