@@ -1807,7 +1807,7 @@ export async function GET(request, { params }) {
             const youtube = todayData.find(d => d.source === 'youtube');
             const instagram = todayData.find(d => d.source === 'instagram');
             
-            const digest = `🎵 Streets OS Daily Update\n\n` +
+            const digest = `🎵 Go Platinum With Me Daily Update\n\n` +
               `📺 YouTube Today: ${youtube?.metric?.views || 'No data'} views\n` +
               `📱 Instagram Today: ${instagram?.metric?.views || 'No data'} views\n` +
               `\nGenerated at ${new Date().toLocaleString()}`;
