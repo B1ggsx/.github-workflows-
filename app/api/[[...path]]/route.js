@@ -1152,6 +1152,52 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'dj-discovery/search':
+        {
+          // DJ/Radio Discovery Engine
+          const { genre, location, radius, subscription_tier } = request.nextUrl.searchParams;
+          
+          try {
+            const djResults = await discoverDJs(
+              genre || 'Hip-Hop',
+              location || 'Los Angeles, CA',
+              parseInt(radius) || 25,
+              subscription_tier || 'basic'
+            );
+            return NextResponse.json(djResults);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'dj-discovery/subscription-tiers':
+        {
+          // Get subscription tier information
+          const tiers = getSubscriptionTiers();
+          return NextResponse.json(tiers);
+        }
+
+      case 'dj-discovery/contact-limits':
+        {
+          // Get current contact usage for user's tier
+          const { subscription_tier } = request.nextUrl.searchParams;
+          const limits = getContactLimits(subscription_tier || 'basic');
+          return NextResponse.json(limits);
+        }
+
+      case 'dj-discovery/outreach-templates':
+        {
+          // Get AI-generated outreach email templates
+          const { genre, dj_type } = request.nextUrl.searchParams;
+          
+          try {
+            const templates = await generateOutreachTemplates(genre, dj_type);
+            return NextResponse.json(templates);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
