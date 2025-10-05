@@ -31,7 +31,16 @@ import {
   Target,
   Zap,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  Brain,
+  Heart,
+  Globe,
+  DollarSign,
+  Star,
+  Sparkles,
+  MapPin,
+  MessageCircle,
+  TrendingUpIcon
 } from 'lucide-react';
 import {
   Chart as ChartJS,
