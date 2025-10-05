@@ -94,7 +94,11 @@ export default function StreetsOSApp() {
     nextActions: null,
     competitorIntel: null,
     marketPositioning: null,
-    opportunityAlerts: null
+    opportunityAlerts: null,
+    djDiscovery: null,
+    subscriptionTiers: null,
+    outreachTemplates: null,
+    contactLimits: null
   });
   const [alerts, setAlerts] = useState([]);
   const [timeRange, setTimeRange] = useState('7days');
