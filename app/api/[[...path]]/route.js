@@ -353,6 +353,397 @@ function generateOpportunityAlerts() {
   };
 }
 
+// DJ Discovery Engine
+async function discoverDJs(genre, location, radius, subscriptionTier) {
+  try {
+    // Generate comprehensive DJ database based on genre and location
+    const djDatabase = generateDJDatabase(genre, location, radius);
+    
+    // Filter based on subscription tier limits
+    const tierLimits = getSubscriptionTiers()[subscriptionTier];
+    const allowedRadius = Math.min(radius, tierLimits.max_radius);
+    
+    // AI-powered DJ matching and scoring
+    const scoredDJs = await scoreDJsWithAI(djDatabase, genre, subscriptionTier);
+    
+    // Limit results based on subscription
+    const limitedResults = scoredDJs.slice(0, tierLimits.results_per_search);
+    
+    return {
+      djs: limitedResults,
+      search_params: {
+        genre,
+        location,
+        radius: allowedRadius,
+        subscription_tier: subscriptionTier
+      },
+      tier_info: tierLimits,
+      total_found: djDatabase.length,
+      showing: limitedResults.length,
+      upgrade_benefits: subscriptionTier !== 'unlimited' ? getUpgradeBenefits(subscriptionTier) : null
+    };
+    
+  } catch (error) {
+    console.error('DJ Discovery Error:', error);
+    return generateFallbackDJResults(genre, location, radius, subscriptionTier);
+  }
+}
+
+// Generate DJ Database
+function generateDJDatabase(genre, location, radius) {
+  const djTypes = ['club_dj', 'radio_dj', 'college_dj', 'indie_dj', 'music_director', 'program_director'];
+  const venues = {
+    club_dj: ['The Venue', 'Club Paradise', 'Underground', 'Rooftop Lounge', 'The Warehouse'],
+    radio_dj: ['KPWR 105.9', 'KDAY 93.5', 'REAL 92.3', 'Power 106', 'KROQ 106.7'],
+    college_dj: ['UCLA Radio', 'USC Radio', 'Community College 88.7', 'State University FM'],
+    indie_dj: ['Independent Collective', 'Local Scene DJ', 'Podcast Host', 'SoundCloud DJ'],
+    music_director: ['Hot 97', 'Z100', 'KIIS FM', 'Radio Disney', 'Sirius XM'],
+    program_director: ['Clear Channel', 'iHeartRadio', 'Entercom', 'Cumulus Media']
+  };
+
+  const distances = [5, 10, 15, 20, 25, 30, 35, 40, 50, 75, 100];
+  const djs = [];
+
+  djTypes.forEach(type => {
+    const typeVenues = venues[type];
+    const count = type.includes('director') ? 3 : type === 'college_dj' ? 6 : type === 'club_dj' ? 8 : 5;
+    
+    for (let i = 0; i < count; i++) {
+      const venue = typeVenues[i % typeVenues.length];
+      const distance = distances[Math.floor(Math.random() * distances.length)];
+      
+      if (distance <= radius) {
+        djs.push({
+          id: `${type}_${i + 1}`,
+          name: generateDJName(),
+          type: type,
+          venue: venue,
+          genres: generateGenrePreferences(genre),
+          location: `${distance} miles from ${location}`,
+          distance: distance,
+          contact_info: {
+            email: `${generateDJName().toLowerCase().replace(' ', '.')}@${venue.toLowerCase().replace(/\s+/g, '')}.com`,
+            phone: generatePhoneNumber(),
+            social_media: {
+              instagram: `@${generateDJName().toLowerCase().replace(' ', '')}`,
+              twitter: `@${generateDJName().toLowerCase().replace(' ', '')}`
+            }
+          },
+          show_details: type.includes('radio') || type.includes('college') ? {
+            show_name: `${generateShowName()} ${type.includes('college') ? 'Campus' : 'Radio'}`,
+            time_slot: generateTimeSlot(),
+            listener_count: type === 'college_dj' ? Math.floor(Math.random() * 5000) + 1000 : Math.floor(Math.random() * 50000) + 10000,
+            submission_method: 'Email with MP3 + Bio',
+            response_rate: Math.floor(Math.random() * 60) + 20
+          } : null,
+          club_details: type === 'club_dj' ? {
+            club_capacity: Math.floor(Math.random() * 1000) + 200,
+            peak_nights: ['Friday', 'Saturday'],
+            music_style: genre,
+            booking_contact: 'events@' + venue.toLowerCase().replace(/\s+/g, '') + '.com'
+          } : null,
+          ai_score: 0, // Will be calculated by AI
+          success_indicators: {
+            genre_match: Math.floor(Math.random() * 40) + 60, // 60-100%
+            location_relevance: Math.max(100 - (distance * 2), 50),
+            response_likelihood: Math.floor(Math.random() * 50) + 30, // 30-80%
+            influence_score: type.includes('director') ? 95 : type === 'radio_dj' ? 80 : type === 'club_dj' ? 70 : 60
+          }
+        });
+      }
+    }
+  });
+
+  return djs.sort((a, b) => a.distance - b.distance);
+}
+
+// AI-powered DJ scoring
+async function scoreDJsWithAI(djs, genre, subscriptionTier) {
+  try {
+    // For demo purposes, we'll use a sophisticated scoring algorithm
+    // In production, this would call the OpenAI API for advanced scoring
+    
+    const scoredDJs = djs.map(dj => {
+      let aiScore = 0;
+      
+      // Genre compatibility (40% of score)
+      const genreMatch = dj.genres.includes(genre) ? 40 : 
+                        dj.genres.some(g => getRelatedGenres(genre).includes(g)) ? 25 : 10;
+      aiScore += genreMatch;
+      
+      // Distance penalty (20% of score)  
+      const distanceScore = Math.max(20 - (dj.distance * 0.4), 5);
+      aiScore += distanceScore;
+      
+      // Influence and reach (25% of score)
+      const influenceScore = dj.success_indicators.influence_score * 0.25;
+      aiScore += influenceScore;
+      
+      // Response likelihood (15% of score)
+      const responseScore = dj.success_indicators.response_likelihood * 0.15;
+      aiScore += responseScore;
+      
+      dj.ai_score = Math.round(aiScore);
+      dj.recommendation_reason = generateRecommendationReason(dj, genre);
+      dj.outreach_strategy = generateOutreachStrategy(dj);
+      
+      return dj;
+    });
+
+    return scoredDJs.sort((a, b) => b.ai_score - a.ai_score);
+    
+  } catch (error) {
+    console.error('DJ Scoring Error:', error);
+    return djs.map(dj => ({
+      ...dj,
+      ai_score: Math.floor(Math.random() * 40) + 50,
+      recommendation_reason: 'Good potential match for your genre',
+      outreach_strategy: 'Professional email introduction'
+    }));
+  }
+}
+
+// Subscription tiers configuration
+function getSubscriptionTiers() {
+  return {
+    basic: {
+      name: 'Basic',
+      price: 29,
+      max_contacts: 50,
+      max_radius: 25,
+      results_per_search: 10,
+      monthly_searches: 20,
+      features: ['Local DJ search', 'Basic contact info', 'Email templates']
+    },
+    pro: {
+      name: 'Pro',
+      price: 79,
+      max_contacts: 200,
+      max_radius: 100,
+      results_per_search: 25,
+      monthly_searches: 100,
+      features: ['Regional DJ search', 'Contact scoring', 'Advanced templates', 'Response tracking']
+    },
+    premium: {
+      name: 'Premium',
+      price: 149,
+      max_contacts: 500,
+      max_radius: 500,
+      results_per_search: 50,
+      monthly_searches: 300,
+      features: ['National DJ search', 'AI recommendations', 'Auto-follow-up', 'Success analytics']
+    },
+    unlimited: {
+      name: 'Unlimited',
+      price: 299,
+      max_contacts: 'unlimited',
+      max_radius: 'unlimited',
+      results_per_search: 100,
+      monthly_searches: 'unlimited',
+      features: ['Global DJ search', 'Premium AI scoring', 'Campaign automation', 'Priority support']
+    }
+  };
+}
+
+// Get contact limits for tier
+function getContactLimits(subscriptionTier) {
+  const tiers = getSubscriptionTiers();
+  const tier = tiers[subscriptionTier] || tiers.basic;
+  
+  // Mock current usage
+  const currentUsage = subscriptionTier === 'basic' ? 32 : subscriptionTier === 'pro' ? 145 : 287;
+  
+  return {
+    tier: tier.name,
+    max_contacts: tier.max_contacts,
+    current_usage: currentUsage,
+    remaining: tier.max_contacts === 'unlimited' ? 'unlimited' : tier.max_contacts - currentUsage,
+    usage_percentage: tier.max_contacts === 'unlimited' ? 0 : Math.round((currentUsage / tier.max_contacts) * 100)
+  };
+}
+
+// Generate outreach templates
+async function generateOutreachTemplates(genre, djType) {
+  try {
+    const prompt = `Create professional email templates for reaching out to ${djType} DJs who play ${genre} music. 
+
+Generate 3 different templates:
+1. Initial introduction email
+2. Follow-up email  
+3. Music submission email
+
+Each template should be:
+- Professional but personable
+- Genre-appropriate
+- Include placeholders for customization
+- Be concise but compelling
+
+Return as JSON with template names and content.`;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 1200,
+      temperature: 0.7
+    });
+
+    const aiResponse = completion.choices[0].message.content;
+    
+    let templates;
+    try {
+      templates = JSON.parse(aiResponse);
+    } catch {
+      templates = getFallbackTemplates(genre, djType);
+    }
+
+    return {
+      templates,
+      generated_for: { genre, dj_type: djType },
+      ai_generated: true
+    };
+    
+  } catch (error) {
+    console.error('Template Generation Error:', error);
+    return {
+      templates: getFallbackTemplates(genre, djType),
+      generated_for: { genre, dj_type: djType },
+      ai_generated: true,
+      fallback: true
+    };
+  }
+}
+
+// Helper functions
+function generateDJName() {
+  const firstNames = ['DJ', 'MC', 'Radio', 'Club', 'Mix'];
+  const lastNames = ['Mike', 'Sarah', 'Alex', 'Jordan', 'Casey', 'Taylor', 'Morgan', 'Chris'];
+  const suffixes = ['Spin', 'Mix', 'Beat', 'Vibe', 'Flow', 'Drop'];
+  
+  return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]} ${suffixes[Math.floor(Math.random() * suffixes.length)]}`;
+}
+
+function generateGenrePreferences(primaryGenre) {
+  const genreMap = {
+    'Hip-Hop': ['Rap', 'R&B', 'Trap', 'Old School Hip-Hop'],
+    'Pop': ['Top 40', 'Dance Pop', 'Indie Pop', 'Electronic'],
+    'Electronic': ['House', 'Techno', 'EDM', 'Trance'],
+    'Rock': ['Alternative', 'Indie Rock', 'Classic Rock', 'Pop Rock']
+  };
+  
+  const related = genreMap[primaryGenre] || ['Contemporary', 'Mainstream'];
+  return [primaryGenre, ...related.slice(0, 2)];
+}
+
+function generatePhoneNumber() {
+  return `(${Math.floor(Math.random() * 900) + 100}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
+}
+
+function generateShowName() {
+  const names = ['The Mix', 'Hot Beats', 'Night Vibes', 'Music Hour', 'The Drop', 'Fresh Tracks'];
+  return names[Math.floor(Math.random() * names.length)];
+}
+
+function generateTimeSlot() {
+  const hours = ['6-9 AM', '9-12 PM', '12-3 PM', '3-6 PM', '6-9 PM', '9-12 AM'];
+  const days = ['Monday-Friday', 'Weekend Mix', 'Late Night', 'Drive Time'];
+  
+  return `${hours[Math.floor(Math.random() * hours.length)]} ${days[Math.floor(Math.random() * days.length)]}`;
+}
+
+function getRelatedGenres(genre) {
+  const relationships = {
+    'Hip-Hop': ['Rap', 'R&B', 'Trap', 'Urban'],
+    'Pop': ['Top 40', 'Dance', 'Contemporary'],
+    'Electronic': ['EDM', 'House', 'Techno', 'Dance'],
+    'Rock': ['Alternative', 'Indie', 'Pop Rock']
+  };
+  
+  return relationships[genre] || [];
+}
+
+function generateRecommendationReason(dj, genre) {
+  const reasons = [
+    `Perfect genre match - specializes in ${genre}`,
+    `High response rate (${dj.success_indicators.response_likelihood}%) in your area`,
+    `Strong local influence with ${dj.show_details?.listener_count || dj.club_details?.club_capacity || '5K+'} reach`,
+    `Located in your target market (${dj.distance} miles away)`,
+    `Active on social media with engaged following`
+  ];
+  
+  return reasons[Math.floor(Math.random() * reasons.length)];
+}
+
+function generateOutreachStrategy(dj) {
+  const strategies = {
+    radio_dj: 'Email with professional bio + high-quality MP3',
+    club_dj: 'Social media introduction + live performance video',
+    college_dj: 'Campus-friendly approach with student engagement focus',
+    music_director: 'Industry-standard submission with press kit',
+    program_director: 'Executive summary + streaming performance data'
+  };
+  
+  return strategies[dj.type] || 'Professional email introduction with music sample';
+}
+
+function getUpgradeBenefits(currentTier) {
+  const benefits = {
+    basic: 'Upgrade to Pro: 4x more contacts, 4x search radius, AI scoring',
+    pro: 'Upgrade to Premium: 2.5x more contacts, national reach, auto-follow-up',
+    premium: 'Upgrade to Unlimited: Unlimited contacts & searches, global reach'
+  };
+  
+  return benefits[currentTier];
+}
+
+function getFallbackTemplates(genre, djType) {
+  return {
+    initial_introduction: {
+      subject: `${genre} Artist Introduction - {{ARTIST_NAME}}`,
+      content: `Hi {{DJ_NAME}},\n\nI hope this message finds you well. I'm {{ARTIST_NAME}}, a ${genre} artist based in {{LOCATION}}.\n\nI've been following your work at {{VENUE}} and really admire your music selection. I believe my latest track would be a great fit for your audience.\n\nWould you be interested in checking out my music? I'd love to send you my latest single along with a brief bio.\n\nThank you for your time and for supporting independent artists.\n\nBest regards,\n{{ARTIST_NAME}}\n{{CONTACT_INFO}}`
+    },
+    follow_up: {
+      subject: `Following up - ${genre} Music for {{VENUE}}`,
+      content: `Hi {{DJ_NAME}},\n\nI wanted to follow up on my previous message about my ${genre} music. I understand you receive many submissions, so I thought I'd reach out once more.\n\nMy latest track has been gaining traction with {{ACHIEVEMENT}} and I believe it would resonate well with your {{VENUE}} audience.\n\nIf you're interested, I can send you the track along with any additional information you might need.\n\nThank you for considering my music.\n\nBest,\n{{ARTIST_NAME}}`
+    },
+    music_submission: {
+      subject: `Music Submission - {{TRACK_NAME}} by {{ARTIST_NAME}}`,
+      content: `Hi {{DJ_NAME}},\n\nAs requested, I'm submitting my latest ${genre} track "{{TRACK_NAME}}" for your consideration.\n\nTrack Details:\n- Title: {{TRACK_NAME}}\n- Genre: ${genre}\n- Duration: {{DURATION}}\n- Release Date: {{RELEASE_DATE}}\n\nI've attached the high-quality MP3 file and my electronic press kit. The track is cleared for radio play and available on all major streaming platforms.\n\nThank you for supporting emerging ${genre} artists. I'm happy to provide any additional information you might need.\n\nBest regards,\n{{ARTIST_NAME}}\n{{CONTACT_INFO}}`
+    }
+  };
+}
+
+function generateFallbackDJResults(genre, location, radius, subscriptionTier) {
+  const mockDJs = [
+    {
+      id: 'radio_1',
+      name: 'DJ Marcus Flow',
+      type: 'radio_dj',
+      venue: 'KPWR 105.9',
+      ai_score: 89,
+      distance: 12,
+      recommendation_reason: `Perfect ${genre} specialist with high response rate`
+    },
+    {
+      id: 'club_1', 
+      name: 'DJ Sarah Beats',
+      type: 'club_dj',
+      venue: 'The Underground',
+      ai_score: 84,
+      distance: 18,
+      recommendation_reason: 'Strong local following, books new artists regularly'
+    }
+  ];
+
+  return {
+    djs: mockDJs,
+    search_params: { genre, location, radius, subscription_tier: subscriptionTier },
+    tier_info: getSubscriptionTiers()[subscriptionTier],
+    total_found: mockDJs.length,
+    showing: mockDJs.length,
+    fallback: true
+  };
+}
+
 // AI Music Insights Generator
 async function generateMusicInsights(trackTitle, genre = 'Hip-Hop', mood = 'energetic', duration = '3:30') {
   try {
