@@ -1749,6 +1749,310 @@ export default function StreetsOSApp() {
     </div>
   );
 
+  const CompetitorIntelPage = () => (
+    <div className="space-y-6">
+      {/* Market Position Overview */}
+      {data.marketPositioning && (
+        <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Crown className="h-6 w-6 text-orange-600" />
+              Your Market Position
+            </CardTitle>
+            <CardDescription>Where you stand in the competitive landscape</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="text-center p-4 bg-white rounded-lg border-2 border-orange-200">
+                <div className="text-2xl font-bold text-orange-600 mb-2">
+                  {data.marketPositioning.market_position.tier}
+                </div>
+                <p className="text-sm text-muted-foreground mb-1">Current Tier</p>
+                <Badge variant="outline">{data.marketPositioning.market_position.percentile} percentile</Badge>
+              </div>
+              
+              <div className="text-center p-4 bg-white rounded-lg">
+                <div className="text-xl font-bold text-blue-600 mb-2">
+                  #{data.marketPositioning.genre_ranking.position.toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  of {data.marketPositioning.genre_ranking.total_artists.toLocaleString()} artists
+                </p>
+                <Badge className="bg-blue-500">{data.marketPositioning.genre_ranking.percentile} percentile</Badge>
+              </div>
+
+              <div className="text-center p-4 bg-white rounded-lg">
+                <div className="text-lg font-bold text-green-600 mb-2">
+                  {data.marketPositioning.success_probability.next_tier}
+                </div>
+                <p className="text-sm text-muted-foreground mb-1">Success Probability</p>
+                <p className="text-xs text-muted-foreground">{data.marketPositioning.success_probability.timeline}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium mb-2 text-green-600">✅ You're Above Average In:</h4>
+                <ul className="text-sm space-y-1">
+                  {data.marketPositioning.competitive_analysis.above_average_in.map((item, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <CheckCircle className="h-3 w-3 text-green-500" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-medium mb-2 text-red-600">⚠️ Room for Improvement:</h4>
+                <ul className="text-sm space-y-1">
+                  {data.marketPositioning.competitive_analysis.below_average_in.map((item, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <AlertCircle className="h-3 w-3 text-red-500" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Opportunity Alerts */}
+      {data.opportunityAlerts && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="border-red-200 bg-gradient-to-r from-red-50 to-pink-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Crosshairs className="h-5 w-5 text-red-600" />
+                🚨 Urgent Opportunities
+              </CardTitle>
+              <CardDescription>Time-sensitive competitive advantages</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {data.opportunityAlerts.urgent_opportunities.map((opp, i) => (
+                  <div key={i} className="p-4 border border-red-200 rounded-lg bg-white">
+                    <div className="flex items-start justify-between mb-2">
+                      <h4 className="font-medium text-red-700">{opp.alert}</h4>
+                      <Badge variant={opp.urgency === 'High' ? 'destructive' : 'secondary'}>
+                        {opp.urgency}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">{opp.action}</p>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-blue-600">⏰ {opp.timeline}</span>
+                      <span className="text-green-600 font-medium">📈 {opp.potential_impact}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users2 className="h-5 w-5 text-blue-600" />
+                🤝 Collaboration Opportunities
+              </CardTitle>
+              <CardDescription>Strategic partnership potential</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {data.opportunityAlerts.collaboration_opportunities.map((collab, i) => (
+                  <div key={i} className="p-4 border border-blue-200 rounded-lg bg-white">
+                    <h4 className="font-medium text-blue-700 mb-2">{collab.artist}</h4>
+                    <p className="text-sm text-muted-foreground mb-2">{collab.reason}</p>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-green-600">✨ {collab.timing}</span>
+                      <span className="text-purple-600 font-medium">🎯 {collab.potential_reach}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Competitor Analysis */}
+      {data.competitorIntel && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sword className="h-6 w-6 text-purple-600" />
+              Competitor Intelligence
+            </CardTitle>
+            <CardDescription>
+              AI analysis of your competitive landscape • 
+              <Badge variant="outline" className="ml-2">
+                {data.competitorIntel.your_position.tier}
+              </Badge>
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {/* Similar Artists */}
+              <div>
+                <h4 className="font-semibold mb-4 flex items-center gap-2">
+                  <Users2 className="h-4 w-4" />
+                  Similar Artists Analysis
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {data.competitorIntel.competitor_intelligence.similar_artists.map((artist, i) => (
+                    <div key={i} className="border rounded-lg p-4 bg-gradient-to-br from-gray-50 to-gray-100">
+                      <div className="flex items-center justify-between mb-3">
+                        <h5 className="font-medium">{artist.name}</h5>
+                        <Badge variant={artist.growth_rate.startsWith('+') ? 'default' : 'secondary'}>
+                          {artist.growth_rate}
+                        </Badge>
+                      </div>
+                      
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Monthly Listeners:</span>
+                          <span className="font-medium">{artist.monthly_listeners.toLocaleString()}</span>
+                        </div>
+                        
+                        <div>
+                          <p className="text-green-600">
+                            <strong>Strength:</strong> {artist.strength}
+                          </p>
+                          <p className="text-orange-600">
+                            <strong>Opportunity:</strong> {artist.opportunity}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Market Insights */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-3">🎯 Competitive Gaps (Your Opportunities)</h4>
+                  <ul className="space-y-2">
+                    {data.competitorIntel.competitor_intelligence.competitive_gaps.map((gap, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm">
+                        <Target className="h-3 w-3 text-green-500 mt-0.5 flex-shrink-0" />
+                        {gap}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold mb-3">⭐ Your Strategic Advantages</h4>
+                  <ul className="space-y-2">
+                    {data.competitorIntel.competitor_intelligence.strategic_advantages?.map((advantage, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm">
+                        <Star className="h-3 w-3 text-yellow-500 mt-0.5 flex-shrink-0" />
+                        {advantage}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Market Insights Summary */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg">
+                <div className="text-center">
+                  <h5 className="font-medium mb-1">Genre Growth</h5>
+                  <p className="text-sm text-muted-foreground">
+                    {data.competitorIntel.competitor_intelligence.market_insights.genre_growth}
+                  </p>
+                </div>
+                
+                <div className="text-center">
+                  <h5 className="font-medium mb-1">Market Saturation</h5>
+                  <Badge variant={
+                    data.competitorIntel.competitor_intelligence.market_insights.market_saturation === 'Low' ? 'default' :
+                    data.competitorIntel.competitor_intelligence.market_insights.market_saturation === 'Medium' ? 'secondary' : 'destructive'
+                  }>
+                    {data.competitorIntel.competitor_intelligence.market_insights.market_saturation}
+                  </Badge>
+                </div>
+                
+                <div className="text-center">
+                  <h5 className="font-medium mb-1">Trending Subgenres</h5>
+                  <div className="flex flex-wrap gap-1 justify-center">
+                    {data.competitorIntel.competitor_intelligence.market_insights.trending_subgenres.map((subgenre, i) => (
+                      <Badge key={i} variant="outline" className="text-xs">
+                        {subgenre}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Market Trends */}
+      {data.marketPositioning && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUpIcon className="h-5 w-5 text-green-600" />
+              Industry Intelligence
+            </CardTitle>
+            <CardDescription>Current market trends and emerging opportunities</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div>
+                <h4 className="font-medium mb-3 text-green-600">📈 Trending Up</h4>
+                <ul className="space-y-2">
+                  {data.marketPositioning.market_trends.trending_up.map((trend, i) => (
+                    <li key={i} className="flex items-center gap-2 text-sm">
+                      <ArrowUp className="h-3 w-3 text-green-500" />
+                      {trend}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-medium mb-3 text-red-600">📉 Trending Down</h4>
+                <ul className="space-y-2">
+                  {data.marketPositioning.market_trends.trending_down.map((trend, i) => (
+                    <li key={i} className="flex items-center gap-2 text-sm">
+                      <ArrowDown className="h-3 w-3 text-red-500" />
+                      {trend}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-medium mb-3 text-purple-600">🚀 Emerging Opportunities</h4>
+                <ul className="space-y-2">
+                  {data.marketPositioning.market_trends.emerging_opportunities.map((opp, i) => (
+                    <li key={i} className="flex items-center gap-2 text-sm">
+                      <Sparkles className="h-3 w-3 text-purple-500" />
+                      {opp}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg">
+              <h4 className="font-medium mb-2">🎯 Biggest Opportunity Right Now:</h4>
+              <p className="text-sm font-medium text-primary">
+                {data.marketPositioning.competitive_analysis.biggest_opportunity}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+
   const SetupPage = () => (
     <div className="space-y-6">
       <Card>
