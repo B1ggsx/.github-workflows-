@@ -332,6 +332,19 @@ export default function StreetsOSApp() {
     }
   };
 
+  const refreshAIRecommendations = async () => {
+    setLoadingState('aiRecommendations', true);
+    try {
+      const nextActions = await apiCall('ai/next-actions');
+      setData(prev => ({ ...prev, nextActions }));
+      addAlert('AI recommendations refreshed', 'success');
+    } catch (error) {
+      addAlert('Failed to refresh AI recommendations', 'error');
+    } finally {
+      setLoadingState('aiRecommendations', false);
+    }
+  };
+
   const generateCSVExport = () => {
     const headers = ['Date', 'YouTube Views', 'Instagram Views', 'Total Engagement'];
     const rows = data.historicalData.map(row => [
