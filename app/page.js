@@ -2065,6 +2065,402 @@ export default function StreetsOSApp() {
     );
   };
 
+  const DJDiscoveryPage = () => {
+    const [searchParams, setSearchParams] = useState({
+      genre: 'Hip-Hop',
+      location: 'Los Angeles, CA',
+      radius: 25,
+      subscription_tier: 'basic'
+    });
+    const [djResults, setDjResults] = useState(null);
+    const [subscriptionTiers, setSubscriptionTiers] = useState(null);
+    const [contactLimits, setContactLimits] = useState(null);
+    const [selectedDJs, setSelectedDJs] = useState(new Set());
+
+    useEffect(() => {
+      loadSubscriptionTiers();
+      loadContactLimits();
+    }, []);
+
+    const loadSubscriptionTiers = async () => {
+      try {
+        const tiers = await apiCall('dj-discovery/subscription-tiers');
+        setSubscriptionTiers(tiers);
+      } catch (error) {
+        addAlert('Failed to load subscription tiers', 'error');
+      }
+    };
+
+    const loadContactLimits = async () => {
+      try {
+        const limits = await apiCall(`dj-discovery/contact-limits?subscription_tier=${searchParams.subscription_tier}`);
+        setContactLimits(limits);
+      } catch (error) {
+        addAlert('Failed to load contact limits', 'error');
+      }
+    };
+
+    const searchDJs = async () => {
+      setLoadingState('djSearch', true);
+      try {
+        const results = await apiCall(
+          `dj-discovery/search?genre=${searchParams.genre}&location=${encodeURIComponent(searchParams.location)}&radius=${searchParams.radius}&subscription_tier=${searchParams.subscription_tier}`
+        );
+        setDjResults(results);
+        addAlert(`Found ${results.showing} DJs in your area`, 'success');
+      } catch (error) {
+        addAlert('Failed to search for DJs', 'error');
+      } finally {
+        setLoadingState('djSearch', false);
+      }
+    };
+
+    const addToContacts = async (dj) => {
+      try {
+        await apiCall('contacts', 'POST', {
+          id: crypto.randomUUID(),
+          name: dj.name,
+          role: dj.type.replace('_', ' ').toUpperCase(),
+          organization: dj.venue,
+          email: dj.contact_info?.email || '',
+          phone: dj.contact_info?.phone || ''
+        });
+        addAlert(`${dj.name} added to contacts`, 'success');
+        setSelectedDJs(prev => new Set([...prev, dj.id]));
+        loadContactLimits(); // Refresh limits
+      } catch (error) {
+        addAlert('Failed to add contact', 'error');
+      }
+    };
+
+    const getDJTypeIcon = (type) => {
+      switch (type) {
+        case 'radio_dj':
+        case 'music_director':
+        case 'program_director':
+          return <Radio className="h-4 w-4 text-blue-500" />;
+        case 'club_dj':
+          return <Headphones className="h-4 w-4 text-purple-500" />;
+        case 'college_dj':
+          return <GraduationCap className="h-4 w-4 text-green-500" />;
+        default:
+          return <Mic className="h-4 w-4 text-orange-500" />;
+      }
+    };
+
+    const getDJTypeColor = (type) => {
+      switch (type) {
+        case 'radio_dj':
+        case 'music_director':
+        case 'program_director':
+          return 'border-blue-200 bg-blue-50';
+        case 'club_dj':
+          return 'border-purple-200 bg-purple-50';
+        case 'college_dj':
+          return 'border-green-200 bg-green-50';
+        default:
+          return 'border-orange-200 bg-orange-50';
+      }
+    };
+
+    return (
+      <div className="space-y-6">
+        {/* Subscription Status */}
+        {contactLimits && (
+          <Card className="border-primary bg-gradient-to-r from-primary/5 to-blue-50">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-primary" />
+                  {contactLimits.tier} Plan
+                </div>
+                <Badge variant="outline">
+                  {contactLimits.usage_percentage}% Used
+                </Badge>
+              </CardTitle>
+              <CardDescription>
+                {contactLimits.remaining === 'unlimited' ? 
+                  'Unlimited contacts available' : 
+                  `${contactLimits.remaining} contacts remaining of ${contactLimits.max_contacts}`
+                }
+              </CardDescription>
+            </CardHeader>
+            {contactLimits.remaining !== 'unlimited' && contactLimits.usage_percentage > 80 && (
+              <CardContent>
+                <Alert>
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription>
+                    You're running low on contacts. Consider upgrading for more capacity.
+                  </AlertDescription>
+                </Alert>
+              </CardContent>
+            )}
+          </Card>
+        )}
+
+        {/* Search Interface */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Search className="h-6 w-6 text-primary" />
+              🎯 DJ & Radio Discovery Engine
+            </CardTitle>
+            <CardDescription>
+              Find DJs, radio stations, and music directors in your genre and area
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div>
+                <Label htmlFor="genre">Genre</Label>
+                <Select value={searchParams.genre} onValueChange={(value) => setSearchParams(prev => ({ ...prev, genre: value }))}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Hip-Hop">Hip-Hop</SelectItem>
+                    <SelectItem value="Pop">Pop</SelectItem>
+                    <SelectItem value="Electronic">Electronic</SelectItem>
+                    <SelectItem value="Rock">Rock</SelectItem>
+                    <SelectItem value="R&B">R&B</SelectItem>
+                    <SelectItem value="Country">Country</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div>
+                <Label htmlFor="location">Location</Label>
+                <Input
+                  value={searchParams.location}
+                  onChange={(e) => setSearchParams(prev => ({ ...prev, location: e.target.value }))}
+                  placeholder="City, State"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="radius">Radius (miles)</Label>
+                <Select value={searchParams.radius.toString()} onValueChange={(value) => setSearchParams(prev => ({ ...prev, radius: parseInt(value) }))}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="10">10 miles</SelectItem>
+                    <SelectItem value="25">25 miles</SelectItem>
+                    <SelectItem value="50">50 miles</SelectItem>
+                    <SelectItem value="100">100 miles</SelectItem>
+                    <SelectItem value="250">250 miles</SelectItem>
+                    <SelectItem value="500">500 miles</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="tier">Subscription Tier</Label>
+                <Select value={searchParams.subscription_tier} onValueChange={(value) => setSearchParams(prev => ({ ...prev, subscription_tier: value }))}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="basic">Basic - $29/mo</SelectItem>
+                    <SelectItem value="pro">Pro - $79/mo</SelectItem>
+                    <SelectItem value="premium">Premium - $149/mo</SelectItem>
+                    <SelectItem value="unlimited">Unlimited - $299/mo</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <Button onClick={searchDJs} disabled={loading.djSearch} className="w-full">
+              {loading.djSearch ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  Searching DJs...
+                </>
+              ) : (
+                <>
+                  <Search className="h-4 w-4 mr-2" />
+                  Find DJs & Radio Contacts
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* DJ Results */}
+        {djResults && (
+          <div className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  <span>🎯 Found {djResults.showing} DJs</span>
+                  <div className="text-sm text-muted-foreground">
+                    Showing {djResults.showing} of {djResults.total_found} • Sorted by AI Score
+                  </div>
+                </CardTitle>
+                {djResults.upgrade_benefits && (
+                  <CardDescription>
+                    💡 {djResults.upgrade_benefits}
+                  </CardDescription>
+                )}
+              </CardHeader>
+            </Card>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {djResults.djs.map((dj, i) => (
+                <Card key={dj.id} className={`${getDJTypeColor(dj.type)} relative`}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3">
+                        {getDJTypeIcon(dj.type)}
+                        <div>
+                          <CardTitle className="text-lg">{dj.name}</CardTitle>
+                          <CardDescription>{dj.venue}</CardDescription>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className={`${dj.ai_score >= 80 ? 'bg-green-500' : dj.ai_score >= 60 ? 'bg-blue-500' : 'bg-yellow-500'}`}>
+                          AI Score: {dj.ai_score}
+                        </Badge>
+                        <p className="text-sm text-muted-foreground mt-1">{dj.distance} miles away</p>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  
+                  <CardContent className="space-y-4">
+                    <div>
+                      <p className="text-sm font-medium text-green-600 mb-1">
+                        💡 {dj.recommendation_reason}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        📋 Strategy: {dj.outreach_strategy}
+                      </p>
+                    </div>
+
+                    {dj.show_details && (
+                      <div className="p-3 bg-white rounded border">
+                        <h4 className="font-medium text-sm">{dj.show_details.show_name}</h4>
+                        <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground mt-1">
+                          <span>⏰ {dj.show_details.time_slot}</span>
+                          <span>👥 {dj.show_details.listener_count?.toLocaleString()} listeners</span>
+                          <span>📧 {dj.show_details.submission_method}</span>
+                          <span>📈 {dj.show_details.response_rate}% response rate</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {dj.club_details && (
+                      <div className="p-3 bg-white rounded border">
+                        <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+                          <span>🏢 Capacity: {dj.club_details.club_capacity}</span>
+                          <span>🎵 Style: {dj.club_details.music_style}</span>
+                          <span>📅 Peak: {dj.club_details.peak_nights.join(', ')}</span>
+                          <span>📧 {dj.club_details.booking_contact}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between pt-2 border-t">
+                      <div className="flex items-center gap-3 text-sm">
+                        {dj.contact_info?.email && (
+                          <div className="flex items-center gap-1">
+                            <Mail className="h-3 w-3" />
+                            <span className="text-xs">Email</span>
+                          </div>
+                        )}
+                        {dj.contact_info?.phone && (
+                          <div className="flex items-center gap-1">
+                            <Phone className="h-3 w-3" />
+                            <span className="text-xs">Phone</span>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-1">
+                          <Instagram className="h-3 w-3" />
+                          <span className="text-xs">Social</span>
+                        </div>
+                      </div>
+
+                      <Button 
+                        size="sm" 
+                        onClick={() => addToContacts(dj)}
+                        disabled={selectedDJs.has(dj.id)}
+                        variant={selectedDJs.has(dj.id) ? "secondary" : "default"}
+                      >
+                        {selectedDJs.has(dj.id) ? (
+                          <>
+                            <CheckCircle className="h-4 w-4 mr-1" />
+                            Added
+                          </>
+                        ) : (
+                          <>
+                            <Users className="h-4 w-4 mr-1" />
+                            Add Contact
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Subscription Tiers */}
+        {subscriptionTiers && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Crown className="h-5 w-5 text-yellow-500" />
+                Subscription Plans
+              </CardTitle>
+              <CardDescription>Unlock more DJs and advanced features</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {Object.entries(subscriptionTiers).map(([key, tier]) => (
+                  <div key={key} className={`p-4 border rounded-lg ${searchParams.subscription_tier === key ? 'border-primary bg-primary/5' : ''}`}>
+                    <div className="text-center">
+                      <h3 className="font-bold text-lg">{tier.name}</h3>
+                      <p className="text-2xl font-bold text-primary">${tier.price}<span className="text-sm font-normal">/mo</span></p>
+                    </div>
+                    <div className="mt-4 space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Contacts:</span>
+                        <span className="font-medium">{tier.max_contacts === 'unlimited' ? '∞' : tier.max_contacts}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Radius:</span>
+                        <span className="font-medium">{tier.max_radius === 'unlimited' ? '∞' : `${tier.max_radius}mi`}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Results/Search:</span>
+                        <span className="font-medium">{tier.results_per_search}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Monthly Searches:</span>
+                        <span className="font-medium">{tier.monthly_searches === 'unlimited' ? '∞' : tier.monthly_searches}</span>
+                      </div>
+                    </div>
+                    <div className="mt-3">
+                      <ul className="text-xs space-y-1">
+                        {tier.features.map((feature, i) => (
+                          <li key={i} className="flex items-center gap-1">
+                            <CheckCircle className="h-3 w-3 text-green-500" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    );
+  };
+
   const SetupPage = () => (
     <div className="space-y-6">
       <Card>
