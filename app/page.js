@@ -428,19 +428,35 @@ export default function StreetsOSApp() {
       {data.nextActions && (
         <Card className="border-primary bg-gradient-to-r from-primary/5 via-purple-50 to-blue-50">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Brain className="h-6 w-6 text-primary" />
-              🎯 AI Recommendation: What to do next
-            </CardTitle>
-            <CardDescription>
-              Based on your comprehensive data analysis • 
-              <Badge variant="outline" className="ml-2">
-                {data.nextActions.data_snapshot.overall_health} Health
-              </Badge>
-              <Badge variant="outline" className="ml-1">
-                {data.nextActions.data_snapshot.momentum} Momentum
-              </Badge>
-            </CardDescription>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="h-6 w-6 text-primary" />
+                  🎯 AI Recommendation: What to do next
+                </CardTitle>
+                <CardDescription>
+                  Based on your comprehensive data analysis • 
+                  <Badge variant="outline" className="ml-2">
+                    {data.nextActions.data_snapshot.overall_health} Health
+                  </Badge>
+                  <Badge variant="outline" className="ml-1">
+                    {data.nextActions.data_snapshot.momentum} Momentum
+                  </Badge>
+                </CardDescription>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={refreshAIRecommendations}
+                disabled={loading.aiRecommendations}
+              >
+                {loading.aiRecommendations ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
