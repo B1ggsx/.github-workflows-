@@ -4,8 +4,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Streets OS - Music Analytics Dashboard',
-  description: 'Track your music performance across YouTube and Instagram with real-time analytics and automated reporting.',
+  title: 'Go Platinum With Me - Music Career Acceleration Platform',
+  description: 'AI-powered music analytics, competitor intelligence, DJ discovery, and professional release management to accelerate your music career to platinum status.',
 }
 
 export default function RootLayout({ children }) {
