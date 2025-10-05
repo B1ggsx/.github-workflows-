@@ -1358,6 +1358,279 @@ export default function StreetsOSApp() {
     );
   };
 
+  const AIInsightsPage = () => (
+    <div className="space-y-6">
+      {/* AI Performance Predictor */}
+      <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Brain className="h-6 w-6 text-purple-600" />
+            AI Performance Predictor
+          </CardTitle>
+          <CardDescription>Advanced AI analysis of your music's potential</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {data.aiInsights && (
+              <>
+                <div className="space-y-4">
+                  <h3 className="font-semibold">Track Analysis: {data.aiInsights.track_title}</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-white rounded-lg">
+                      <span>Commercial Potential</span>
+                      <div className="flex items-center gap-2">
+                        <div className="text-2xl font-bold text-purple-600">
+                          {data.aiInsights.insights.commercial_potential}/10
+                        </div>
+                        <Star className="h-4 w-4 text-yellow-500" />
+                      </div>
+                    </div>
+                    <div className="p-3 bg-white rounded-lg">
+                      <h4 className="font-medium mb-2">Target Audience</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {data.aiInsights.insights.target_audience}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h3 className="font-semibold">AI Recommendations</h3>
+                  <div className="space-y-2">
+                    {data.aiInsights.insights.promotion_strategy?.map((strategy, i) => (
+                      <div key={i} className="flex items-start gap-2 p-3 bg-white rounded-lg">
+                        <Zap className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm">{strategy}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="p-3 bg-white rounded-lg">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">AI Confidence</span>
+                      <Badge variant="outline">{data.aiInsights.insights.ai_confidence}%</Badge>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Revenue & Fan Analytics */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-600" />
+              Advanced Revenue Analytics
+            </CardTitle>
+            <CardDescription>Deep dive into your earning potential</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.revenueData && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-4 bg-green-50 rounded-lg">
+                    <div className="text-2xl font-bold text-green-600">
+                      ${data.revenueData.current_revenue.total}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Today's Revenue</p>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg">
+                    <div className="text-2xl font-bold text-blue-600">
+                      ${data.revenueData.projections.monthly}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Monthly Projection</p>
+                  </div>
+                </div>
+                
+                <div className="space-y-3">
+                  <h4 className="font-medium">Platform Breakdown</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center p-2 border rounded">
+                      <span className="flex items-center gap-2">
+                        <PlayCircle className="h-4 w-4 text-red-500" />
+                        YouTube (${data.revenueData.revenue_per_view.youtube}/view)
+                      </span>
+                      <span className="font-medium">${data.revenueData.current_revenue.youtube}</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 border rounded">
+                      <span className="flex items-center gap-2">
+                        <Instagram className="h-4 w-4 text-purple-500" />
+                        Instagram (${data.revenueData.revenue_per_view.instagram}/view)
+                      </span>
+                      <span className="font-medium">${data.revenueData.current_revenue.instagram}</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 border rounded">
+                      <span className="flex items-center gap-2">
+                        <Music className="h-4 w-4 text-green-500" />
+                        Spotify (${data.revenueData.revenue_per_view.spotify}/stream)
+                      </span>
+                      <span className="font-medium">${data.revenueData.current_revenue.spotify}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="font-medium mb-2">Optimization Tips</h4>
+                  <ul className="space-y-1">
+                    {data.revenueData.optimization_tips.map((tip, i) => (
+                      <li key={i} className="text-sm flex items-start gap-2">
+                        <Target className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                        {tip}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MessageCircle className="h-5 w-5 text-blue-600" />
+              Fan Engagement Deep Dive
+            </CardTitle>
+            <CardDescription>Detailed fan behavior analysis</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.engagementScore && data.fanSentiment && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-primary mb-2">
+                    {data.engagementScore.overall_score}
+                  </div>
+                  <Badge className={`text-lg ${
+                    data.engagementScore.grade.includes('A') ? 'bg-green-500' :
+                    data.engagementScore.grade.includes('B') ? 'bg-blue-500' : 'bg-yellow-500'
+                  }`}>
+                    Grade: {data.engagementScore.grade}
+                  </Badge>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {data.engagementScore.trending_status}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="text-center p-3 bg-muted rounded">
+                    <div className="font-bold text-green-600">{data.fanSentiment.sentiment_distribution.positive}</div>
+                    <div className="text-xs">Positive</div>
+                  </div>
+                  <div className="text-center p-3 bg-muted rounded">
+                    <div className="font-bold text-yellow-600">{data.fanSentiment.sentiment_distribution.neutral}</div>
+                    <div className="text-xs">Neutral</div>
+                  </div>
+                  <div className="text-center p-3 bg-muted rounded">
+                    <div className="font-bold text-red-600">{data.fanSentiment.sentiment_distribution.negative}</div>
+                    <div className="text-xs">Negative</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="font-medium mb-2">Engagement Recommendations</h4>
+                  <ul className="space-y-1">
+                    {data.engagementScore.recommendations.map((rec, i) => (
+                      <li key={i} className="text-sm flex items-start gap-2">
+                        <Heart className="h-3 w-3 text-red-500 mt-0.5 flex-shrink-0" />
+                        {rec}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="text-center">
+                  <p className="text-sm text-muted-foreground">
+                    Next milestone: {data.engagementScore.next_milestone} points
+                  </p>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Geographic Fan Analysis */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Globe className="h-5 w-5 text-blue-600" />
+            Global Fan Intelligence
+          </CardTitle>
+          <CardDescription>Geographic insights and growth opportunities</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {data.geoData && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div>
+                <h4 className="font-medium mb-4">Top Markets</h4>
+                <div className="space-y-3">
+                  {data.geoData.top_countries.slice(0, 8).map((country, i) => (
+                    <div key={i} className="flex items-center justify-between">
+                      <span className="text-sm flex items-center gap-2">
+                        <MapPin className="h-3 w-3" />
+                        {country.country}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <div className="text-sm font-medium">{country.listeners.toLocaleString()}</div>
+                        <Badge variant="outline" className="text-xs">
+                          {country.percentage}%
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-medium mb-4">Growth Regions</h4>
+                <div className="space-y-3">
+                  {data.geoData.growth_regions.map((region, i) => (
+                    <div key={i} className="p-3 border rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium text-sm">{region.region}</span>
+                        <Badge className="bg-green-500 text-white">
+                          {region.growth_rate}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                  <h5 className="font-medium text-sm mb-2">Listening Patterns</h5>
+                  <div className="text-sm text-muted-foreground space-y-1">
+                    <p>Peak Hours: {data.geoData.listening_patterns.peak_hours}</p>
+                    <p>Peak Days: {data.geoData.listening_patterns.peak_days}</p>
+                    <p>{data.geoData.listening_patterns.mobile_vs_desktop}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-medium mb-4">Top Cities</h4>
+                <div className="space-y-2">
+                  {data.geoData.top_cities.map((city, i) => (
+                    <div key={i} className="flex justify-between items-center p-2 border rounded">
+                      <div>
+                        <div className="text-sm font-medium">{city.city}</div>
+                        <div className="text-xs text-muted-foreground">{city.country}</div>
+                      </div>
+                      <div className="text-sm font-medium">
+                        {city.listeners.toLocaleString()}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const SetupPage = () => (
     <div className="space-y-6">
       <Card>
