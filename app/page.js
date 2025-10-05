@@ -2052,7 +2052,8 @@ export default function StreetsOSApp() {
         </Card>
       )}
     </div>
-  );
+    );
+  };
 
   const SetupPage = () => (
     <div className="space-y-6">
