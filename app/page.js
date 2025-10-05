@@ -197,13 +197,16 @@ export default function StreetsOSApp() {
 
   const loadGameChangingFeatures = async () => {
     try {
-      const [aiInsights, fanSentiment, geoData, revenueData, engagementScore, nextActions] = await Promise.all([
+      const [aiInsights, fanSentiment, geoData, revenueData, engagementScore, nextActions, competitorIntel, marketPositioning, opportunityAlerts] = await Promise.all([
         apiCall('ai/music-insights?track_title=My Latest Track&genre=Hip-Hop&mood=energetic'),
         apiCall('fan-engagement/sentiment?comments=Love this track!|Amazing work!|This is fire!|Not bad|Great beat!'),
         apiCall('fan-engagement/geographic'),
         apiCall('revenue/calculator?youtube_views=1250&instagram_views=850&spotify_streams=2340'),
         apiCall('fan-engagement/engagement-score'),
-        apiCall('ai/next-actions')
+        apiCall('ai/next-actions'),
+        apiCall('ai/competitor-intelligence?artist_genre=Hip-Hop&artist_style=energetic&monthly_listeners=47500'),
+        apiCall('ai/market-positioning'),
+        apiCall('ai/opportunity-alerts')
       ]);
 
       setData(prev => ({
@@ -213,7 +216,10 @@ export default function StreetsOSApp() {
         geoData,
         revenueData,
         engagementScore,
-        nextActions
+        nextActions,
+        competitorIntel,
+        marketPositioning,
+        opportunityAlerts
       }));
     } catch (error) {
       addAlert('Failed to load advanced analytics', 'error');
