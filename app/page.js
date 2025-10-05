@@ -190,6 +190,29 @@ export default function StreetsOSApp() {
     }
   };
 
+  const loadGameChangingFeatures = async () => {
+    try {
+      const [aiInsights, fanSentiment, geoData, revenueData, engagementScore] = await Promise.all([
+        apiCall('ai/music-insights?track_title=My Latest Track&genre=Hip-Hop&mood=energetic'),
+        apiCall('fan-engagement/sentiment?comments=Love this track!|Amazing work!|This is fire!|Not bad|Great beat!'),
+        apiCall('fan-engagement/geographic'),
+        apiCall('revenue/calculator?youtube_views=1250&instagram_views=850&spotify_streams=2340'),
+        apiCall('fan-engagement/engagement-score')
+      ]);
+
+      setData(prev => ({
+        ...prev,
+        aiInsights,
+        fanSentiment,
+        geoData,
+        revenueData,
+        engagementScore
+      }));
+    } catch (error) {
+      addAlert('Failed to load advanced analytics', 'error');
+    }
+  };
+
   const generateMockHistoricalData = () => {
     const days = 30;
     const data = [];
