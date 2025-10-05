@@ -1824,7 +1824,7 @@ export default function StreetsOSApp() {
           <Card className="border-red-200 bg-gradient-to-r from-red-50 to-pink-50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Crosshairs className="h-5 w-5 text-red-600" />
+                <Target className="h-5 w-5 text-red-600" />
                 🚨 Urgent Opportunities
               </CardTitle>
               <CardDescription>Time-sensitive competitive advantages</CardDescription>
