@@ -1876,6 +1876,10 @@ export default function StreetsOSApp() {
             <AIInsightsPage />
           </TabsContent>
 
+          <TabsContent value="competitor-intel">
+            <CompetitorIntelPage />
+          </TabsContent>
+
           <TabsContent value="tracks">
             <TracksPage />
           </TabsContent>
