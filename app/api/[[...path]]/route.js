@@ -1589,6 +1589,55 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'tracks/distribution-platforms':
+        {
+          // Get available distribution platforms
+          const platforms = getDistributionPlatforms();
+          return NextResponse.json(platforms);
+        }
+
+      case 'tracks/streaming-platforms':
+        {
+          // Get streaming platform data for a track
+          const { track_id } = request.nextUrl.searchParams;
+          const streamingData = getStreamingPlatforms(track_id);
+          return NextResponse.json(streamingData);
+        }
+
+      case 'tracks/release-checklist':
+        {
+          // Generate AI-powered release checklist
+          const { track_id, release_date, genre } = request.nextUrl.searchParams;
+          
+          try {
+            const checklist = await generateReleaseChecklist(track_id, release_date, genre);
+            return NextResponse.json(checklist);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'tracks/platform-performance':
+        {
+          // Get cross-platform performance analytics
+          const { track_id } = request.nextUrl.searchParams;
+          const performance = generatePlatformPerformance(track_id);
+          return NextResponse.json(performance);
+        }
+
+      case 'tracks/ai-optimization':
+        {
+          // AI-powered track optimization recommendations
+          const { track_id, genre, current_performance } = request.nextUrl.searchParams;
+          
+          try {
+            const optimization = await generateTrackOptimization(track_id, genre, current_performance);
+            return NextResponse.json(optimization);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
