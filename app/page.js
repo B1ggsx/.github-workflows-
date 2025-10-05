@@ -1477,6 +1477,10 @@ export default function StreetsOSApp() {
             <DashboardPage />
           </TabsContent>
 
+          <TabsContent value="ai-insights">
+            <AIInsightsPage />
+          </TabsContent>
+
           <TabsContent value="tracks">
             <TracksPage />
           </TabsContent>
