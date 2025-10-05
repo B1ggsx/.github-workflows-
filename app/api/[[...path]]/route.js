@@ -2143,7 +2143,7 @@ export async function POST(request, { params }) {
             const youtube = todayData.find(d => d.source === 'youtube');
             const instagram = todayData.find(d => d.source === 'instagram');
             
-            message = `🎵 Streets OS Daily Update\n\n` +
+            message = `🎵 Go Platinum With Me Daily Update\n\n` +
               `📺 YouTube Today: ${youtube?.metric?.views || 'No data'} views\n` +
               `📱 Instagram Today: ${instagram?.metric?.views || 'No data'} views\n` +
               `\nGenerated at ${new Date().toLocaleString()}`;
