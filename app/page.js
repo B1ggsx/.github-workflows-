@@ -44,8 +44,7 @@ import {
   Shield,
   Eye,
   Sword,
-  Crown,
-  Crosshairs
+  Crown
 } from 'lucide-react';
 import {
   Chart as ChartJS,
