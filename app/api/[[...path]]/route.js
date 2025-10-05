@@ -237,26 +237,68 @@ export async function POST(request, { params }) {
             return NextResponse.json({ error: 'Missing contact_id' }, { status: 400 });
           }
 
-          // Insert outreach record with stage 'won'
-          const outreachResponse = await callSupabase('outreach', 'POST', {
-            contact_id,
-            stage: 'won',
-            notes: notes || '',
-            proof_url: proof_url || ''
-          });
+          try {
+            // Get contact name for better Slack message
+            let contactName = contact_id;
+            try {
+              const contactResponse = await callSupabase(`contacts?id=eq.${contact_id}`);
+              if (contactResponse.ok) {
+                const contacts = await contactResponse.json();
+                if (contacts.length > 0) {
+                  contactName = contacts[0].name;
+                }
+              }
+            } catch (e) {
+              // Fallback to contact_id if lookup fails
+            }
 
-          if (outreachResponse.ok) {
-            // Post trophy to Slack
-            const trophyMessage = `🏆 NEW WIN! 🏆\n\n` +
-              `Contact: ${contact_id}\n` +
-              `Notes: ${notes || 'No notes'}\n` +
-              `Proof: ${proof_url || 'No proof URL'}\n` +
-              `\nCelebrate time! 🎉`;
-            
-            await callSlack(trophyMessage);
-            return NextResponse.json({ ok: true });
-          } else {
-            return NextResponse.json({ error: await outreachResponse.text() }, { status: 500 });
+            // Insert outreach record with stage 'won'
+            const outreachData = {
+              id: crypto.randomUUID(), // Generate UUID for outreach record
+              contact_id,
+              stage: 'won',
+              notes: notes || '',
+              proof_url: proof_url || '',
+              created_at: new Date().toISOString()
+            };
+
+            const outreachResponse = await callSupabase('outreach', 'POST', outreachData);
+
+            if (outreachResponse.ok) {
+              // Post trophy to Slack with better formatting
+              const trophyMessage = `🏆 NEW WIN! 🏆\n\n` +
+                `🎯 Contact: ${contactName}\n` +
+                `📝 Notes: ${notes || 'No notes'}\n` +
+                `🔗 Proof: ${proof_url || 'No proof URL'}\n` +
+                `⏰ Time: ${new Date().toLocaleString()}\n` +
+                `\nCelebrate time! 🎉🥳`;
+              
+              await callSlack(trophyMessage);
+              return NextResponse.json({ ok: true, message: 'Win logged and posted to Slack!' });
+            } else {
+              const errorText = await outreachResponse.text();
+              console.error('Outreach creation failed:', errorText);
+              
+              // Still try to post to Slack even if DB fails
+              const trophyMessage = `🏆 WIN REPORTED! 🏆\n\n` +
+                `🎯 Contact: ${contactName}\n` +
+                `📝 Notes: ${notes || 'No notes'}\n` +
+                `🔗 Proof: ${proof_url || 'No proof URL'}\n` +
+                `⚠️ Note: Win posted to Slack but may need manual DB entry\n` +
+                `\nCelebrate time! 🎉`;
+              
+              await callSlack(trophyMessage);
+              return NextResponse.json({ 
+                ok: true, 
+                warning: 'Win posted to Slack but database save failed',
+                error: errorText 
+              });
+            }
+          } catch (error) {
+            console.error('Win logging error:', error);
+            return NextResponse.json({ 
+              error: `Failed to log win: ${error.message}` 
+            }, { status: 500 });
           }
         }
 
