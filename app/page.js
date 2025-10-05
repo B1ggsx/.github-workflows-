@@ -917,7 +917,7 @@ export default function StreetsOSApp() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUpIcon className="h-5 w-5 text-blue-500" />
+                <TrendingUp className="h-5 w-5 text-blue-500" />
                 Fan Engagement Score
               </CardTitle>
               <CardDescription>Comprehensive engagement analysis</CardDescription>
