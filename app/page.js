@@ -3101,7 +3101,7 @@ export default function StreetsOSApp() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-gold-600 via-yellow-500 to-orange-600 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-gradient-to-br from-yellow-500 via-yellow-400 to-orange-500 rounded-lg flex items-center justify-center">
                   <Crown className="h-5 w-5 text-white" />
                 </div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">Go Platinum With Me</h1>
