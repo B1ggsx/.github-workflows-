@@ -3101,10 +3101,12 @@ export default function StreetsOSApp() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg"></div>
-                <h1 className="text-2xl font-bold">Streets OS</h1>
+                <div className="w-8 h-8 bg-gradient-to-br from-gold-600 via-yellow-500 to-orange-600 rounded-lg flex items-center justify-center">
+                  <Crown className="h-5 w-5 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">Go Platinum With Me</h1>
               </div>
-              <Badge variant="secondary">Music Analytics Dashboard</Badge>
+              <Badge variant="secondary" className="bg-gradient-to-r from-yellow-100 to-orange-100 text-yellow-800 border-yellow-300">Music Career Acceleration Platform</Badge>
             </div>
             <Button variant="ghost" size="sm" onClick={loadDashboardData}>
               <RefreshCw className="h-4 w-4 mr-2" />
