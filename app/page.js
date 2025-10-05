@@ -44,7 +44,17 @@ import {
   Shield,
   Eye,
   Sword,
-  Crown
+  Crown,
+  Radio,
+  Headphones,
+  Mic,
+  Building,
+  GraduationCap,
+  Mail,
+  Phone,
+  MapPin2,
+  Star4,
+  Zap2
 } from 'lucide-react';
 import {
   Chart as ChartJS,
