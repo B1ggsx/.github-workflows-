@@ -694,6 +694,17 @@ export async function GET(request, { params }) {
           return NextResponse.json(engagementScore);
         }
 
+      case 'ai/next-actions':
+        {
+          // AI-powered "What to do next" recommendations
+          try {
+            const nextActions = await generateNextActionRecommendations();
+            return NextResponse.json(nextActions);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
