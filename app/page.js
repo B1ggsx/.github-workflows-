@@ -411,6 +411,77 @@ export default function StreetsOSApp() {
         </Alert>
       ))}
 
+      {/* AI Next Actions - What to do next */}
+      {data.nextActions && (
+        <Card className="border-primary bg-gradient-to-r from-primary/5 via-purple-50 to-blue-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Brain className="h-6 w-6 text-primary" />
+              🎯 AI Recommendation: What to do next
+            </CardTitle>
+            <CardDescription>
+              Based on your comprehensive data analysis • 
+              <Badge variant="outline" className="ml-2">
+                {data.nextActions.data_snapshot.overall_health} Health
+              </Badge>
+              <Badge variant="outline" className="ml-1">
+                {data.nextActions.data_snapshot.momentum} Momentum
+              </Badge>
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {/* Focus Area */}
+              <div className="text-center p-4 bg-primary/10 rounded-lg border-2 border-primary/20">
+                <h3 className="text-lg font-bold text-primary mb-2">🎯 This Week's Focus</h3>
+                <p className="text-primary font-medium">{data.nextActions.recommendations.focus_area}</p>
+              </div>
+
+              {/* Priority Actions */}
+              <div>
+                <h4 className="font-semibold mb-3 flex items-center gap-2">
+                  <Target className="h-4 w-4" />
+                  Priority Actions ({data.nextActions.data_snapshot.priority_level} Priority)
+                </h4>
+                <div className="space-y-3">
+                  {data.nextActions.recommendations.priority_actions?.map((action, i) => (
+                    <div key={i} className="p-4 border rounded-lg bg-white">
+                      <div className="flex items-start justify-between mb-2">
+                        <h5 className="font-medium text-primary">{action.action}</h5>
+                        <Badge variant="outline">{action.timeline}</Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-2">{action.reason}</p>
+                      <p className="text-sm font-medium text-green-600">Expected: {action.impact}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Quick Wins */}
+              <div>
+                <h4 className="font-semibold mb-3 flex items-center gap-2">
+                  <Zap className="h-4 w-4" />
+                  Quick Wins (Do Today)
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {data.nextActions.recommendations.quick_wins?.map((win, i) => (
+                    <div key={i} className="flex items-start gap-2 p-3 bg-green-50 rounded-lg">
+                      <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">{win}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="text-xs text-muted-foreground text-center">
+                AI analysis generated at {new Date(data.nextActions.generated_at).toLocaleString()}
+                {data.nextActions.fallback && " (Fallback mode)"}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Quick Actions */}
       <div className="flex flex-wrap gap-4 items-center justify-between">
         <div className="flex flex-wrap gap-4">
