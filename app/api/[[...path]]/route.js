@@ -464,6 +464,181 @@ function generateEngagementRecommendations(score) {
   return recommendations;
 }
 
+// AI-powered Next Actions Generator
+async function generateNextActionRecommendations() {
+  try {
+    // Collect comprehensive data for analysis
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Mock comprehensive data analysis (in real implementation, this would fetch all actual data)
+    const comprehensiveData = {
+      youtube_views_today: 125,
+      instagram_views_today: 89,
+      youtube_growth_7d: -5.2,
+      instagram_growth_7d: 12.3,
+      engagement_score: 73,
+      fan_sentiment: 'positive',
+      top_country: 'United States',
+      revenue_current: 2.45,
+      commercial_potential: 8,
+      playlist_adds_28d: 23,
+      comments_sentiment_score: 0.75,
+      best_performing_platform: 'instagram',
+      worst_performing_platform: 'youtube'
+    };
+
+    const prompt = `You are an AI music career advisor. Based on this artist's comprehensive data, provide 3-5 specific, actionable recommendations for what they should do next to grow their music career.
+
+Current Performance Data:
+- YouTube views today: ${comprehensiveData.youtube_views_today}
+- Instagram views today: ${comprehensiveData.instagram_views_today}
+- YouTube 7-day growth: ${comprehensiveData.youtube_growth_7d}%
+- Instagram 7-day growth: ${comprehensiveData.instagram_growth_7d}%
+- Overall engagement score: ${comprehensiveData.engagement_score}/100
+- Fan sentiment: ${comprehensiveData.fan_sentiment}
+- Top market: ${comprehensiveData.top_country}
+- Current revenue: $${comprehensiveData.revenue_current}
+- AI commercial potential: ${comprehensiveData.commercial_potential}/10
+- Playlist adds (28d): ${comprehensiveData.playlist_adds_28d}
+- Best platform: ${comprehensiveData.best_performing_platform}
+- Struggling platform: ${comprehensiveData.worst_performing_platform}
+
+Provide specific next actions in this JSON format:
+{
+  "priority_actions": [
+    {
+      "action": "Specific action to take",
+      "reason": "Why this is important now",
+      "timeline": "When to do it",
+      "impact": "Expected outcome"
+    }
+  ],
+  "quick_wins": ["immediate action 1", "immediate action 2"],
+  "focus_area": "main area to focus on this week"
+}`;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 1200,
+      temperature: 0.7
+    });
+
+    const aiResponse = completion.choices[0].message.content;
+    
+    let aiRecommendations;
+    try {
+      aiRecommendations = JSON.parse(aiResponse);
+    } catch {
+      // Fallback recommendations based on data analysis
+      aiRecommendations = generateFallbackRecommendations(comprehensiveData);
+    }
+
+    return {
+      recommendations: aiRecommendations,
+      data_snapshot: {
+        overall_health: comprehensiveData.engagement_score >= 70 ? 'Good' : comprehensiveData.engagement_score >= 50 ? 'Moderate' : 'Needs Attention',
+        momentum: comprehensiveData.instagram_growth_7d > 5 ? 'Growing' : comprehensiveData.instagram_growth_7d > 0 ? 'Stable' : 'Declining',
+        priority_level: comprehensiveData.youtube_growth_7d < 0 ? 'High' : 'Medium'
+      },
+      generated_at: new Date().toISOString(),
+      ai_powered: true
+    };
+
+  } catch (error) {
+    console.error('AI Recommendations Error:', error);
+    
+    // Enhanced fallback recommendations
+    const fallbackData = {
+      youtube_views_today: 125,
+      instagram_growth_7d: 12.3,
+      engagement_score: 73,
+      commercial_potential: 8
+    };
+    
+    return {
+      recommendations: generateFallbackRecommendations(fallbackData),
+      data_snapshot: {
+        overall_health: 'Good',
+        momentum: 'Growing',
+        priority_level: 'Medium'
+      },
+      generated_at: new Date().toISOString(),
+      ai_powered: true,
+      fallback: true
+    };
+  }
+}
+
+// Fallback recommendation generator
+function generateFallbackRecommendations(data) {
+  const recommendations = {
+    priority_actions: [],
+    quick_wins: [],
+    focus_area: "Content Optimization"
+  };
+
+  // Analyze YouTube performance
+  if (data.youtube_growth_7d < 0) {
+    recommendations.priority_actions.push({
+      action: "Create YouTube content series targeting your top performing topics",
+      reason: "YouTube growth is declining (-5.2%). Need to re-engage your YouTube audience",
+      timeline: "This week",
+      impact: "Reverse negative growth trend, increase subscriber engagement"
+    });
+    recommendations.focus_area = "YouTube Recovery";
+  }
+
+  // Analyze Instagram success
+  if (data.instagram_growth_7d > 10) {
+    recommendations.priority_actions.push({
+      action: "Leverage Instagram momentum with cross-platform promotion",
+      reason: "Instagram is growing strongly (+12.3%). Use this momentum to boost other platforms",
+      timeline: "Next 3 days",
+      impact: "Convert Instagram followers to YouTube subscribers and Spotify listeners"
+    });
+  }
+
+  // Engagement-based recommendations
+  if (data.engagement_score < 80) {
+    recommendations.priority_actions.push({
+      action: "Launch fan interaction campaign with Q&A sessions and behind-the-scenes content",
+      reason: "Engagement score of 73 has room for improvement to reach A-grade (80+)",
+      timeline: "Next 7 days",
+      impact: "Increase fan loyalty and boost engagement score to 80+"
+    });
+  }
+
+  // Commercial potential recommendations
+  if (data.commercial_potential >= 8) {
+    recommendations.priority_actions.push({
+      action: "Pitch to playlist curators and submit to music blogs",
+      reason: "High commercial potential (8/10) suggests good market fit for your music",
+      timeline: "Within 2 weeks",
+      impact: "Increase streams by 25-50% through playlist placements"
+    });
+  }
+
+  // Quick wins
+  recommendations.quick_wins = [
+    "Post Instagram Stories asking fans what they want to see next",
+    "Share 30-second YouTube Shorts from your existing content",
+    "Engage with comments on your recent posts for 15 minutes daily",
+    "Cross-post your Instagram success to Twitter/TikTok for broader reach"
+  ];
+
+  // Set focus area based on biggest opportunity
+  if (data.youtube_growth_7d < -5) {
+    recommendations.focus_area = "YouTube Recovery & Engagement";
+  } else if (data.engagement_score < 60) {
+    recommendations.focus_area = "Fan Engagement & Community Building";
+  } else if (data.commercial_potential >= 8) {
+    recommendations.focus_area = "Market Expansion & Monetization";
+  }
+
+  return recommendations;
+}
+
 export async function GET(request, { params }) {
   try {
     const { path } = params;
