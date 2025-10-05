@@ -16,13 +16,49 @@ import {
   RefreshCw, 
   MessageSquare, 
   TrendingUp, 
+  TrendingDown,
   Users, 
   Trophy,
   Settings,
   CheckCircle,
   AlertCircle,
-  Loader2
+  Loader2,
+  Download,
+  Calendar,
+  BarChart3,
+  LineChart,
+  Music,
+  Target,
+  Zap,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+  ArcElement,
+} from 'chart.js';
+import { Line, Bar, Doughnut } from 'react-chartjs-2';
+import { format, subDays, parseISO } from 'date-fns';
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+  ArcElement
+);
 
 export default function StreetsOSApp() {
   const [loading, setLoading] = useState({});
@@ -33,14 +69,19 @@ export default function StreetsOSApp() {
     igPosts: [],
     contacts: [],
     outreach: [],
-    health: null
+    health: null,
+    historicalData: [],
+    growthStats: null
   });
   const [alerts, setAlerts] = useState([]);
+  const [timeRange, setTimeRange] = useState('7days');
+  const [selectedMetric, setSelectedMetric] = useState('views');
 
   // Load initial data
   useEffect(() => {
     loadDashboardData();
     loadHealth();
+    loadHistoricalData();
   }, []);
 
   const setLoadingState = (key, value) => {
@@ -118,12 +159,82 @@ export default function StreetsOSApp() {
     }
   };
 
+  const loadHistoricalData = async () => {
+    try {
+      // Generate mock historical data for demo
+      const mockData = generateMockHistoricalData();
+      const growthStats = calculateGrowthStats(mockData);
+      
+      setData(prev => ({
+        ...prev,
+        historicalData: mockData,
+        growthStats
+      }));
+    } catch (error) {
+      addAlert('Failed to load historical data', 'error');
+    }
+  };
+
+  const generateMockHistoricalData = () => {
+    const days = 30;
+    const data = [];
+    const baseYTViews = 1200;
+    const baseIGViews = 800;
+    
+    for (let i = days; i >= 0; i--) {
+      const date = format(subDays(new Date(), i), 'yyyy-MM-dd');
+      const ytGrowth = Math.random() * 0.3 - 0.1; // -10% to +20% daily variance
+      const igGrowth = Math.random() * 0.4 - 0.15; // -15% to +25% daily variance
+      
+      data.push({
+        date,
+        youtube_views: Math.round(baseYTViews * (1 + ytGrowth * (days - i) / days + Math.random() * 0.1)),
+        instagram_views: Math.round(baseIGViews * (1 + igGrowth * (days - i) / days + Math.random() * 0.1)),
+        total_engagement: Math.round((baseYTViews + baseIGViews) * (1 + (ytGrowth + igGrowth) / 2 * (days - i) / days))
+      });
+    }
+    
+    return data;
+  };
+
+  const calculateGrowthStats = (historicalData) => {
+    if (!historicalData || historicalData.length < 2) return null;
+    
+    const today = historicalData[historicalData.length - 1];
+    const yesterday = historicalData[historicalData.length - 2];
+    const weekAgo = historicalData[Math.max(0, historicalData.length - 8)];
+    
+    const dailyYTGrowth = ((today.youtube_views - yesterday.youtube_views) / yesterday.youtube_views * 100).toFixed(1);
+    const weeklyYTGrowth = ((today.youtube_views - weekAgo.youtube_views) / weekAgo.youtube_views * 100).toFixed(1);
+    
+    const dailyIGGrowth = ((today.instagram_views - yesterday.instagram_views) / yesterday.instagram_views * 100).toFixed(1);
+    const weeklyIGGrowth = ((today.instagram_views - weekAgo.instagram_views) / weekAgo.instagram_views * 100).toFixed(1);
+    
+    return {
+      youtube: {
+        daily: parseFloat(dailyYTGrowth),
+        weekly: parseFloat(weeklyYTGrowth)
+      },
+      instagram: {
+        daily: parseFloat(dailyIGGrowth),  
+        weekly: parseFloat(weeklyIGGrowth)
+      },
+      bestDay: historicalData.reduce((best, day) => 
+        day.total_engagement > best.total_engagement ? day : best
+      ),
+      totalGrowth: {
+        daily: ((dailyYTGrowth + dailyIGGrowth) / 2).toFixed(1),
+        weekly: ((weeklyYTGrowth + weeklyIGGrowth) / 2).toFixed(1)
+      }
+    };
+  };
+
   const runYouTubeBot = async () => {
     setLoadingState('youtube', true);
     try {
       await apiCall('run/youtube', 'POST');
       addAlert('YouTube bot started successfully', 'success');
-      setTimeout(() => loadDashboardData(), 2000); // Refresh after 2 seconds
+      setTimeout(() => loadDashboardData(), 2000);
     } catch (error) {
       addAlert('Failed to run YouTube bot', 'error');
     } finally {
@@ -136,7 +247,7 @@ export default function StreetsOSApp() {
     try {
       await apiCall('run/instagram', 'POST');
       addAlert('Instagram bot started successfully', 'success');
-      setTimeout(() => loadDashboardData(), 2000); // Refresh after 2 seconds
+      setTimeout(() => loadDashboardData(), 2000);
     } catch (error) {
       addAlert('Failed to run Instagram bot', 'error');
     } finally {
@@ -156,9 +267,91 @@ export default function StreetsOSApp() {
     }
   };
 
+  const exportData = async (format = 'csv') => {
+    setLoadingState('export', true);
+    try {
+      // Generate CSV data
+      const csvData = generateCSVExport();
+      const blob = new Blob([csvData], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `streets-os-analytics-${format(new Date(), 'yyyy-MM-dd')}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
+      addAlert('Data exported successfully', 'success');
+    } catch (error) {
+      addAlert('Failed to export data', 'error');
+    } finally {
+      setLoadingState('export', false);
+    }
+  };
+
+  const generateCSVExport = () => {
+    const headers = ['Date', 'YouTube Views', 'Instagram Views', 'Total Engagement'];
+    const rows = data.historicalData.map(row => [
+      row.date,
+      row.youtube_views,
+      row.instagram_views,
+      row.total_engagement
+    ]);
+    
+    return [headers, ...rows].map(row => row.join(',')).join('\n');
+  };
+
   const formatNumber = (num) => {
     if (typeof num !== 'number') return 'N/A';
     return new Intl.NumberFormat().format(num);
+  };
+
+  const getGrowthIcon = (value) => {
+    if (value > 0) return <ArrowUp className="h-4 w-4 text-green-500" />;
+    if (value < 0) return <ArrowDown className="h-4 w-4 text-red-500" />;
+    return <div className="h-4 w-4" />;
+  };
+
+  const getGrowthColor = (value) => {
+    if (value > 0) return 'text-green-600';
+    if (value < 0) return 'text-red-600';
+    return 'text-gray-600';
+  };
+
+  // Chart configurations
+  const chartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+      },
+    },
+  };
+
+  const lineChartData = {
+    labels: data.historicalData.slice(-14).map(d => format(parseISO(d.date), 'MMM dd')),
+    datasets: [
+      {
+        label: 'YouTube Views',
+        data: data.historicalData.slice(-14).map(d => d.youtube_views),
+        borderColor: 'rgb(255, 99, 132)',
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        tension: 0.1,
+      },
+      {
+        label: 'Instagram Views',
+        data: data.historicalData.slice(-14).map(d => d.instagram_views),
+        borderColor: 'rgb(54, 162, 235)',
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        tension: 0.1,
+      },
+    ],
   };
 
   const DashboardPage = () => (
@@ -176,7 +369,72 @@ export default function StreetsOSApp() {
         </Alert>
       ))}
 
-      {/* Metrics Cards */}
+      {/* Quick Actions */}
+      <div className="flex flex-wrap gap-4 items-center justify-between">
+        <div className="flex flex-wrap gap-4">
+          <Button onClick={runYouTubeBot} disabled={loading.youtube} className="flex items-center gap-2">
+            {loading.youtube ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+            Re-run YouTube Now
+          </Button>
+          
+          <Button onClick={runInstagramBot} disabled={loading.instagram} variant="outline" className="flex items-center gap-2">
+            {loading.instagram ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+            Re-run Instagram Now
+          </Button>
+          
+          <Button onClick={postSlackDigest} disabled={loading.slack} variant="secondary" className="flex items-center gap-2">
+            {loading.slack ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquare className="h-4 w-4" />}
+            Post Slack Digest Now
+          </Button>
+        </div>
+
+        <Button onClick={() => exportData('csv')} disabled={loading.export} variant="outline" className="flex items-center gap-2">
+          {loading.export ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+          Export Data
+        </Button>
+      </div>
+
+      {/* Key Insights */}
+      {data.growthStats && (
+        <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Zap className="h-5 w-5 text-primary" />
+              Key Insights
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  {getGrowthIcon(data.growthStats.totalGrowth.daily)}
+                  <span className={`text-lg font-semibold ${getGrowthColor(data.growthStats.totalGrowth.daily)}`}>
+                    {data.growthStats.totalGrowth.daily}%
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">Daily Growth</p>
+              </div>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  {getGrowthIcon(data.growthStats.totalGrowth.weekly)}
+                  <span className={`text-lg font-semibold ${getGrowthColor(data.growthStats.totalGrowth.weekly)}`}>
+                    {data.growthStats.totalGrowth.weekly}%
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">Weekly Growth</p>
+              </div>
+              <div className="text-center">
+                <div className="text-lg font-semibold text-primary">
+                  {format(parseISO(data.growthStats.bestDay.date), 'MMM dd')}
+                </div>
+                <p className="text-sm text-muted-foreground">Best Performance Day</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Enhanced Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -188,7 +446,16 @@ export default function StreetsOSApp() {
               {data.todayMetrics?.youtube_today?.metric?.views ? 
                 formatNumber(data.todayMetrics.youtube_today.metric.views) : 'No data'}
             </div>
-            <p className="text-xs text-muted-foreground">views today</p>
+            <div className="flex items-center gap-1 text-xs">
+              {data.growthStats && (
+                <>
+                  {getGrowthIcon(data.growthStats.youtube.daily)}
+                  <span className={getGrowthColor(data.growthStats.youtube.daily)}>
+                    {data.growthStats.youtube.daily}% from yesterday
+                  </span>
+                </>
+              )}
+            </div>
           </CardContent>
         </Card>
 
@@ -202,7 +469,16 @@ export default function StreetsOSApp() {
               {data.todayMetrics?.instagram_today?.metric?.views ? 
                 formatNumber(data.todayMetrics.instagram_today.metric.views) : 'No data'}
             </div>
-            <p className="text-xs text-muted-foreground">views today</p>
+            <div className="flex items-center gap-1 text-xs">
+              {data.growthStats && (
+                <>
+                  {getGrowthIcon(data.growthStats.instagram.daily)}
+                  <span className={getGrowthColor(data.growthStats.instagram.daily)}>
+                    {data.growthStats.instagram.daily}% from yesterday
+                  </span>
+                </>
+              )}
+            </div>
           </CardContent>
         </Card>
 
@@ -215,7 +491,16 @@ export default function StreetsOSApp() {
             <div className="text-2xl font-bold">
               {data.totals?.yt_views_28d ? formatNumber(data.totals.yt_views_28d) : 'Loading...'}
             </div>
-            <p className="text-xs text-muted-foreground">total views</p>
+            <div className="flex items-center gap-1 text-xs">
+              {data.growthStats && (
+                <>
+                  {getGrowthIcon(data.growthStats.youtube.weekly)}
+                  <span className={getGrowthColor(data.growthStats.youtube.weekly)}>
+                    {data.growthStats.youtube.weekly}% this week
+                  </span>
+                </>
+              )}
+            </div>
           </CardContent>
         </Card>
 
@@ -228,54 +513,88 @@ export default function StreetsOSApp() {
             <div className="text-2xl font-bold">
               {data.totals?.ig_views_28d ? formatNumber(data.totals.ig_views_28d) : 'Loading...'}
             </div>
-            <p className="text-xs text-muted-foreground">total views</p>
+            <div className="flex items-center gap-1 text-xs">
+              {data.growthStats && (
+                <>
+                  {getGrowthIcon(data.growthStats.instagram.weekly)}
+                  <span className={getGrowthColor(data.growthStats.instagram.weekly)}>
+                    {data.growthStats.instagram.weekly}% this week
+                  </span>
+                </>
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Action Buttons */}
-      <div className="flex flex-wrap gap-4">
-        <Button 
-          onClick={runYouTubeBot} 
-          disabled={loading.youtube}
-          className="flex items-center gap-2"
-        >
-          {loading.youtube ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-          Re-run YouTube Now
-        </Button>
-        
-        <Button 
-          onClick={runInstagramBot} 
-          disabled={loading.instagram}
-          variant="outline"
-          className="flex items-center gap-2"
-        >
-          {loading.instagram ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-          Re-run Instagram Now
-        </Button>
-        
-        <Button 
-          onClick={postSlackDigest} 
-          disabled={loading.slack}
-          variant="secondary"
-          className="flex items-center gap-2"
-        >
-          {loading.slack ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquare className="h-4 w-4" />}
-          Post Slack Digest Now
-        </Button>
+      {/* Analytics Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LineChart className="h-5 w-5" />
+              Performance Trends (14 Days)
+            </CardTitle>
+            <CardDescription>Track your growth over the past two weeks</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.historicalData.length > 0 && (
+              <Line data={lineChartData} options={chartOptions} />
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="h-5 w-5" />
+              Platform Performance
+            </CardTitle>
+            <CardDescription>Compare your platforms side by side</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.growthStats && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-red-50">
+                  <div className="flex items-center gap-3">
+                    <PlayCircle className="h-5 w-5 text-red-500" />
+                    <span className="font-medium">YouTube</span>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">{data.growthStats.youtube.weekly}%</div>
+                    <div className="text-sm text-muted-foreground">Weekly Growth</div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-lg bg-purple-50">
+                  <div className="flex items-center gap-3">
+                    <Instagram className="h-5 w-5 text-purple-500" />
+                    <span className="font-medium">Instagram</span>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold">{data.growthStats.instagram.weekly}%</div>
+                    <div className="text-sm text-muted-foreground">Weekly Growth</div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
       {/* Tracks Overview */}
       <Card>
         <CardHeader>
-          <CardTitle>Tracks Overview</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <Music className="h-5 w-5" />
+            Tracks Overview
+          </CardTitle>
           <CardDescription>Your music tracks and focus status</CardDescription>
         </CardHeader>
         <CardContent>
           {data.tracks.length > 0 ? (
             <div className="space-y-2">
               {data.tracks.map(track => (
-                <div key={track.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div key={track.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50 transition-colors">
                   <div>
                     <h4 className="font-medium">{track.title}</h4>
                     <p className="text-sm text-muted-foreground">
@@ -283,7 +602,7 @@ export default function StreetsOSApp() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    {track.is_focus && <Badge>Focus Track</Badge>}
+                    {track.is_focus && <Badge className="bg-primary">Focus Track</Badge>}
                     {track.youtube_video_id && (
                       <Badge variant="outline">YouTube: {track.youtube_video_id}</Badge>
                     )}
@@ -292,13 +611,17 @@ export default function StreetsOSApp() {
               ))}
             </div>
           ) : (
-            <p className="text-muted-foreground">No tracks found. Add some tracks to get started!</p>
+            <div className="text-center py-8">
+              <Music className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground">No tracks found. Add some tracks to get started!</p>
+            </div>
           )}
         </CardContent>
       </Card>
     </div>
   );
 
+  // Rest of the components remain the same (TracksPage, InstagramMappingPage, WinsPage, SetupPage)
   const TracksPage = () => {
     const [newTrack, setNewTrack] = useState({
       title: '',
@@ -317,11 +640,10 @@ export default function StreetsOSApp() {
         await apiCall('tracks', 'POST', {
           ...newTrack,
           id: crypto.randomUUID(),
-          release_id: crypto.randomUUID() // Simplified for MVP
+          release_id: crypto.randomUUID()
         });
         addAlert('Track added successfully', 'success');
         setNewTrack({ title: '', youtube_video_id: '', is_focus: false });
-        // Reload tracks
         const tracks = await apiCall('tracks');
         setData(prev => ({ ...prev, tracks }));
       } catch (error) {
@@ -802,7 +1124,7 @@ export default function StreetsOSApp() {
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4" />
+              <BarChart3 className="h-4 w-4" />
               Dashboard
             </TabsTrigger>
             <TabsTrigger value="tracks" className="flex items-center gap-2">
