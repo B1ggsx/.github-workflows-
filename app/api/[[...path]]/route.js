@@ -880,6 +880,45 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'ai/competitor-intelligence':
+        {
+          // AI Competitor Intelligence Engine
+          const { artist_genre, artist_style, monthly_listeners } = request.nextUrl.searchParams;
+          
+          try {
+            const competitorIntel = await generateCompetitorIntelligence(
+              artist_genre || 'Hip-Hop',
+              artist_style || 'energetic',
+              parseInt(monthly_listeners) || 15000
+            );
+            return NextResponse.json(competitorIntel);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'ai/market-positioning':
+        {
+          // Market positioning analysis
+          try {
+            const positioning = await generateMarketPositioning();
+            return NextResponse.json(positioning);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'ai/opportunity-alerts':
+        {
+          // Real-time opportunity alerts based on competitor activity
+          try {
+            const opportunities = generateOpportunityAlerts();
+            return NextResponse.json(opportunities);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
