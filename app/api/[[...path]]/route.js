@@ -744,6 +744,461 @@ function generateFallbackDJResults(genre, location, radius, subscriptionTier) {
   };
 }
 
+// Distribution Platforms Data
+function getDistributionPlatforms() {
+  return {
+    platforms: [
+      {
+        id: 'distrokid',
+        name: 'DistroKid',
+        logo: 'https://distrokid.com/images/dk-logo.png',
+        pricing: '$19.99/year',
+        features: ['Unlimited uploads', 'Keep 100% royalties', 'Fast distribution', 'Spotify for Artists access'],
+        supported_platforms: 150,
+        payout_frequency: 'Monthly',
+        popularity: 95,
+        beginner_friendly: true,
+        pro_features: ['HyperFollow', 'Leave a Legacy', 'Musician Plus']
+      },
+      {
+        id: 'cdbaby',
+        name: 'CD Baby',
+        logo: 'https://cdbaby.com/images/logo.png',
+        pricing: '$9.95 per single, $29 per album',
+        features: ['Keep 91% royalties', 'Physical distribution', 'Sync licensing', 'Publishing admin'],
+        supported_platforms: 150,
+        payout_frequency: 'Weekly',
+        popularity: 88,
+        beginner_friendly: true,
+        pro_features: ['Show.co integration', 'Sync opportunities', 'Publishing services']
+      },
+      {
+        id: 'tunecore',
+        name: 'TuneCore',
+        logo: 'https://tunecore.com/images/logo.png',
+        pricing: '$14.99/year per single, $49.99/year per album',
+        features: ['Keep 100% royalties', 'Daily trend reports', 'Social media optimization'],
+        supported_platforms: 150,
+        payout_frequency: 'Monthly',
+        popularity: 82,
+        beginner_friendly: true,
+        pro_features: ['Music publishing admin', 'Sync licensing', 'Artist development']
+      },
+      {
+        id: 'landr',
+        name: 'LANDR',
+        logo: 'https://landr.com/images/logo.png',
+        pricing: '$11.99/month',
+        features: ['AI mastering included', 'Unlimited releases', 'Collaboration tools'],
+        supported_platforms: 150,
+        payout_frequency: 'Monthly',
+        popularity: 75,
+        beginner_friendly: true,
+        pro_features: ['Pro mastering', 'Sample library', 'Plugin subscriptions']
+      },
+      {
+        id: 'amuse',
+        name: 'Amuse',
+        logo: 'https://amuse.io/images/logo.png',
+        pricing: 'Free tier available, $49.99/year pro',
+        features: ['Free distribution', 'Keep 100% royalties', 'Record deal opportunities'],
+        supported_platforms: 100,
+        payout_frequency: 'Monthly',
+        popularity: 70,
+        beginner_friendly: true,
+        pro_features: ['Fast-track releases', 'Playlist pitching', 'Advanced analytics']
+      },
+      {
+        id: 'stem',
+        name: 'Stem',
+        logo: 'https://stem.is/images/logo.png',
+        pricing: 'Free + revenue share',
+        features: ['Automated splits', 'Real-time payments', 'Collaborative accounting'],
+        supported_platforms: 120,
+        payout_frequency: 'Instant',
+        popularity: 65,
+        beginner_friendly: false,
+        pro_features: ['Advanced analytics', 'Tax documentation', 'Label services']
+      }
+    ],
+    recommendations: {
+      beginner: 'distrokid',
+      professional: 'cdbaby',
+      collaborative: 'stem',
+      budget: 'amuse'
+    }
+  };
+}
+
+// Streaming Platforms Data
+function getStreamingPlatforms(trackId) {
+  return {
+    platforms: [
+      {
+        id: 'spotify',
+        name: 'Spotify',
+        logo: 'spotify-logo.png',
+        status: 'live',
+        url: 'https://open.spotify.com/track/example',
+        streams: 12450,
+        revenue: 49.80,
+        market_share: 31.1,
+        growth: 15.3,
+        playlist_adds: 23,
+        saves: 1240,
+        last_updated: '2024-10-05'
+      },
+      {
+        id: 'apple_music',
+        name: 'Apple Music',
+        logo: 'apple-music-logo.png',
+        status: 'live',
+        url: 'https://music.apple.com/us/album/example',
+        streams: 8920,
+        revenue: 71.36,
+        market_share: 15.8,
+        growth: 8.7,
+        playlist_adds: 12,
+        saves: 890,
+        last_updated: '2024-10-05'
+      },
+      {
+        id: 'amazon_music',
+        name: 'Amazon Music',
+        logo: 'amazon-music-logo.png',
+        status: 'live',
+        url: 'https://music.amazon.com/albums/example',
+        streams: 3240,
+        revenue: 19.44,
+        market_share: 12.8,
+        growth: 22.1,
+        playlist_adds: 5,
+        saves: 324,
+        last_updated: '2024-10-05'
+      },
+      {
+        id: 'youtube_music',
+        name: 'YouTube Music',
+        logo: 'youtube-music-logo.png',
+        status: 'live',
+        url: 'https://music.youtube.com/watch?v=example',
+        streams: 15670,
+        revenue: 31.34,
+        market_share: 8.9,
+        growth: 35.2,
+        playlist_adds: 18,
+        saves: 1567,
+        last_updated: '2024-10-05'
+      },
+      {
+        id: 'tidal',
+        name: 'Tidal',
+        logo: 'tidal-logo.png',
+        status: 'pending',
+        url: null,
+        streams: 0,
+        revenue: 0,
+        market_share: 1.1,
+        growth: 0,
+        playlist_adds: 0,
+        saves: 0,
+        last_updated: 'Not released'
+      }
+    ],
+    summary: {
+      total_streams: 40280,
+      total_revenue: 171.94,
+      best_performer: 'youtube_music',
+      fastest_growing: 'youtube_music',
+      highest_revenue_per_stream: 'apple_music'
+    }
+  };
+}
+
+// AI-powered Release Checklist Generator
+async function generateReleaseChecklist(trackId, releaseDate, genre) {
+  try {
+    const prompt = `Generate a comprehensive release checklist for a ${genre} track releasing on ${releaseDate}. 
+
+Create a detailed timeline with tasks for:
+- Pre-release (4-6 weeks before)
+- Release week
+- Post-release (2 weeks after)
+
+Include tasks for:
+- Distribution setup
+- Marketing preparation  
+- Social media planning
+- Playlist submissions
+- Press outreach
+
+Return as JSON with timeline phases and specific tasks.`;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 1500,
+      temperature: 0.7
+    });
+
+    const aiResponse = completion.choices[0].message.content;
+    
+    let checklist;
+    try {
+      checklist = JSON.parse(aiResponse);
+    } catch {
+      checklist = getFallbackReleaseChecklist(genre, releaseDate);
+    }
+
+    return {
+      checklist,
+      track_id: trackId,
+      release_date: releaseDate,
+      genre,
+      ai_generated: true
+    };
+    
+  } catch (error) {
+    console.error('Release Checklist Error:', error);
+    return {
+      checklist: getFallbackReleaseChecklist(genre, releaseDate),
+      track_id: trackId,
+      release_date: releaseDate,
+      genre,
+      ai_generated: true,
+      fallback: true
+    };
+  }
+}
+
+// Platform Performance Analytics
+function generatePlatformPerformance(trackId) {
+  return {
+    track_id: trackId,
+    performance_summary: {
+      total_streams: 42340,
+      total_revenue: 189.23,
+      growth_rate: 18.7,
+      top_platform: 'Spotify',
+      emerging_platform: 'YouTube Music'
+    },
+    platform_breakdown: [
+      {
+        platform: 'Spotify',
+        streams: 15420,
+        revenue: 61.68,
+        percentage_share: 36.4,
+        growth_7d: 12.5,
+        playlists: 45,
+        countries: ['US', 'CA', 'UK', 'DE', 'AU']
+      },
+      {
+        platform: 'Apple Music',
+        streams: 9840,
+        revenue: 78.72,
+        percentage_share: 23.2,
+        growth_7d: 8.3,
+        playlists: 23,
+        countries: ['US', 'CA', 'UK', 'JP', 'AU']
+      },
+      {
+        platform: 'YouTube Music',
+        streams: 12670,
+        revenue: 25.34,
+        percentage_share: 29.9,
+        growth_7d: 45.7,
+        playlists: 12,
+        countries: ['US', 'IN', 'BR', 'MX', 'PH']
+      },
+      {
+        platform: 'Amazon Music',
+        streams: 4410,
+        revenue: 23.49,
+        percentage_share: 10.4,
+        growth_7d: 15.2,
+        playlists: 8,
+        countries: ['US', 'DE', 'UK', 'JP']
+      }
+    ],
+    insights: [
+      "YouTube Music showing highest growth (+45.7%) - focus marketing efforts here",
+      "Apple Music has highest revenue per stream - target premium listeners",
+      "Spotify dominates streams but consider playlist pitching for more exposure",
+      "Amazon Music growth indicates good potential in German market"
+    ],
+    recommendations: [
+      "Submit to YouTube Music playlists - fastest growing platform",
+      "Create Apple Music exclusive content for higher revenue streams",
+      "Focus on German market expansion through Amazon Music",
+      "Increase Spotify playlist submissions for broader reach"
+    ]
+  };
+}
+
+// AI Track Optimization
+async function generateTrackOptimization(trackId, genre, currentPerformance) {
+  try {
+    const prompt = `Analyze this ${genre} track performance and provide optimization recommendations:
+
+Current Performance:
+- Total streams: ${currentPerformance || '25000'}
+- Growth rate: 12.5%
+- Top platform: Spotify
+- Revenue: $89.50
+
+Provide specific optimization strategies for:
+1. Platform-specific improvements
+2. Marketing tactics
+3. Playlist targeting
+4. Release timing
+5. Audience development
+
+Return as detailed JSON with actionable recommendations.`;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 1200,
+      temperature: 0.7
+    });
+
+    const aiResponse = completion.choices[0].message.content;
+    
+    let optimization;
+    try {
+      optimization = JSON.parse(aiResponse);
+    } catch {
+      optimization = getFallbackOptimization(genre, trackId);
+    }
+
+    return {
+      optimization,
+      track_id: trackId,
+      genre,
+      current_performance: currentPerformance,
+      ai_powered: true
+    };
+    
+  } catch (error) {
+    console.error('Track Optimization Error:', error);
+    return {
+      optimization: getFallbackOptimization(genre, trackId),
+      track_id: trackId,
+      genre,
+      current_performance: currentPerformance,
+      ai_powered: true,
+      fallback: true
+    };
+  }
+}
+
+// Fallback functions
+function getFallbackReleaseChecklist(genre, releaseDate) {
+  return {
+    pre_release: {
+      "6_weeks_before": [
+        "Set up distribution through DistroKid/CD Baby",
+        "Create ISRC codes and metadata",
+        "Design album artwork (3000x3000px minimum)",
+        "Write track description and bio",
+        "Plan social media content calendar"
+      ],
+      "4_weeks_before": [
+        "Submit to Spotify Editorial playlists",
+        "Pitch to music blogs and press",
+        "Create press kit with high-res photos",
+        "Set up pre-save campaigns",
+        "Book recording for music video"
+      ],
+      "2_weeks_before": [
+        "Finalize marketing materials",
+        "Schedule social media posts",
+        "Reach out to playlist curators",
+        "Prepare email newsletter announcement",
+        "Set up tracking pixels for ads"
+      ],
+      "1_week_before": [
+        "Double-check all platform links",
+        "Prepare day-of release content",
+        "Schedule release day social posts",
+        "Alert your contact list",
+        "Set up Google Alerts for track name"
+      ]
+    },
+    release_week: [
+      "Post release announcement on all socials",
+      "Send to your email list",
+      "Share in relevant Facebook groups",
+      "Submit to user-generated playlists",
+      "Engage with early listeners and comments",
+      "Monitor streaming numbers hourly",
+      "Thank supporters and repost shares"
+    ],
+    post_release: {
+      "week_1": [
+        "Analyze first week performance data",
+        "Follow up with playlist curators",
+        "Share streaming milestones",
+        "Create behind-the-scenes content",
+        "Plan music video or lyric video"
+      ],
+      "week_2": [
+        "Submit to additional playlists",
+        "Reach out to radio DJs",
+        "Create remix or acoustic version",
+        "Plan live performance or virtual show",
+        "Gather fan feedback for next release"
+      ]
+    }
+  };
+}
+
+function getFallbackOptimization(genre, trackId) {
+  return {
+    platform_specific: {
+      spotify: [
+        "Submit to more user-generated playlists in your genre",
+        "Create canvas videos for visual engagement",
+        "Optimize artist profile with regular updates"
+      ],
+      apple_music: [
+        "Focus on high-quality audio promotion",
+        "Target premium subscriber demographics",
+        "Utilize Shazam integration opportunities"
+      ],
+      youtube_music: [
+        "Create official music video",
+        "Optimize for YouTube search with good titles/descriptions",
+        "Leverage YouTube Shorts for discovery"
+      ]
+    },
+    marketing_tactics: [
+      `Create ${genre}-specific content for TikTok trends`,
+      "Partner with micro-influencers in your genre",
+      "Run targeted Facebook/Instagram ads to lookalike audiences",
+      "Engage with genre-specific online communities"
+    ],
+    playlist_targeting: [
+      `Submit to independent ${genre} playlists`,
+      "Create your own branded playlist with similar artists",
+      "Collaborate with other artists for playlist exchanges",
+      "Target mood-based playlists that fit your track"
+    ],
+    audience_development: [
+      "Build email list with exclusive content",
+      "Host live streaming sessions regularly",
+      "Create consistent content schedule",
+      "Engage authentically with fans daily"
+    ],
+    priority_actions: [
+      "Focus 60% effort on YouTube Music (fastest growing)",
+      "Submit to 10 new playlists this week",
+      "Create 3 pieces of social content per platform daily",
+      "Set up retargeting ads for website visitors"
+    ]
+  };
+}
+
 // AI Music Insights Generator
 async function generateMusicInsights(trackTitle, genre = 'Hip-Hop', mood = 'energetic', duration = '3:30') {
   try {
