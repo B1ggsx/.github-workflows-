@@ -1997,7 +1997,7 @@ export default function StreetsOSApp() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <TrendingUpIcon className="h-5 w-5 text-green-600" />
+              <TrendingUp className="h-5 w-5 text-green-600" />
               Industry Intelligence
             </CardTitle>
             <CardDescription>Current market trends and emerging opportunities</CardDescription>
