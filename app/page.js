@@ -2200,6 +2200,10 @@ export default function StreetsOSApp() {
             <CompetitorIntelPage />
           </TabsContent>
 
+          <TabsContent value="dj-discovery">
+            <DJDiscoveryPage />
+          </TabsContent>
+
           <TabsContent value="tracks">
             <TracksPage />
           </TabsContent>
