@@ -280,6 +280,76 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'ai/music-insights':
+        {
+          // AI Music Insights - Analyze track performance and predict success
+          const { track_title, genre, mood, duration } = request.nextUrl.searchParams;
+          
+          try {
+            const aiInsights = await generateMusicInsights(track_title || 'Unknown Track', genre, mood, duration);
+            return NextResponse.json(aiInsights);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'fan-engagement/sentiment':
+        {
+          // Fan Engagement - Analyze comment sentiment
+          const { comments } = request.nextUrl.searchParams;
+          const commentList = comments ? comments.split('|') : [
+            "Love this track! Amazing work!",
+            "This is fire! Keep it up!",
+            "Not my favorite but still good",
+            "When is the next release coming?",
+            "This beat is incredible!"
+          ];
+
+          const sentimentAnalysis = analyzeSentiment(commentList);
+          return NextResponse.json(sentimentAnalysis);
+        }
+
+      case 'fan-engagement/geographic':
+        {
+          // Fan Geographic Distribution (Mock data)
+          const geoData = generateGeographicData();
+          return NextResponse.json(geoData);
+        }
+
+      case 'revenue/calculator':
+        {
+          // Revenue Calculator
+          const { youtube_views, instagram_views, spotify_streams } = request.nextUrl.searchParams;
+          
+          const revenueData = calculateRevenue({
+            youtube_views: parseInt(youtube_views) || 0,
+            instagram_views: parseInt(instagram_views) || 0,
+            spotify_streams: parseInt(spotify_streams) || 0
+          });
+          
+          return NextResponse.json(revenueData);
+        }
+
+      case 'ai/performance-predictor':
+        {
+          // AI Performance Predictor
+          const { track_data } = request.nextUrl.searchParams;
+          
+          try {
+            const prediction = await predictTrackPerformance(track_data);
+            return NextResponse.json(prediction);
+          } catch (error) {
+            return NextResponse.json({ error: error.message }, { status: 500 });
+          }
+        }
+
+      case 'fan-engagement/engagement-score':
+        {
+          // Calculate overall fan engagement score
+          const engagementScore = calculateEngagementScore();
+          return NextResponse.json(engagementScore);
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
