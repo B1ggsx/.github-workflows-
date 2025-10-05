@@ -97,6 +97,7 @@ export default function StreetsOSApp() {
     loadDashboardData();
     loadHealth();
     loadHistoricalData();
+    loadGameChangingFeatures();
   }, []);
 
   const setLoadingState = (key, value) => {
