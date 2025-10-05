@@ -54,6 +54,60 @@ async function callSlack(message) {
   return response;
 }
 
+// Helper function to calculate performance score
+function calculatePerformanceScore(todayData, spotifyData) {
+  const youtube = todayData.find(d => d.source === 'youtube');
+  const instagram = todayData.find(d => d.source === 'instagram');
+  
+  let score = 0;
+  
+  // YouTube performance (0-30 points)
+  if (youtube?.metric?.views) {
+    score += Math.min(30, (youtube.metric.views / 1000) * 10);
+  }
+  
+  // Instagram performance (0-30 points)
+  if (instagram?.metric?.views) {
+    score += Math.min(30, (instagram.metric.views / 500) * 10);
+  }
+  
+  // Spotify performance (0-40 points)
+  if (spotifyData?.monthly_listeners) {
+    score += Math.min(40, (spotifyData.monthly_listeners / 10000) * 20);
+    if (spotifyData.growth?.monthly_listeners > 0) {
+      score += Math.min(20, spotifyData.growth.monthly_listeners);
+    }
+  }
+  
+  return Math.round(score);
+}
+
+// Helper function to generate recommendations
+function generateRecommendations(todayData, spotifyData) {
+  const recommendations = [];
+  
+  const youtube = todayData.find(d => d.source === 'youtube');
+  const instagram = todayData.find(d => d.source === 'instagram');
+  
+  if (!youtube?.metric?.views || youtube.metric.views < 100) {
+    recommendations.push("🎥 Consider posting more YouTube content - your views are low today");
+  }
+  
+  if (!instagram?.metric?.views || instagram.metric.views < 50) {
+    recommendations.push("📸 Instagram engagement could be improved - try posting more engaging content");
+  }
+  
+  if (spotifyData?.growth?.monthly_listeners < 5) {
+    recommendations.push("🎵 Focus on Spotify growth - your monthly listener growth is below 5%");
+  }
+  
+  if (recommendations.length === 0) {
+    recommendations.push("🚀 Great job! All metrics are performing well. Keep up the momentum!");
+  }
+  
+  return recommendations;
+}
+
 export async function GET(request, { params }) {
   try {
     const { path } = params;
