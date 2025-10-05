@@ -40,7 +40,13 @@ import {
   Sparkles,
   MapPin,
   MessageCircle,
-  TrendingUpIcon
+  TrendingUpIcon,
+  Users2,
+  Shield,
+  Eye,
+  Sword,
+  Crown,
+  Crosshairs
 } from 'lucide-react';
 import {
   Chart as ChartJS,
