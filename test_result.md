@@ -239,15 +239,18 @@ backend:
 
   - task: "Win Logging and Slack Trophy"
     implemented: true
-    working: false
+    working: "NA"
     file: "app/api/[[...path]]/route.js"
     stuck_count: 1
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: false
           agent: "testing"
           comment: "POST /api/win endpoint failing with UUID validation error for contact_id. Returns 500 status code instead of proper error handling."
+        - working: "NA"
+          agent: "main"
+          comment: "Added UUID format validation to return 400 on invalid contact_id and kept Slack post fallback on DB failure; also moved OpenAI to use EMERGENT_LLM_KEY from env. Please retest."
 
 frontend:
   - task: "Frontend Testing"
