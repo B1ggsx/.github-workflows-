@@ -1835,90 +1835,183 @@ export default function StreetsOSApp() {
 
   const InstagramMappingPage = () => {
     const [igPosts, setIgPosts] = useState([]);
-    const [mapping, setMapping] = useState({});
+    const [mappings, setMappings] = useState({}); // { ig_media_id: track_id }
+    const [selected, setSelected] = useState({}); // { ig_media_id: true }
+    const [filters, setFilters] = useState({ q: '', from: '', to: '' });
+    const [bulkTrack, setBulkTrack] = useState('');
+    const [localLoading, setLocalLoading] = useState({ sync: false, bulk: false });
 
     useEffect(() => {
-      loadIgPosts();
+      refresh();
     }, []);
 
-    const loadIgPosts = async () => {
+    const refresh = async () => {
       try {
-        const posts = await apiCall('ig-posts');
-        setIgPosts(posts);
-      } catch (error) {
-        addAlert('Failed to load Instagram posts', 'error');
+        setLocalLoading((p) => ({ ...p, sync: true }));
+        const [posts, mapRows] = await Promise.all([
+          apiCall('ig-posts'),
+          apiCall('ig-post-map').catch(() => [])
+        ]);
+        setIgPosts(Array.isArray(posts) ? posts : []);
+        const mapObj = {};
+        (Array.isArray(mapRows) ? mapRows : []).forEach((r) => {
+          if (r?.ig_media_id && r?.track_id) mapObj[r.ig_media_id] = r.track_id;
+        });
+        setMappings(mapObj);
+      } catch (err) {
+        addAlert('Failed to load Instagram data', 'error');
+      } finally {
+        setLocalLoading((p) => ({ ...p, sync: false }));
       }
     };
 
     const saveMapping = async (igMediaId, trackId) => {
       if (!trackId) return;
-
       try {
-        await apiCall('map/ig', 'POST', {
-          ig_media_id: igMediaId,
-          track_id: trackId
-        });
-        addAlert('Instagram post mapped successfully', 'success');
-        setMapping(prev => ({ ...prev, [igMediaId]: trackId }));
-      } catch (error) {
+        await apiCall('map/ig', 'POST', { ig_media_id: igMediaId, track_id: trackId });
+        setMappings((prev) => ({ ...prev, [igMediaId]: trackId }));
+        addAlert('Instagram post mapped', 'success');
+      } catch (e) {
         addAlert('Failed to map Instagram post', 'error');
       }
     };
+
+    const toggleSelect = (mediaId) => {
+      setSelected((s) => ({ ...s, [mediaId]: !s[mediaId] }));
+    };
+
+    const selectAllVisible = (checked, list) => {
+      const next = { ...selected };
+      list.forEach((p) => {
+        const id = p?.metric?.ig_media_id;
+        if (id) next[id] = checked;
+      });
+      setSelected(next);
+    };
+
+    const bulkMap = async () => {
+      const ids = Object.keys(selected).filter((k) => selected[k] && !mappings[k]);
+      if (!ids.length) {
+        addAlert('No posts selected for bulk mapping', 'warning');
+        return;
+      }
+      if (!bulkTrack) {
+        addAlert('Select a track for bulk mapping', 'warning');
+        return;
+      }
+      try {
+        setLocalLoading((p) => ({ ...p, bulk: true }));
+        await Promise.all(ids.map((id) => apiCall('map/ig', 'POST', { ig_media_id: id, track_id: bulkTrack })));
+        const update = { ...mappings };
+        ids.forEach((id) => (update[id] = bulkTrack));
+        setMappings(update);
+        addAlert(`Mapped ${ids.length} post(s)`, 'success');
+        setSelected({});
+      } catch (e) {
+        addAlert('Bulk mapping failed', 'error');
+      } finally {
+        setLocalLoading((p) => ({ ...p, bulk: false }));
+      }
+    };
+
+    const filtered = igPosts.filter((post) => {
+      const id = post?.metric?.ig_media_id || '';
+      const link = post?.metric?.permalink || '';
+      const q = filters.q.trim().toLowerCase();
+      const date = post?.metric_date || '';
+      const passQ = !q || id.toLowerCase().includes(q) || link.toLowerCase().includes(q);
+      const passFrom = !filters.from || (date && date >= filters.from);
+      const passTo = !filters.to || (date && date <= filters.to);
+      return passQ && passFrom && passTo;
+    });
 
     return (
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Instagram Post Mapping</CardTitle>
-            <CardDescription>Map Instagram posts to your tracks for better analytics</CardDescription>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle>Instagram Mapping</CardTitle>
+                <CardDescription>Connect Instagram posts to tracks for attribution</CardDescription>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={refresh} disabled={localLoading.sync}>
+                  {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
+                </Button>
+              </div>
+            </div>
           </CardHeader>
-          <CardContent>
-            <Button onClick={loadIgPosts} className="mb-4">
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh Instagram Posts
-            </Button>
-            
-            {igPosts.length > 0 ? (
-              <div className="space-y-4">
-                {igPosts.map(post => {
-                  const mediaId = post.metric?.ig_media_id;
-                  const permalink = post.metric?.permalink;
-                  
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end">
+              <div className="md:col-span-2">
+                <Label>Search</Label>
+                <Input value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} placeholder="Search by media ID or link" />
+              </div>
+              <div>
+                <Label>From</Label>
+                <Input type="date" value={filters.from} onChange={(e) => setFilters({ ...filters, from: e.target.value })} />
+              </div>
+              <div>
+                <Label>To</Label>
+                <Input type="date" value={filters.to} onChange={(e) => setFilters({ ...filters, to: e.target.value })} />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <input type="checkbox" onChange={(e) => selectAllVisible(e.target.checked, filtered)} />
+                <span className="text-sm text-muted-foreground">Select all visible</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Select value={bulkTrack} onValueChange={setBulkTrack}>
+                  <SelectTrigger className="w-56">
+                    <SelectValue placeholder="Choose track for bulk map" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {data.tracks.map((t) => (
+                      <SelectItem key={t.id} value={t.id}>{t.title}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Button onClick={bulkMap} disabled={localLoading.bulk || !bulkTrack}>
+                  {localLoading.bulk ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Target className="h-4 w-4 mr-2" />}Map Selected
+                </Button>
+              </div>
+            </div>
+
+            {filtered.length ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filtered.map((post) => {
+                  const mediaId = post?.metric?.ig_media_id;
+                  const permalink = post?.metric?.permalink;
+                  const mapped = mappings[mediaId];
                   return (
                     <div key={post.id} className="border rounded-lg p-4">
                       <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <p className="text-sm text-muted-foreground">Date: {post.metric_date}</p>
+                        <div className="flex-1 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" checked={!!selected[mediaId]} onChange={() => toggleSelect(mediaId)} />
+                            <Badge variant={mapped ? 'default' : 'secondary'}>{mapped ? 'Mapped' : 'Unmapped'}</Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{post.metric_date}</p>
                           <p className="text-sm">Media ID: {mediaId}</p>
-                          <p className="text-sm">Views: {formatNumber(post.metric?.views || 0)}</p>
+                          <p className="text-sm">Views: {formatNumber(post?.metric?.views || 0)}</p>
                           {permalink && (
-                            <a 
-                              href={permalink} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="text-blue-600 text-sm hover:underline"
-                            >
-                              View Post →
-                            </a>
+                            <a className="text-sm text-blue-600 hover:underline" href={permalink} target="_blank" rel="noopener noreferrer">Open Post →</a>
                           )}
                         </div>
-                        <div className="ml-4 min-w-48">
-                          {mapping[mediaId] ? (
-                            <Badge className="bg-green-100 text-green-800">Mapped</Badge>
-                          ) : (
-                            <Select onValueChange={(value) => saveMapping(mediaId, value)}>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Map to track" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {data.tracks.map(track => (
-                                  <SelectItem key={track.id} value={track.id}>
-                                    {track.title}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          )}
+                        <div className="ml-4 w-56">
+                          <Label className="text-xs">Map to track</Label>
+                          <Select onValueChange={(val) => saveMapping(mediaId, val)}>
+                            <SelectTrigger>
+                              <SelectValue placeholder={mapped ? 'Change mapping' : 'Select track'} />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {data.tracks.map((t) => (
+                                <SelectItem key={t.id} value={t.id}>{t.title}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </div>
@@ -1926,9 +2019,7 @@ export default function StreetsOSApp() {
                 })}
               </div>
             ) : (
-              <p className="text-muted-foreground text-center py-8">
-                No Instagram posts found. Make sure the Instagram bot has run recently.
-              </p>
+              <p className="text-muted-foreground text-center py-8">No Instagram posts match current filters.</p>
             )}
           </CardContent>
         </Card>
