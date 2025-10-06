@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-Streets OS Backend API Test Suite
-Tests all backend endpoints for the Streets OS application
+Backend API Testing for Streets OS
+Tests the specific areas mentioned in the review request:
+1. POST /api/win UUID validation and Slack fallback
+2. GET endpoints for icon issues
+3. OpenAI EMERGENT_LLM_KEY handling
 """
 
 import requests
 import json
+import uuid
+import time
 import os
 from datetime import datetime
 
 # Get base URL from environment
-BASE_URL = "https://music-metrics-hub.preview.emergentagent.com"
+BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://music-metrics-hub.preview.emergentagent.com')
 API_BASE = f"{BASE_URL}/api"
 
 def test_health_endpoint():
