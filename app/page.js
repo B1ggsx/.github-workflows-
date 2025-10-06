@@ -2103,7 +2103,7 @@ export default function StreetsOSApp() {
 
           </CardHeader>
           <CardContent>
-            {contacts.length > 0 ? (
+            {filteredContacts.length > 0 ? (
               <div className="space-y-3">
                 {contacts.map(contact => (
                   <div key={contact.id} className="border rounded-lg p-3">
