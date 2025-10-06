@@ -520,7 +520,7 @@ export default function StreetsOSApp() {
               {/* Quick Wins */}
               <div>
                 <h4 className="font-semibold mb-3 flex items-center gap-2">
-                  <Zap className="h-4 w-4" />
+                  <Target className="h-4 w-4" />
                   Quick Wins (Do Today)
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
