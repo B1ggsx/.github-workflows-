@@ -1948,6 +1948,8 @@ export default function StreetsOSApp() {
       contact_id: '',
       notes: '',
       proof_url: ''
+    });
+
 
     const copyAllEmails = async () => {
       try {
