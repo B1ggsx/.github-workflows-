@@ -52,7 +52,16 @@ import {
   GraduationCap,
   Mail,
   Phone,
-  Search
+  Search,
+  Key,
+  Link,
+  Unlink,
+  CreditCard,
+  User,
+  Globe,
+  Bell,
+  Zap,
+  Lock
 } from 'lucide-react';
 import {
   Chart as ChartJS,
