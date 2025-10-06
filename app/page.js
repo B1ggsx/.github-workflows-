@@ -355,9 +355,13 @@ export default function StreetsOSApp() {
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      
       addAlert('Data exported successfully', 'success');
     } catch (error) {
+      addAlert('Failed to export data', 'error');
+    } finally {
+      setLoadingState('export', false);
+    }
+  };
 
   const exportTodayCSV = () => {
     try {
@@ -420,11 +424,6 @@ export default function StreetsOSApp() {
     }
   };
 
-      addAlert('Failed to export data', 'error');
-    } finally {
-      setLoadingState('export', false);
-    }
-  };
 
   const refreshAIRecommendations = async () => {
     setLoadingState('aiRecommendations', true);
