@@ -2681,6 +2681,37 @@ export async function POST(request, { params }) {
   }
 }
 
+export async function DELETE(request, { params }) {
+  try {
+    const { path } = params;
+    const pathArray = Array.isArray(path) ? path : [path];
+    const endpoint = pathArray.join('/');
+
+    switch (endpoint) {
+      case 'map/ig': {
+        // Allow deletion of a mapping by ig_media_id (and optional track_id)
+        const { searchParams } = new URL(request.url);
+        const igMediaId = searchParams.get('ig_media_id');
+        const trackId = searchParams.get('track_id');
+        if (!igMediaId) {
+          return NextResponse.json({ error: 'Missing ig_media_id' }, { status: 400 });
+        }
+        const filter = trackId
+          ? `ig_post_map?ig_media_id=eq.${igMediaId}&track_id=eq.${trackId}`
+          : `ig_post_map?ig_media_id=eq.${igMediaId}`;
+        const response = await callSupabase(filter, 'DELETE');
+        const result = response.ok ? { ok: true } : { error: await response.text() };
+        return NextResponse.json(result, { status: response.ok ? 200 : 400 });
+      }
+      default:
+        return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
+    }
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
+
 export async function PUT(request, { params }) {
   try {
     const { path } = params;
