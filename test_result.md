@@ -273,6 +273,17 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ COMPREHENSIVE UI TESTING COMPLETED: 1) Dashboard: All key cards render (YouTube Today, Instagram Today, 28-Day metrics), charts display (Performance Trends, Platform Performance), AI Recommendations working. 2) People & Wins: Add Contact form fully functional (Name, Role, Organization, Email fields), search filter working, Export CSV button present, Copy Email buttons working for contacts with emails. 3) Setup: Integrations list renders with 67% health score, 4 Test buttons found with Sparkles icons as required, 6 Configure buttons, 7 connected services. All requested functionality verified working without errors." 
+  - task: "Instagram Mapping Enhancements"
+    implemented: true
+    working: true
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Added filters (query/date/status/type), bulk-select & bulk map, auto-suggest from captions, and live media fetch button. Wrapped tracks map with Array.isArray guard and added UUID validation. Request testing on mapping flows and error handling when IG token is expired."
 
 metadata:
   created_by: "testing_agent"
