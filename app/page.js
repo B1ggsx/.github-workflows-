@@ -616,6 +616,16 @@ export default function StreetsOSApp() {
           <Button onClick={runInstagramBot} disabled={loading.instagram} variant="outline" className="flex items-center gap-2">
             {loading.instagram ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             Re-run Instagram Now
+          <Button onClick={exportTodayCSV} disabled={loading.exportToday} variant="secondary" className="flex items-center gap-2">
+            {loading.exportToday ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            Export Today
+          </Button>
+
+          <Button onClick={exportTotalsCSV} disabled={loading.exportTotals} variant="secondary" className="flex items-center gap-2">
+            {loading.exportTotals ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            Export 28-day Totals
+          </Button>
+
           </Button>
           
           <Button onClick={postSlackDigest} disabled={loading.slack} variant="secondary" className="flex items-center gap-2">
