@@ -2099,7 +2099,7 @@ export default function StreetsOSApp() {
                   <div className="space-y-2">
                     {data.aiInsights.insights.promotion_strategy?.map((strategy, i) => (
                       <div key={i} className="flex items-start gap-2 p-3 bg-white rounded-lg">
-                        <Zap className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
+                        <Sparkles className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
                         <span className="text-sm">{strategy}</span>
                       </div>
                     ))}
@@ -3315,7 +3315,7 @@ export default function StreetsOSApp() {
                                     {loading[`test-${integration.id}`] ? (
                                       <Loader2 className="h-4 w-4 animate-spin mr-1" />
                                     ) : (
-                                      <Zap className="h-4 w-4 mr-1" />
+                                      <Sparkles className="h-4 w-4 mr-1" />
                                     )}
                                     Test
                                   </Button>
@@ -3368,7 +3368,7 @@ export default function StreetsOSApp() {
                                       {loading[`test-${integration.id}`] ? (
                                         <Loader2 className="h-4 w-4 animate-spin mr-1" />
                                       ) : (
-                                        <Zap className="h-4 w-4 mr-1" />
+                                        <Sparkles className="h-4 w-4 mr-1" />
                                       )}
                                       Test
                                     </Button>
