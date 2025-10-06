@@ -2059,7 +2059,7 @@ export default function StreetsOSApp() {
                     <SelectValue placeholder="Choose track for bulk map" />
                   </SelectTrigger>
                   <SelectContent>
-                    {data.tracks.map((t) => (
+                    {(Array.isArray(data.tracks) ? data.tracks : []).map((t) => (
                       <SelectItem key={t.id} value={t.id}>{t.title}</SelectItem>
                     ))}
                   </SelectContent>
@@ -2108,7 +2108,7 @@ export default function StreetsOSApp() {
                               <SelectValue placeholder={mapped ? 'Change mapping' : 'Select track'} />
                             </SelectTrigger>
                             <SelectContent>
-                              {data.tracks.map((t) => (
+                              {(Array.isArray(data.tracks) ? data.tracks : []).map((t) => (
                                 <SelectItem key={t.id} value={t.id}>{t.title}</SelectItem>
                               ))}
                             </SelectContent>
