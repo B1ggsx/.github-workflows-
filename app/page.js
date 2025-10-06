@@ -29,7 +29,6 @@ import {
   LineChart,
   Music,
   Target,
-  Zap,
   ArrowUp,
   ArrowDown,
   Brain,
