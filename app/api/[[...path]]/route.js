@@ -1092,6 +1092,324 @@ Return as detailed JSON with actionable recommendations.`;
   }
 }
 
+// Setup Management Functions
+
+// Get user integrations
+function getUserIntegrations() {
+  return {
+    integrations: [
+      {
+        id: 'supabase',
+        name: 'Supabase Database',
+        type: 'database',
+        status: 'connected',
+        configured: true,
+        required: true,
+        description: 'Primary database for analytics and user data',
+        fields: [
+          { name: 'project_url', label: 'Project URL', type: 'url', required: true, value: SUPABASE_URL || '' },
+          { name: 'service_key', label: 'Service Role Key', type: 'password', required: true, value: SUPABASE_SERVICE_ROLE_KEY ? '••••••••' : '' },
+          { name: 'anon_key', label: 'Anonymous Key', type: 'password', required: false, value: SUPABASE_ANON_KEY ? '••••••••' : '' }
+        ]
+      },
+      {
+        id: 'slack',
+        name: 'Slack Notifications',
+        type: 'communication',
+        status: SLACK_WEBHOOK_URL ? 'connected' : 'disconnected',
+        configured: !!SLACK_WEBHOOK_URL,
+        required: false,
+        description: 'Send automated updates and win celebrations to Slack',
+        fields: [
+          { name: 'webhook_url', label: 'Webhook URL', type: 'url', required: true, value: SLACK_WEBHOOK_URL ? '••••••••' : '' },
+          { name: 'channel', label: 'Default Channel', type: 'text', required: false, value: '#general' }
+        ]
+      },
+      {
+        id: 'youtube',
+        name: 'YouTube Analytics',
+        type: 'social',
+        status: YOUTUBE_VIDEO_IDS ? 'connected' : 'disconnected',
+        configured: !!YOUTUBE_VIDEO_IDS,
+        required: false,
+        description: 'Track YouTube video performance and analytics',
+        fields: [
+          { name: 'video_ids', label: 'Video IDs (comma-separated)', type: 'textarea', required: true, value: YOUTUBE_VIDEO_IDS || '' },
+          { name: 'channel_id', label: 'Channel ID', type: 'text', required: false, value: '' }
+        ]
+      },
+      {
+        id: 'instagram',
+        name: 'Instagram Business',
+        type: 'social',
+        status: IG_TOKEN ? 'connected' : 'disconnected',
+        configured: !!IG_TOKEN,
+        required: false,
+        description: 'Connect Instagram Business account for analytics',
+        fields: [
+          { name: 'user_id', label: 'Instagram Business User ID', type: 'text', required: true, value: IG_USER_ID || '' },
+          { name: 'access_token', label: 'Long-lived Access Token', type: 'password', required: true, value: IG_TOKEN ? '••••••••' : '' }
+        ]
+      },
+      {
+        id: 'spotify',
+        name: 'Spotify for Artists',
+        type: 'streaming',
+        status: 'disconnected',
+        configured: false,
+        required: false,
+        description: 'Connect Spotify for Artists for streaming analytics',
+        oauth_url: 'https://accounts.spotify.com/authorize',
+        fields: [
+          { name: 'client_id', label: 'Client ID', type: 'text', required: true, value: '' },
+          { name: 'client_secret', label: 'Client Secret', type: 'password', required: true, value: '' }
+        ]
+      },
+      {
+        id: 'apple_music',
+        name: 'Apple Music for Artists',
+        type: 'streaming',
+        status: 'disconnected',
+        configured: false,
+        required: false,
+        description: 'Connect Apple Music for Artists analytics',
+        oauth_url: 'https://appleid.apple.com/auth/authorize',
+        fields: [
+          { name: 'team_id', label: 'Team ID', type: 'text', required: true, value: '' },
+          { name: 'key_id', label: 'Key ID', type: 'text', required: true, value: '' },
+          { name: 'private_key', label: 'Private Key', type: 'textarea', required: true, value: '' }
+        ]
+      }
+    ],
+    connection_health: {
+      total: 6,
+      connected: 4,
+      disconnected: 2,
+      health_score: 67
+    }
+  };
+}
+
+// Get artist profile
+function getArtistProfile() {
+  return {
+    profile: {
+      stage_name: 'Artist Name',
+      real_name: '',
+      bio: '',
+      genre: 'Hip-Hop',
+      location: 'Los Angeles, CA',
+      website: '',
+      social_media: {
+        instagram: '',
+        twitter: '',
+        tiktok: '',
+        youtube: '',
+        facebook: ''
+      },
+      contact_info: {
+        email: '',
+        phone: '',
+        manager_email: '',
+        booking_email: ''
+      },
+      career_info: {
+        years_active: '',
+        record_label: '',
+        management_company: '',
+        booking_agency: '',
+        publisher: ''
+      },
+      goals: {
+        monthly_listeners_target: 100000,
+        revenue_target: 5000,
+        playlist_goal: 50,
+        tour_markets: []
+      }
+    },
+    completion_percentage: 35,
+    missing_fields: ['bio', 'website', 'social_media.instagram', 'contact_info.email']
+  };
+}
+
+// Get subscription status
+function getSubscriptionStatus() {
+  return {
+    subscription: {
+      plan: 'Pro',
+      status: 'active',
+      billing_cycle: 'monthly',
+      amount: 79.00,
+      currency: 'USD',
+      next_billing_date: '2024-11-05',
+      features: [
+        'Advanced Analytics',
+        'AI Recommendations', 
+        'Competitor Intelligence',
+        'DJ Discovery (200 contacts)',
+        'Unlimited Track Management',
+        'Priority Support'
+      ]
+    },
+    usage: {
+      dj_contacts: { used: 145, limit: 200 },
+      monthly_searches: { used: 67, limit: 100 },
+      ai_requests: { used: 234, limit: 500 }
+    },
+    billing_history: [
+      { date: '2024-10-05', amount: 79.00, status: 'paid', invoice: 'INV-001' },
+      { date: '2024-09-05', amount: 79.00, status: 'paid', invoice: 'INV-002' }
+    ],
+    available_plans: [
+      { name: 'Basic', price: 29, features: ['Basic Analytics', 'Local DJ Search'] },
+      { name: 'Pro', price: 79, features: ['Advanced Analytics', 'Regional DJ Search', 'AI Features'], current: true },
+      { name: 'Premium', price: 149, features: ['All Features', 'National Reach', 'White-label'] },
+      { name: 'Unlimited', price: 299, features: ['Unlimited Everything', 'Custom Integrations'] }
+    ]
+  };
+}
+
+// Get onboarding status
+function getOnboardingStatus() {
+  return {
+    onboarding: {
+      completed: false,
+      current_step: 3,
+      total_steps: 6,
+      progress_percentage: 50,
+      steps: [
+        { id: 1, title: 'Account Setup', status: 'completed', description: 'Create account and verify email' },
+        { id: 2, title: 'Artist Profile', status: 'completed', description: 'Fill out basic artist information' },
+        { id: 3, title: 'Connect Integrations', status: 'current', description: 'Link your social media and streaming accounts' },
+        { id: 4, title: 'Add First Track', status: 'pending', description: 'Upload your first track for monitoring' },
+        { id: 5, title: 'Set Goals', status: 'pending', description: 'Define your career targets and milestones' },
+        { id: 6, title: 'Complete Setup', status: 'pending', description: 'Review settings and start your journey' }
+      ]
+    },
+    recommendations: [
+      'Complete your Spotify integration to unlock streaming analytics',
+      'Add your Instagram Business account for social media tracking',
+      'Set up Slack notifications to stay updated on your progress'
+    ]
+  };
+}
+
+// Get notification settings
+function getNotificationSettings() {
+  return {
+    notifications: {
+      email_notifications: {
+        daily_digest: true,
+        weekly_report: true,
+        milestone_alerts: true,
+        playlist_additions: true,
+        goal_achievements: false
+      },
+      slack_notifications: {
+        enabled: true,
+        daily_updates: false,
+        win_celebrations: true,
+        milestone_alerts: true,
+        emergency_alerts: true
+      },
+      sms_notifications: {
+        enabled: false,
+        phone_number: '',
+        milestone_alerts: false,
+        emergency_only: true
+      },
+      frequency: {
+        digest_frequency: 'daily',
+        report_frequency: 'weekly',
+        alert_threshold: 'medium'
+      }
+    }
+  };
+}
+
+// Update functions
+async function updateUserIntegrations(data) {
+  try {
+    // In a real implementation, this would securely store credentials
+    // For demo, we'll simulate successful update
+    return {
+      success: true,
+      message: 'Integration settings updated successfully',
+      integration_id: data.integration_id,
+      status: 'connected'
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: 'Failed to update integration',
+      error: error.message
+    };
+  }
+}
+
+async function updateArtistProfile(data) {
+  try {
+    // Simulate profile update
+    const missingFields = [];
+    if (!data.bio) missingFields.push('bio');
+    if (!data.website) missingFields.push('website');
+    if (!data.social_media?.instagram) missingFields.push('social_media.instagram');
+    
+    const completion = Math.round(((10 - missingFields.length) / 10) * 100);
+    
+    return {
+      success: true,
+      message: 'Artist profile updated successfully',
+      completion_percentage: completion,
+      missing_fields: missingFields
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: 'Failed to update profile',
+      error: error.message
+    };
+  }
+}
+
+async function testIntegration(integrationType, credentials) {
+  try {
+    // Simulate integration testing
+    const testResults = {
+      supabase: { success: true, message: 'Database connection successful' },
+      slack: { success: true, message: 'Webhook test message sent' },
+      youtube: { success: true, message: 'Video data retrieved successfully' },
+      instagram: { success: true, message: 'Account connected and verified' },
+      spotify: { success: false, message: 'Invalid client credentials' },
+      apple_music: { success: false, message: 'Private key format invalid' }
+    };
+    
+    return testResults[integrationType] || { success: false, message: 'Unknown integration type' };
+  } catch (error) {
+    return {
+      success: false,
+      message: 'Integration test failed',
+      error: error.message
+    };
+  }
+}
+
+async function updateNotificationSettings(data) {
+  try {
+    return {
+      success: true,
+      message: 'Notification preferences updated successfully',
+      settings: data
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: 'Failed to update notification settings',
+      error: error.message
+    };
+  }
+}
+
 // Fallback functions
 function getFallbackReleaseChecklist(genre, releaseDate) {
   return {
