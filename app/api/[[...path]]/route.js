@@ -2496,19 +2496,6 @@ export async function GET(request, { params }) {
           }
         }
 
-      case 'instagram/media/cache/last-sync':
-        {
-          try {
-            const resp = await callSupabase('ig_media_cache?select=timestamp&order=timestamp.desc&limit=1');
-            if (!resp.ok) return NextResponse.json({ last_sync: null });
-            const arr = await resp.json();
-            const ts = Array.isArray(arr) && arr[0]?.timestamp ? arr[0].timestamp : null;
-            return NextResponse.json({ last_sync: ts });
-          } catch (e) {
-            return NextResponse.json({ last_sync: null });
-          }
-
-
       case 'setup/onboarding-status':
         {
           // Get onboarding progress
