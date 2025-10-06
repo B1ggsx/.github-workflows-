@@ -2558,6 +2558,25 @@ export async function GET(request, { params }) {
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
   } catch (error) {
+
+      case 'admin/ig_media_cache/create':
+        {
+          const sql = `
+create table if not exists public.ig_media_cache (
+  id text primary key,
+  media_type text,
+  media_url text,
+  thumbnail_url text,
+  permalink text,
+  caption text,
+  timestamp timestamptz
+);
+create index if not exists idx_ig_media_cache_timestamp on public.ig_media_cache (timestamp desc);
+create index if not exists idx_ig_media_cache_media_type on public.ig_media_cache (media_type);
+alter table public.ig_media_cache disable row level security;`.trim();
+          return NextResponse.json({ sql });
+        }
+
     console.error('API Error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
