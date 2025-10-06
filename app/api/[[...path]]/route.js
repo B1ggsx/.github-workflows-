@@ -2682,7 +2682,7 @@ export async function POST(request, { params }) {
 
       case 'instagram/media/cache/sync':
         {
-          // Nightly sync helper: fetch from IG Graph API and upsert to cache
+          // Nightly sync helper: fetch from IG Graph API and upsert to cache directly
           try {
             const url = `https://graph.facebook.com/v19.0/${IG_USER_ID}/media?fields=id,media_type,media_url,thumbnail_url,permalink,caption,timestamp&access_token=${IG_TOKEN}&limit=200`;
             const res = await fetch(url, { method: 'GET' });
@@ -2692,16 +2692,33 @@ export async function POST(request, { params }) {
             }
             const json = await res.json();
             const media = json?.data || [];
-            const upsert = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/instagram/media/cache`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(media)
-            });
-            const upsertJson = await upsert.json();
-            if (!upsert.ok) {
-              return NextResponse.json({ error: upsertJson?.error, hint: upsertJson?.hint, sql: upsertJson?.sql }, { status: 400 });
+            const payload = media.map((m) => ({
+              id: m.id,
+              media_type: m.media_type || null,
+              media_url: m.media_url || null,
+              thumbnail_url: m.thumbnail_url || null,
+              permalink: m.permalink || null,
+              caption: m.caption || null,
+              timestamp: m.timestamp || null,
+            }));
+            if (!payload.length) return NextResponse.json({ ok: true, fetched: 0, inserted: 0 });
+            const endpoint = 'ig_media_cache?on_conflict=id';
+            const upsertResp = await callSupabaseWithHeaders(endpoint, 'POST', payload, { Prefer: 'resolution=merge-duplicates' });
+            if (!upsertResp.ok) {
+              const text = await upsertResp.text();
+              const createSQL = `
+                create table if not exists public.ig_media_cache (
+                  id text primary key,
+                  media_type text,
+                  media_url text,
+                  thumbnail_url text,
+                  permalink text,
+                  caption text,
+                  timestamp timestamptz
+                );`;
+              return NextResponse.json({ error: text, hint: 'Create table then retry', sql: createSQL.trim() }, { status: 400 });
             }
-            return NextResponse.json({ ok: true, fetched: media.length, inserted: upsertJson?.inserted || 0 });
+            return NextResponse.json({ ok: true, fetched: payload.length, inserted: payload.length });
           } catch (e) {
             return NextResponse.json({ error: e.message }, { status: 500 });
           }
