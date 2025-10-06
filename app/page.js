@@ -1879,6 +1879,62 @@ export default function StreetsOSApp() {
       proof_url: ''
     });
 
+    // Search, copy, and CSV utilities for People & Wins
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const filteredContacts = contacts.filter((c) => {
+      const q = searchTerm.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        c?.name?.toLowerCase()?.includes(q) ||
+        c?.role?.toLowerCase()?.includes(q) ||
+        c?.organization?.toLowerCase()?.includes(q) ||
+        c?.email?.toLowerCase()?.includes(q)
+      );
+    });
+
+    const copyEmail = async (email) => {
+      if (!email) {
+        addAlert('No email to copy for this contact', 'warning');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(email);
+        addAlert('Email copied to clipboard', 'success');
+      } catch (e) {
+        addAlert('Failed to copy email', 'error');
+      }
+    };
+
+    const exportContactsCSV = () => {
+      try {
+        setLoadingState('exportContacts', true);
+        const headers = ['Name', 'Role', 'Organization', 'Email'];
+        const rows = filteredContacts.map((c) => [
+          c?.name || '',
+          c?.role || '',
+          c?.organization || '',
+          c?.email || ''
+        ]);
+        const csv = [headers, ...rows].map((r) => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `contacts-${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        addAlert('Contacts exported successfully', 'success');
+      } catch (e) {
+        addAlert('Failed to export contacts', 'error');
+      } finally {
+        setLoadingState('exportContacts', false);
+      }
+    };
+
+
     useEffect(() => {
       loadContacts();
     }, []);
