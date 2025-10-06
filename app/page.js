@@ -1846,7 +1846,11 @@ export default function StreetsOSApp() {
     const [localLoading, setLocalLoading] = useState({ sync: false, bulk: false, suggest: false, fetch: false });
 
     useEffect(() => {
-      refresh();
+      (async () => {
+        await loadCache();
+        await loadCoverage();
+        await refresh();
+      })();
     }, []);
 
     const refresh = async () => {
