@@ -2582,6 +2582,39 @@ export async function POST(request, { params }) {
           return NextResponse.json(result);
         }
 
+      case 'instagram/media/cache':
+        {
+          // Upsert an array of media objects into ig_media_cache
+          // Expected fields: id, media_type, media_url, thumbnail_url, permalink, caption, timestamp
+          try {
+            const items = Array.isArray(body) ? body : [];
+            if (!items.length) {
+              return NextResponse.json({ ok: true, inserted: 0 });
+            }
+            const payload = items.map((m) => ({
+              id: m.id,
+              media_type: m.media_type || null,
+              media_url: m.media_url || null,
+              thumbnail_url: m.thumbnail_url || null,
+              permalink: m.permalink || null,
+              caption: m.caption || null,
+              timestamp: m.timestamp || null,
+            }));
+            const endpoint = 'ig_media_cache?on_conflict=id';
+            const resp = await callSupabaseWithHeaders(endpoint, 'POST', payload, {
+              Prefer: 'resolution=merge-duplicates'
+            });
+            if (!resp.ok) {
+              const text = await resp.text();
+              return NextResponse.json({ error: text }, { status: 400 });
+            }
+            return NextResponse.json({ ok: true, inserted: payload.length });
+          } catch (e) {
+            return NextResponse.json({ error: e.message }, { status: 500 });
+          }
+        }
+
+
       case 'win':
         {
           const { contact_id, notes, proof_url } = body;
