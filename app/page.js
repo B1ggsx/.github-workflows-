@@ -1964,8 +1964,6 @@ export default function StreetsOSApp() {
       }
     };
 
-    });
-
     // Search, copy, and CSV utilities for People & Wins
     const [searchTerm, setSearchTerm] = useState('');
 
