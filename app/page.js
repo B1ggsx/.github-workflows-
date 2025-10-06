@@ -1948,6 +1948,21 @@ export default function StreetsOSApp() {
       contact_id: '',
       notes: '',
       proof_url: ''
+
+    const copyAllEmails = async () => {
+      try {
+        const emails = filteredContacts.map(c => c?.email).filter(Boolean);
+        if (!emails.length) {
+          addAlert('No emails found in filtered contacts', 'warning');
+          return;
+        }
+        await navigator.clipboard.writeText(emails.join(', '));
+        addAlert('All filtered emails copied', 'success');
+      } catch (e) {
+        addAlert('Failed to copy emails', 'error');
+      }
+    };
+
     });
 
     // Search, copy, and CSV utilities for People & Wins
