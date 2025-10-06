@@ -59,6 +59,22 @@ async function callSupabaseFunction(functionName, method = 'GET', body = null) {
   return response;
 }
 
+// Helper with extra headers for PostgREST (e.g., upsert)
+async function callSupabaseWithHeaders(endpoint, method = 'GET', body = null, extraHeaders = {}) {
+  const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
+  const headers = {
+    'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    'apikey': SUPABASE_ANON_KEY,
+    'Content-Type': 'application/json',
+    ...extraHeaders,
+  };
+  const config = { method, headers };
+  if (body) config.body = JSON.stringify(body);
+  const response = await fetch(url, config);
+  return response;
+}
+
+
 // Helper function to call Slack webhook
 async function callSlack(message) {
   const response = await fetch(SLACK_WEBHOOK_URL, {
