@@ -57,7 +57,6 @@ import {
   Unlink,
   CreditCard,
   User,
-  Globe,
   Bell,
   Lock
 } from 'lucide-react';
