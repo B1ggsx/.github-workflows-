@@ -2457,6 +2457,22 @@ export async function GET(request, { params }) {
           return NextResponse.json(notifications);
         }
 
+      case 'instagram/media':
+        {
+          try {
+            const url = `https://graph.facebook.com/v19.0/${IG_USER_ID}/media?fields=id,media_type,media_url,thumbnail_url,permalink,caption,timestamp&access_token=${IG_TOKEN}&limit=50`;
+            const res = await fetch(url, { method: 'GET' });
+            if (!res.ok) {
+              const text = await res.text();
+              return NextResponse.json({ error: text }, { status: res.status });
+            }
+            const json = await res.json();
+            return NextResponse.json(json?.data || []);
+          } catch (e) {
+            return NextResponse.json({ error: e.message }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
