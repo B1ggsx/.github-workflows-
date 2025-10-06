@@ -2086,6 +2086,21 @@ export default function StreetsOSApp() {
         <Card>
           <CardHeader>
             <CardTitle>Your Contacts</CardTitle>
+            <div className="flex items-center justify-between mb-3 gap-2">
+              <Input
+                placeholder="Search contacts by name, role, org, email..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="max-w-md"
+              />
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={exportContactsCSV} disabled={loading.exportContacts}>
+                  {loading.exportContacts ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Download className="h-4 w-4 mr-2" />}
+                  Export CSV
+                </Button>
+              </div>
+            </div>
+
           </CardHeader>
           <CardContent>
             {contacts.length > 0 ? (
