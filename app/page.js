@@ -2198,7 +2198,9 @@ export default function StreetsOSApp() {
                                 const resp = await fetch(`/api/map/ig?ig_media_id=${encodeURIComponent(post.mediaId)}&track_id=${encodeURIComponent(mapped)}`, { method: 'DELETE' });
                                 const resJson = await resp.json();
                                 if (!resp.ok) throw new Error(resJson?.error || 'Failed to unmap');
-                                const next = { ...mappings }; delete next[post.mediaId]; setMappings(next);
+                                const next = { ...mappings };
+                                delete next[post.mediaId];
+                                setMappings(next);
                                 addAlert('Mapping removed', 'success');
                               } catch (e) {
                                 addAlert('Failed to remove mapping', 'error');
