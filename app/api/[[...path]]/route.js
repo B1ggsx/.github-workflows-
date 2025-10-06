@@ -2098,6 +2098,14 @@ export async function GET(request, { params }) {
           return NextResponse.json(data);
         }
 
+      case 'ig-post-map':
+        {
+          // Fetch existing mappings between IG media and tracks
+          const response = await callSupabase('ig_post_map');
+          const data = await response.json();
+          return NextResponse.json(data);
+        }
+
       case 'contacts':
         {
           const response = await callSupabase('contacts');
