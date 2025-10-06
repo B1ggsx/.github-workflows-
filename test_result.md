@@ -281,8 +281,7 @@ test_plan:
     - "Bot Trigger Tests"
     - "Slack Integration Tests"
     - "Data Management Tests"
-  stuck_tasks:
-    - "Win Logging and Slack Trophy"
+  stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
