@@ -1950,7 +1950,6 @@ export default function StreetsOSApp() {
       proof_url: ''
     });
 
-
     const copyAllEmails = async () => {
       try {
         const emails = filteredContacts.map(c => c?.email).filter(Boolean);
