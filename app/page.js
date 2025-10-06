@@ -1714,7 +1714,7 @@ export default function StreetsOSApp() {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Zap className="h-5 w-5" />
+                        <Target className="h-5 w-5" />
                         AI Track Optimization
                       </CardTitle>
                       <CardDescription>Get personalized recommendations to boost performance</CardDescription>
@@ -3714,7 +3714,7 @@ export default function StreetsOSApp() {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Zap className="h-5 w-5" />
+                        <Target className="h-5 w-5" />
                         System Tests
                       </CardTitle>
                     </CardHeader>
