@@ -2122,6 +2122,19 @@ export default function StreetsOSApp() {
                           {!mapped && suggested && (
                             <Button size="sm" className="mt-2 w-full" onClick={() => saveMapping(post.mediaId, suggested)}>Accept Suggestion</Button>
                           )}
+                          {mapped && (
+                            <Button variant="outline" size="sm" className="mt-2 w-full" onClick={async () => {
+                              try {
+                                const resp = await fetch(`/api/map/ig?ig_media_id=${encodeURIComponent(post.mediaId)}&track_id=${encodeURIComponent(mapped)}`, { method: 'DELETE' });
+                                const resJson = await resp.json();
+                                if (!resp.ok) throw new Error(resJson?.error || 'Failed to unmap');
+                                const next = { ...mappings }; delete next[post.mediaId]; setMappings(next);
+                                addAlert('Mapping removed', 'success');
+                              } catch (e) {
+                                addAlert('Failed to remove mapping', 'error');
+                              }
+                            }}>Unmap</Button>
+                          )}
                         </div>
                       </div>
                     </div>
