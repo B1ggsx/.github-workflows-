@@ -3037,71 +3037,713 @@ export default function StreetsOSApp() {
     );
   };
 
-  const SetupPage = () => (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>System Status</CardTitle>
-          <CardDescription>Check your integrations and system health</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span>Supabase Connection</span>
-              {data.health?.supabase ? 
-                <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                <AlertCircle className="h-5 w-5 text-red-500" />
-              }
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Slack Webhook</span>
-              {data.health?.slack ? 
-                <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                <AlertCircle className="h-5 w-5 text-red-500" />
-              }
-            </div>
-            <div className="flex items-center justify-between">
-              <span>YouTube Configuration</span>
-              {data.health?.youtube ? 
-                <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                <AlertCircle className="h-5 w-5 text-red-500" />
-              }
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Instagram Configuration</span>
-              {data.health?.instagram ? 
-                <CheckCircle className="h-5 w-5 text-green-500" /> : 
-                <AlertCircle className="h-5 w-5 text-red-500" />
-              }
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+  const SetupPage = () => {
+    const [setupTab, setSetupTab] = useState('integrations');
+    const [setupData, setSetupData] = useState({
+      integrations: null,
+      artistProfile: null,
+      subscription: null,
+      onboarding: null,
+      notifications: null
+    });
+    const [editingIntegration, setEditingIntegration] = useState(null);
+    const [integrationForm, setIntegrationForm] = useState({});
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Test Integrations</CardTitle>
-          <CardDescription>Test your bots and integrations</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-4">
-            <Button onClick={runYouTubeBot} disabled={loading.youtube}>
-              {loading.youtube ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Test YouTube Bot
-            </Button>
-            <Button onClick={runInstagramBot} disabled={loading.instagram} variant="outline">
-              {loading.instagram ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Test Instagram Bot
-            </Button>
-            <Button onClick={postSlackDigest} disabled={loading.slack} variant="secondary">
-              {loading.slack ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Test Slack Message
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+    useEffect(() => {
+      loadSetupData();
+    }, []);
+
+    const loadSetupData = async () => {
+      try {
+        const [integrations, artistProfile, subscription, onboarding, notifications] = await Promise.all([
+          apiCall('setup/integrations'),
+          apiCall('setup/artist-profile'),
+          apiCall('setup/subscription-status'),
+          apiCall('setup/onboarding-status'),
+          apiCall('setup/notifications')
+        ]);
+
+        setSetupData({
+          integrations,
+          artistProfile,
+          subscription,
+          onboarding,
+          notifications
+        });
+      } catch (error) {
+        addAlert('Failed to load setup data', 'error');
+      }
+    };
+
+    const testIntegration = async (integrationType) => {
+      setLoadingState(`test-${integrationType}`, true);
+      try {
+        const result = await apiCall('setup/test-integration', 'POST', {
+          integration_type: integrationType,
+          credentials: integrationForm
+        });
+        
+        if (result.success) {
+          addAlert(`${integrationType} test successful: ${result.message}`, 'success');
+        } else {
+          addAlert(`${integrationType} test failed: ${result.message}`, 'error');
+        }
+      } catch (error) {
+        addAlert(`Failed to test ${integrationType}`, 'error');
+      } finally {
+        setLoadingState(`test-${integrationType}`, false);
+      }
+    };
+
+    const updateIntegration = async (integrationId, formData) => {
+      setLoadingState(`update-${integrationId}`, true);
+      try {
+        const result = await apiCall('setup/integrations', 'POST', {
+          integration_id: integrationId,
+          ...formData
+        });
+
+        if (result.success) {
+          addAlert('Integration updated successfully', 'success');
+          setEditingIntegration(null);
+          loadSetupData();
+        } else {
+          addAlert('Failed to update integration', 'error');
+        }
+      } catch (error) {
+        addAlert('Failed to update integration', 'error');
+      } finally {
+        setLoadingState(`update-${integrationId}`, false);
+      }
+    };
+
+    const getIntegrationIcon = (type) => {
+      switch (type) {
+        case 'database': return <Building className="h-5 w-5 text-blue-500" />;
+        case 'communication': return <MessageSquare className="h-5 w-5 text-green-500" />;
+        case 'social': return <Users className="h-5 w-5 text-purple-500" />;
+        case 'streaming': return <Music className="h-5 w-5 text-orange-500" />;
+        default: return <Link className="h-5 w-5 text-gray-500" />;
+      }
+    };
+
+    const getStatusIcon = (status) => {
+      switch (status) {
+        case 'connected': return <CheckCircle className="h-4 w-4 text-green-500" />;
+        case 'disconnected': return <AlertCircle className="h-4 w-4 text-red-500" />;
+        default: return <AlertCircle className="h-4 w-4 text-yellow-500" />;
+      }
+    };
+
+    return (
+      <div className="space-y-6">
+        {/* Onboarding Progress */}
+        {setupData.onboarding && !setupData.onboarding.onboarding.completed && (
+          <Card className="border-primary bg-gradient-to-r from-primary/5 to-blue-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="h-5 w-5 text-primary" />
+                Welcome to Go Platinum With Me!
+              </CardTitle>
+              <CardDescription>
+                Complete your setup to unlock all features • Step {setupData.onboarding.onboarding.current_step} of {setupData.onboarding.onboarding.total_steps}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div 
+                    className="bg-primary h-2 rounded-full transition-all" 
+                    style={{ width: `${setupData.onboarding.onboarding.progress_percentage}%` }}
+                  ></div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {setupData.onboarding.onboarding.steps.map((step) => (
+                    <div key={step.id} className={`flex items-center gap-3 p-3 rounded-lg ${
+                      step.status === 'completed' ? 'bg-green-50 border border-green-200' :
+                      step.status === 'current' ? 'bg-blue-50 border border-blue-200' :
+                      'bg-gray-50 border border-gray-200'
+                    }`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                        step.status === 'completed' ? 'bg-green-500' :
+                        step.status === 'current' ? 'bg-blue-500' :
+                        'bg-gray-400'
+                      }`}>
+                        {step.status === 'completed' ? 
+                          <CheckCircle className="h-4 w-4 text-white" /> :
+                          <span className="text-white text-sm font-bold">{step.id}</span>
+                        }
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-sm">{step.title}</h4>
+                        <p className="text-xs text-muted-foreground">{step.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                {setupData.onboarding.recommendations.length > 0 && (
+                  <div className="mt-4">
+                    <h5 className="font-medium mb-2">Recommended Next Steps:</h5>
+                    <ul className="space-y-1">
+                      {setupData.onboarding.recommendations.map((rec, i) => (
+                        <li key={i} className="text-sm flex items-start gap-2">
+                          <Target className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                          {rec}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Setup Management */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Settings className="h-6 w-6 text-primary" />
+              Account & Integration Management
+            </CardTitle>
+            <CardDescription>
+              Manage your integrations, profile, subscription, and settings
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Tabs value={setupTab} onValueChange={setSetupTab} className="space-y-4">
+              <TabsList className="grid w-full grid-cols-5">
+                <TabsTrigger value="integrations">Integrations</TabsTrigger>
+                <TabsTrigger value="profile">Artist Profile</TabsTrigger>
+                <TabsTrigger value="subscription">Subscription</TabsTrigger>
+                <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                <TabsTrigger value="advanced">Advanced</TabsTrigger>
+              </TabsList>
+
+              {/* Integrations Tab */}
+              <TabsContent value="integrations" className="space-y-4">
+                {setupData.integrations && (
+                  <div className="space-y-4">
+                    {/* Integration Health Overview */}
+                    <Card className="border-blue-200 bg-blue-50">
+                      <CardContent className="pt-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="font-semibold text-lg">Integration Health</h4>
+                            <p className="text-sm text-muted-foreground">
+                              {setupData.integrations.connection_health.connected} of {setupData.integrations.connection_health.total} integrations connected
+                            </p>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-3xl font-bold text-blue-600">
+                              {setupData.integrations.connection_health.health_score}%
+                            </div>
+                            <Badge variant="outline">Health Score</Badge>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Integration List */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                      {setupData.integrations.integrations.map((integration) => (
+                        <Card key={integration.id} className={`${integration.status === 'connected' ? 'border-green-200' : 'border-red-200'}`}>
+                          <CardHeader>
+                            <div className="flex items-start justify-between">
+                              <div className="flex items-center gap-3">
+                                {getIntegrationIcon(integration.type)}
+                                <div>
+                                  <CardTitle className="text-lg flex items-center gap-2">
+                                    {integration.name}
+                                    {integration.required && <Badge variant="destructive" className="text-xs">Required</Badge>}
+                                  </CardTitle>
+                                  <CardDescription>{integration.description}</CardDescription>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                {getStatusIcon(integration.status)}
+                                <Badge variant={integration.status === 'connected' ? 'default' : 'secondary'}>
+                                  {integration.status}
+                                </Badge>
+                              </div>
+                            </div>
+                          </CardHeader>
+                          
+                          <CardContent className="space-y-4">
+                            {editingIntegration === integration.id ? (
+                              <div className="space-y-3">
+                                {integration.fields.map((field) => (
+                                  <div key={field.name}>
+                                    <Label>{field.label} {field.required && '*'}</Label>
+                                    {field.type === 'textarea' ? (
+                                      <Textarea
+                                        value={integrationForm[field.name] || field.value}
+                                        onChange={(e) => setIntegrationForm(prev => ({ ...prev, [field.name]: e.target.value }))}
+                                        placeholder={field.label}
+                                        rows={3}
+                                      />
+                                    ) : (
+                                      <Input
+                                        type={field.type}
+                                        value={integrationForm[field.name] || field.value}
+                                        onChange={(e) => setIntegrationForm(prev => ({ ...prev, [field.name]: e.target.value }))}
+                                        placeholder={field.label}
+                                      />
+                                    )}
+                                  </div>
+                                ))}
+                                
+                                <div className="flex gap-2">
+                                  <Button 
+                                    size="sm" 
+                                    onClick={() => updateIntegration(integration.id, integrationForm)}
+                                    disabled={loading[`update-${integration.id}`]}
+                                  >
+                                    {loading[`update-${integration.id}`] ? (
+                                      <Loader2 className="h-4 w-4 animate-spin mr-1" />
+                                    ) : (
+                                      <Link className="h-4 w-4 mr-1" />
+                                    )}
+                                    Save
+                                  </Button>
+                                  
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => testIntegration(integration.id)}
+                                    disabled={loading[`test-${integration.id}`]}
+                                  >
+                                    {loading[`test-${integration.id}`] ? (
+                                      <Loader2 className="h-4 w-4 animate-spin mr-1" />
+                                    ) : (
+                                      <Zap className="h-4 w-4 mr-1" />
+                                    )}
+                                    Test
+                                  </Button>
+                                  
+                                  <Button 
+                                    size="sm" 
+                                    variant="ghost" 
+                                    onClick={() => {
+                                      setEditingIntegration(null);
+                                      setIntegrationForm({});
+                                    }}
+                                  >
+                                    Cancel
+                                  </Button>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="space-y-3">
+                                <div className="grid grid-cols-2 gap-2 text-sm">
+                                  {integration.fields.slice(0, 2).map((field) => (
+                                    <div key={field.name}>
+                                      <span className="text-muted-foreground">{field.label}:</span>
+                                      <span className="ml-1 font-mono text-xs">
+                                        {field.type === 'password' && field.value ? '••••••••' : field.value || 'Not set'}
+                                      </span>
+                                    </div>
+                                  ))}
+                                </div>
+                                
+                                <div className="flex items-center gap-2">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => {
+                                      setEditingIntegration(integration.id);
+                                      setIntegrationForm({});
+                                    }}
+                                  >
+                                    <Key className="h-4 w-4 mr-1" />
+                                    Configure
+                                  </Button>
+                                  
+                                  {integration.status === 'connected' && (
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={() => testIntegration(integration.id)}
+                                      disabled={loading[`test-${integration.id}`]}
+                                    >
+                                      {loading[`test-${integration.id}`] ? (
+                                        <Loader2 className="h-4 w-4 animate-spin mr-1" />
+                                      ) : (
+                                        <Zap className="h-4 w-4 mr-1" />
+                                      )}
+                                      Test
+                                    </Button>
+                                  )}
+                                  
+                                  {integration.oauth_url && (
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline"
+                                      onClick={() => window.open(integration.oauth_url, '_blank')}
+                                    >
+                                      <Globe className="h-4 w-4 mr-1" />
+                                      OAuth
+                                    </Button>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Artist Profile Tab */}
+              <TabsContent value="profile" className="space-y-4">
+                {setupData.artistProfile && (
+                  <div className="space-y-4">
+                    {/* Profile Completion */}
+                    <Card className="border-yellow-200 bg-yellow-50">
+                      <CardContent className="pt-6">
+                        <div className="flex items-center justify-between mb-4">
+                          <div>
+                            <h4 className="font-semibold">Profile Completion</h4>
+                            <p className="text-sm text-muted-foreground">
+                              Complete your profile to unlock all features
+                            </p>
+                          </div>
+                          <div className="text-3xl font-bold text-yellow-600">
+                            {setupData.artistProfile.completion_percentage}%
+                          </div>
+                        </div>
+                        
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className="bg-yellow-500 h-2 rounded-full" 
+                            style={{ width: `${setupData.artistProfile.completion_percentage}%` }}
+                          ></div>
+                        </div>
+                        
+                        {setupData.artistProfile.missing_fields.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-sm text-muted-foreground">Missing fields:</p>
+                            <div className="flex flex-wrap gap-1 mt-1">
+                              {setupData.artistProfile.missing_fields.map((field, i) => (
+                                <Badge key={i} variant="outline" className="text-xs">
+                                  {field.replace('_', ' ').replace('.', ' ')}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+
+                    {/* Profile Form */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2">
+                            <User className="h-5 w-5" />
+                            Basic Information
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label>Stage Name</Label>
+                            <Input value={setupData.artistProfile.profile.stage_name} placeholder="Your artist name" />
+                          </div>
+                          <div>
+                            <Label>Real Name</Label>
+                            <Input value={setupData.artistProfile.profile.real_name} placeholder="Your legal name" />
+                          </div>
+                          <div>
+                            <Label>Genre</Label>
+                            <Select value={setupData.artistProfile.profile.genre}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="Hip-Hop">Hip-Hop</SelectItem>
+                                <SelectItem value="Pop">Pop</SelectItem>
+                                <SelectItem value="R&B">R&B</SelectItem>
+                                <SelectItem value="Electronic">Electronic</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          <div>
+                            <Label>Location</Label>
+                            <Input value={setupData.artistProfile.profile.location} placeholder="City, State/Country" />
+                          </div>
+                          <div>
+                            <Label>Bio</Label>
+                            <Textarea 
+                              value={setupData.artistProfile.profile.bio} 
+                              placeholder="Tell your story..."
+                              rows={4}
+                            />
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2">
+                            <Globe className="h-5 w-5" />
+                            Goals & Targets
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label>Monthly Listeners Target</Label>
+                            <Input 
+                              type="number" 
+                              value={setupData.artistProfile.profile.goals.monthly_listeners_target} 
+                              placeholder="100000"
+                            />
+                          </div>
+                          <div>
+                            <Label>Monthly Revenue Target ($)</Label>
+                            <Input 
+                              type="number" 
+                              value={setupData.artistProfile.profile.goals.revenue_target} 
+                              placeholder="5000"
+                            />
+                          </div>
+                          <div>
+                            <Label>Playlist Goal</Label>
+                            <Input 
+                              type="number" 
+                              value={setupData.artistProfile.profile.goals.playlist_goal} 
+                              placeholder="50"
+                            />
+                          </div>
+                          
+                          <Button className="w-full">
+                            <User className="h-4 w-4 mr-2" />
+                            Update Profile
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Subscription Tab */}
+              <TabsContent value="subscription" className="space-y-4">
+                {setupData.subscription && (
+                  <div className="space-y-4">
+                    {/* Current Plan */}
+                    <Card className="border-green-200 bg-green-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Crown className="h-5 w-5 text-green-600" />
+                            Current Plan: {setupData.subscription.subscription.plan}
+                          </div>
+                          <Badge className="bg-green-500">{setupData.subscription.subscription.status}</Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="text-center">
+                            <div className="text-2xl font-bold">${setupData.subscription.subscription.amount}</div>
+                            <p className="text-sm text-muted-foreground">per {setupData.subscription.subscription.billing_cycle}</p>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-semibold">{setupData.subscription.subscription.next_billing_date}</div>
+                            <p className="text-sm text-muted-foreground">Next billing</p>
+                          </div>
+                          <div className="text-center">
+                            <Button variant="outline" className="w-full">
+                              <CreditCard className="h-4 w-4 mr-2" />
+                              Manage Billing
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Usage Stats */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Usage This Month</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          {Object.entries(setupData.subscription.usage).map(([key, usage]) => (
+                            <div key={key}>
+                              <div className="flex justify-between text-sm mb-2">
+                                <span className="capitalize">{key.replace('_', ' ')}</span>
+                                <span>{usage.used} / {usage.limit}</span>
+                              </div>
+                              <div className="w-full bg-gray-200 rounded-full h-2">
+                                <div 
+                                  className={`h-2 rounded-full ${
+                                    (usage.used / usage.limit) > 0.8 ? 'bg-red-500' : 
+                                    (usage.used / usage.limit) > 0.6 ? 'bg-yellow-500' : 'bg-green-500'
+                                  }`}
+                                  style={{ width: `${(usage.used / usage.limit) * 100}%` }}
+                                ></div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Available Plans */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Available Plans</CardTitle>
+                        <CardDescription>Upgrade or downgrade your plan anytime</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                          {setupData.subscription.available_plans.map((plan) => (
+                            <div key={plan.name} className={`p-4 border rounded-lg ${plan.current ? 'border-primary bg-primary/5' : ''}`}>
+                              <div className="text-center">
+                                <h3 className="font-bold">{plan.name}</h3>
+                                <div className="text-2xl font-bold text-primary">${plan.price}<span className="text-sm font-normal">/mo</span></div>
+                              </div>
+                              <ul className="text-sm space-y-1 mt-3">
+                                {plan.features.map((feature, i) => (
+                                  <li key={i} className="flex items-center gap-2">
+                                    <CheckCircle className="h-3 w-3 text-green-500" />
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
+                              <Button 
+                                className="w-full mt-4" 
+                                variant={plan.current ? "secondary" : "outline"}
+                                disabled={plan.current}
+                              >
+                                {plan.current ? 'Current Plan' : 'Select Plan'}
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Notifications Tab */}
+              <TabsContent value="notifications" className="space-y-4">
+                {setupData.notifications && (
+                  <div className="space-y-4">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <Bell className="h-5 w-5" />
+                          Notification Preferences
+                        </CardTitle>
+                        <CardDescription>Choose how you want to be notified about your music progress</CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-6">
+                        {/* Email Notifications */}
+                        <div>
+                          <h4 className="font-medium mb-3">📧 Email Notifications</h4>
+                          <div className="space-y-3">
+                            {Object.entries(setupData.notifications.notifications.email_notifications).map(([key, enabled]) => (
+                              <div key={key} className="flex items-center justify-between">
+                                <span className="text-sm capitalize">{key.replace('_', ' ')}</span>
+                                <input 
+                                  type="checkbox" 
+                                  checked={enabled}
+                                  className="rounded"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Slack Notifications */}
+                        <div>
+                          <h4 className="font-medium mb-3">💬 Slack Notifications</h4>
+                          <div className="space-y-3">
+                            {Object.entries(setupData.notifications.notifications.slack_notifications).map(([key, enabled]) => (
+                              <div key={key} className="flex items-center justify-between">
+                                <span className="text-sm capitalize">{key.replace('_', ' ')}</span>
+                                <input 
+                                  type="checkbox" 
+                                  checked={enabled}
+                                  className="rounded"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <Button className="w-full">
+                          <Bell className="h-4 w-4 mr-2" />
+                          Save Notification Settings
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Advanced Tab */}
+              <TabsContent value="advanced" className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Lock className="h-5 w-5" />
+                        Security & Privacy
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button variant="outline" className="w-full justify-start">
+                        <Key className="h-4 w-4 mr-2" />
+                        Change Password
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Two-Factor Authentication
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Data
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Zap className="h-5 w-5" />
+                        System Tests
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button onClick={runYouTubeBot} disabled={loading.youtube} variant="outline" className="w-full justify-start">
+                        {loading.youtube ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <PlayCircle className="h-4 w-4 mr-2" />}
+                        Test YouTube Integration
+                      </Button>
+                      <Button onClick={runInstagramBot} disabled={loading.instagram} variant="outline" className="w-full justify-start">
+                        {loading.instagram ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Instagram className="h-4 w-4 mr-2" />}
+                        Test Instagram Integration
+                      </Button>
+                      <Button onClick={postSlackDigest} disabled={loading.slack} variant="outline" className="w-full justify-start">
+                        {loading.slack ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <MessageSquare className="h-4 w-4 mr-2" />}
+                        Test Slack Integration
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-background">
