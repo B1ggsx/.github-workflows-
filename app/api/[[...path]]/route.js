@@ -2093,6 +2093,41 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'setup/integrations':
+        {
+          // Get user's integration settings
+          const integrations = getUserIntegrations();
+          return NextResponse.json(integrations);
+        }
+
+      case 'setup/artist-profile':
+        {
+          // Get artist profile information
+          const profile = getArtistProfile();
+          return NextResponse.json(profile);
+        }
+
+      case 'setup/subscription-status':
+        {
+          // Get subscription and billing information
+          const subscription = getSubscriptionStatus();
+          return NextResponse.json(subscription);
+        }
+
+      case 'setup/onboarding-status':
+        {
+          // Get onboarding progress
+          const onboarding = getOnboardingStatus();
+          return NextResponse.json(onboarding);
+        }
+
+      case 'setup/notifications':
+        {
+          // Get notification preferences
+          const notifications = getNotificationSettings();
+          return NextResponse.json(notifications);
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
