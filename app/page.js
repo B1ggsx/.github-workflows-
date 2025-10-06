@@ -1840,6 +1840,8 @@ export default function StreetsOSApp() {
     const [selected, setSelected] = useState({}); // { mediaId: true }
     const [filters, setFilters] = useState({ q: '', from: '', to: '', status: 'all', type: 'all' });
     const [bulkTrack, setBulkTrack] = useState('');
+    const [coverage, setCoverage] = useState({ by_day: [], overall: { total: 0, mapped: 0, pct: 0 } });
+
     const [suggestions, setSuggestions] = useState({}); // { mediaId: track_id }
     const [localLoading, setLocalLoading] = useState({ sync: false, bulk: false, suggest: false, fetch: false });
 
