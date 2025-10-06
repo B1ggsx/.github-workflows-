@@ -357,7 +357,11 @@ export default function StreetsOSApp() {
       window.URL.revokeObjectURL(url);
       addAlert('Data exported successfully', 'success');
     } catch (error) {
-
+      addAlert('Failed to export data', 'error');
+    } finally {
+      setLoadingState('export', false);
+    }
+  };
 
   const exportTodayCSV = () => {
     try {
