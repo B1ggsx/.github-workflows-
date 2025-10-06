@@ -59,7 +59,6 @@ import {
   User,
   Globe,
   Bell,
-  Zap,
   Lock
 } from 'lucide-react';
 import {
