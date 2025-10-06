@@ -1905,8 +1905,14 @@ export default function StreetsOSApp() {
       }));
     };
 
+    const isUUID = (id) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+
     const saveMapping = async (mediaId, trackId) => {
       if (!trackId) return;
+      if (!isUUID(trackId)) {
+        addAlert('Selected track ID is not a UUID. Mapping cannot be saved to database.', 'warning');
+        return;
+      }
       try {
         await apiCall('map/ig', 'POST', { ig_media_id: mediaId, track_id: trackId });
         setMappings((prev) => ({ ...prev, [mediaId]: trackId }));
