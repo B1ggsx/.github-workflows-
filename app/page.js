@@ -3888,6 +3888,49 @@ export default function StreetsOSApp() {
                                       ) : (
                                         <Sparkles className="h-4 w-4 mr-1" />
                                       )}
+
+        {/* Admin: IG Cache Controls */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Admin • Instagram Cache</CardTitle>
+            <CardDescription>Manage cache and monitor coverage</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex items-center gap-2">
+              <Button variant="outline" onClick={async () => {
+                try {
+                  const sql = await apiCall('admin/ig_media_cache/create');
+                  await navigator.clipboard.writeText(sql.sql || '');
+                  addAlert('Create-table SQL copied to clipboard', 'success');
+                } catch (e) {
+                  addAlert('Failed to get SQL', 'error');
+                }
+              }}>Copy Create-Table SQL</Button>
+              <Button variant="outline" onClick={async () => {
+                try {
+                  const res = await fetch('/api/instagram/media/cache/sync', { method: 'POST' });
+                  const json = await res.json();
+                  if (!res.ok) throw new Error(json?.error || 'Sync failed');
+                  await loadCache();
+                  await loadCoverage();
+                  addAlert(`Cache synced (${json?.inserted || 0} items)`, 'success');
+                } catch (e) {
+                  addAlert('Cache sync failed', 'error');
+                }
+              }}>Sync Cache Now</Button>
+            </div>
+            <div className="text-sm text-muted-foreground">
+              Last Sync: {coverage?.overall?.last_sync ? new Date(coverage.overall.last_sync).toLocaleString() : 'Unknown'}
+            </div>
+            {/* Alerting when coverage low */}
+            {typeof coverage?.overall?.pct === 'number' && coverage.overall.pct < 50 && (
+              <div className="p-3 rounded-md bg-red-50 border border-red-200 text-sm text-red-700">
+                Coverage below threshold (50%). Consider mapping recent posts or running a cache sync.
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
                                       Test
                                     </Button>
                                   )}
