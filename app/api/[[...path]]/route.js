@@ -2644,9 +2644,50 @@ export async function POST(request, { params }) {
             });
             if (!resp.ok) {
               const text = await resp.text();
-              return NextResponse.json({ error: text }, { status: 400 });
+              const createSQL = `
+                create table if not exists public.ig_media_cache (
+                  id text primary key,
+                  media_type text,
+                  media_url text,
+                  thumbnail_url text,
+                  permalink text,
+                  caption text,
+                  timestamp timestamptz
+                );`;
+              return NextResponse.json({
+                error: text,
+                hint: 'Run the following SQL in Supabase to create the table then retry upsert.',
+                sql: createSQL.trim()
+              }, { status: 400 });
             }
             return NextResponse.json({ ok: true, inserted: payload.length });
+          } catch (e) {
+            return NextResponse.json({ error: e.message }, { status: 500 });
+          }
+        }
+
+      case 'instagram/media/cache/sync':
+        {
+          // Nightly sync helper: fetch from IG Graph API and upsert to cache
+          try {
+            const url = `https://graph.facebook.com/v19.0/${IG_USER_ID}/media?fields=id,media_type,media_url,thumbnail_url,permalink,caption,timestamp&access_token=${IG_TOKEN}&limit=200`;
+            const res = await fetch(url, { method: 'GET' });
+            if (!res.ok) {
+              const text = await res.text();
+              return NextResponse.json({ error: text }, { status: res.status });
+            }
+            const json = await res.json();
+            const media = json?.data || [];
+            const upsert = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/instagram/media/cache`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(media)
+            });
+            const upsertJson = await upsert.json();
+            if (!upsert.ok) {
+              return NextResponse.json({ error: upsertJson?.error, hint: upsertJson?.hint, sql: upsertJson?.sql }, { status: 400 });
+            }
+            return NextResponse.json({ ok: true, fetched: media.length, inserted: upsertJson?.inserted || 0 });
           } catch (e) {
             return NextResponse.json({ error: e.message }, { status: 500 });
           }
