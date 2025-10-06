@@ -6,11 +6,14 @@ import OpenAI from 'openai';
 // Initialize sentiment analyzer
 const sentiment = new Sentiment();
 
-// Initialize OpenAI client with Emergent LLM key
-const openai = new OpenAI({
-  apiKey: 'sk-emergent-9Aa0f3b69Ef00B6Cb5',
-  baseURL: 'https://llm.emergentmethods.ai/v1'
-});
+// Initialize OpenAI client using Emergent LLM key from environment
+const EMERGENT_LLM_KEY = process.env.EMERGENT_LLM_KEY;
+const openai = EMERGENT_LLM_KEY
+  ? new OpenAI({
+      apiKey: EMERGENT_LLM_KEY,
+      baseURL: 'https://llm.emergentmethods.ai/v1',
+    })
+  : null;
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
