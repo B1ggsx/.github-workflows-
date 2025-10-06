@@ -1868,6 +1868,25 @@ export default function StreetsOSApp() {
           if (r?.ig_media_id && r?.track_id) mapObj[r.ig_media_id] = r.track_id;
         });
         setMappings(mapObj);
+
+    const loadCache = async () => {
+      try {
+        const cache = await apiCall('instagram/media/cache');
+        setCachedMedia(Array.isArray(cache) ? cache : []);
+      } catch (e) {
+        setCachedMedia([]);
+      }
+    };
+
+    const loadCoverage = async () => {
+      try {
+        const cov = await apiCall('instagram/coverage');
+        setCoverage(cov);
+      } catch (e) {
+        setCoverage({ by_day: [], overall: { total: 0, mapped: 0, pct: 0 } });
+      }
+    };
+
       } catch (err) {
         addAlert('Failed to load Instagram data', 'error');
       } finally {
