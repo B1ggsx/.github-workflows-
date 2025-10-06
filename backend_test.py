@@ -29,8 +29,8 @@ def test_win_endpoint_invalid_uuid():
             "12345",
             "invalid-uuid-format",
             "",
-            "123e4567-e89b-12d3-a456-42661417400",  # Missing digit
-            "123e4567-e89b-12d3-a456-426614174000"  # Too long
+            "123e4567-e89b-12d3-a456-42661417400",  # Missing digit (11 instead of 12)
+            "123e4567-e89b-12d3-a456-4266141740000"  # Too long (13 instead of 12)
         ]
         
         for invalid_id in invalid_ids:
