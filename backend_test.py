@@ -50,11 +50,21 @@ def test_win_endpoint_invalid_uuid():
             
             if response.status_code == 400:
                 response_data = response.json()
-                if "Invalid contact_id format" in response_data.get('error', ''):
-                    print("✅ PASS: Correctly returned 400 with proper error message")
+                error_msg = response_data.get('error', '')
+                if invalid_id == "":
+                    # Empty string should return "Missing contact_id"
+                    if "Missing contact_id" in error_msg:
+                        print("✅ PASS: Correctly returned 400 for missing contact_id")
+                    else:
+                        print("❌ FAIL: 400 status but wrong error message for empty string")
+                        return False
                 else:
-                    print("❌ FAIL: 400 status but wrong error message")
-                    return False
+                    # Non-empty invalid strings should return UUID format error
+                    if "Invalid contact_id format" in error_msg:
+                        print("✅ PASS: Correctly returned 400 with proper error message")
+                    else:
+                        print("❌ FAIL: 400 status but wrong error message")
+                        return False
             else:
                 print(f"❌ FAIL: Expected 400, got {response.status_code}")
                 return False
