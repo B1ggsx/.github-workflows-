@@ -2108,6 +2108,14 @@ export default function StreetsOSApp() {
                 {contacts.map(contact => (
                   <div key={contact.id} className="border rounded-lg p-3">
                     <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        {contact.email && (
+                          <Button variant="ghost" size="sm" onClick={() => copyEmail(contact.email)}>
+                            <Copy className="h-4 w-4 mr-1" /> Copy Email
+                          </Button>
+                        )}
+                      </div>
+
                       <div>
                         <h4 className="font-medium">{contact.name}</h4>
                         <p className="text-sm text-muted-foreground">
