@@ -10,7 +10,7 @@ import os
 from datetime import datetime
 
 # Get base URL from environment
-BASE_URL = "https://streetos-metrics.preview.emergentagent.com"
+BASE_URL = "https://music-metrics-hub.preview.emergentagent.com"
 API_BASE = f"{BASE_URL}/api"
 
 def test_health_endpoint():
