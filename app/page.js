@@ -1941,7 +1941,21 @@ export default function StreetsOSApp() {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent>
+            <div className="flex items-center gap-2 mb-4">
+              <Button onClick={refresh} disabled={localLoading.sync}>
+                {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
+              </Button>
+              <Button variant="outline" onClick={async () => {
+                try {
+                  const media = await apiCall('instagram/media');
+                  addAlert(`Fetched ${media?.length || 0} media from Instagram`, 'success');
+                } catch (e) {
+                  addAlert('Failed to fetch Instagram media', 'error');
+                }
+              }}>Fetch Live Media</Button>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end">
               <div className="md:col-span-2">
                 <Label>Search</Label>
