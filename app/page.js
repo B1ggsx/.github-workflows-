@@ -1929,16 +1929,9 @@ export default function StreetsOSApp() {
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle>Instagram Mapping</CardTitle>
-                <CardDescription>Connect Instagram posts to tracks for attribution</CardDescription>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={refresh} disabled={localLoading.sync}>
-                  {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
-                </Button>
-              </div>
+            <div>
+              <CardTitle>Instagram Mapping</CardTitle>
+              <CardDescription>Connect Instagram posts to tracks for attribution</CardDescription>
             </div>
           </CardHeader>
           <CardContent>
