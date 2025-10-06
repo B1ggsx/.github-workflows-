@@ -2478,23 +2478,23 @@ export async function GET(request, { params }) {
               const date = (m?.timestamp || '').slice(0, 10);
               if (!date) return;
               if (!byDay[date]) byDay[date] = { date, total: 0, mapped: 0 };
-          byDay[date].total += 1;
-          if (mappedSet.has(m.id)) byDay[date].mapped += 1;
-        });
+              byDay[date].total += 1;
+              if (mappedSet.has(m.id)) byDay[date].mapped += 1;
+            });
 
-        const series = Object.values(byDay)
-          .sort((a, b) => (a.date < b.date ? -1 : 1))
-          .map((r) => ({ ...r, pct: r.total ? Math.round((r.mapped / r.total) * 100) : 0 }));
+            const series = Object.values(byDay)
+              .sort((a, b) => (a.date < b.date ? -1 : 1))
+              .map((r) => ({ ...r, pct: r.total ? Math.round((r.mapped / r.total) * 100) : 0 }));
 
-        const overallTotal = series.reduce((s, r) => s + r.total, 0);
-        const overallMapped = series.reduce((s, r) => s + r.mapped, 0);
-        const overallPct = overallTotal ? Math.round((overallMapped / overallTotal) * 100) : 0;
+            const overallTotal = series.reduce((s, r) => s + r.total, 0);
+            const overallMapped = series.reduce((s, r) => s + r.mapped, 0);
+            const overallPct = overallTotal ? Math.round((overallMapped / overallTotal) * 100) : 0;
 
-        return NextResponse.json({ by_day: series, overall: { total: overallTotal, mapped: overallMapped, pct: overallPct } });
-      } catch (e) {
-        return NextResponse.json({ by_day: [], overall: { total: 0, mapped: 0, pct: 0 } });
-      }
-    }
+            return NextResponse.json({ by_day: series, overall: { total: overallTotal, mapped: overallMapped, pct: overallPct } });
+          } catch (e) {
+            return NextResponse.json({ by_day: [], overall: { total: 0, mapped: 0, pct: 0 } });
+          }
+        }
 
       case 'instagram/media/cache/last-sync':
         {
