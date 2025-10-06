@@ -2489,6 +2489,21 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'instagram/media/cache':
+        {
+          try {
+            const resp = await callSupabase('ig_media_cache?order=timestamp.desc&limit=200');
+            if (!resp.ok) {
+              // If table doesn't exist or other error - return empty
+              return NextResponse.json([]);
+            }
+            const data = await resp.json();
+            return NextResponse.json(Array.isArray(data) ? data : []);
+          } catch (e) {
+            return NextResponse.json([], { status: 200 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
