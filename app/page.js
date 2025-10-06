@@ -58,6 +58,7 @@ import {
   CreditCard,
   User,
   Bell,
+  Copy,
   Lock
 } from 'lucide-react';
 import {
