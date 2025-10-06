@@ -1834,12 +1834,14 @@ export default function StreetsOSApp() {
   };
 
   const InstagramMappingPage = () => {
-    const [igPosts, setIgPosts] = useState([]);
-    const [mappings, setMappings] = useState({}); // { ig_media_id: track_id }
-    const [selected, setSelected] = useState({}); // { ig_media_id: true }
-    const [filters, setFilters] = useState({ q: '', from: '', to: '' });
+    const [igPosts, setIgPosts] = useState([]); // daily metrics fallback
+    const [liveMedia, setLiveMedia] = useState([]); // from Instagram Graph API
+    const [mappings, setMappings] = useState({}); // { mediaId: track_id }
+    const [selected, setSelected] = useState({}); // { mediaId: true }
+    const [filters, setFilters] = useState({ q: '', from: '', to: '', status: 'all', type: 'all' });
     const [bulkTrack, setBulkTrack] = useState('');
-    const [localLoading, setLocalLoading] = useState({ sync: false, bulk: false });
+    const [suggestions, setSuggestions] = useState({}); // { mediaId: track_id }
+    const [localLoading, setLocalLoading] = useState({ sync: false, bulk: false, suggest: false, fetch: false });
 
     useEffect(() => {
       refresh();
@@ -1865,48 +1867,77 @@ export default function StreetsOSApp() {
       }
     };
 
-    const saveMapping = async (igMediaId, trackId) => {
+    const fetchLive = async () => {
+      try {
+        setLocalLoading((p) => ({ ...p, fetch: true }));
+        const media = await apiCall('instagram/media');
+        setLiveMedia(Array.isArray(media) ? media : []);
+        addAlert(`Fetched ${media?.length || 0} media from Instagram`, 'success');
+      } catch (e) {
+        addAlert('Failed to fetch Instagram media', 'error');
+      } finally {
+        setLocalLoading((p) => ({ ...p, fetch: false }));
+      }
+    };
+
+    const toUnified = () => {
+      if (liveMedia?.length) {
+        return liveMedia.map((m) => ({
+          id: m.id,
+          mediaId: m.id,
+          permalink: m.permalink,
+          date: (m.timestamp || '').slice(0, 10),
+          views: null,
+          type: m.media_type,
+          thumb: m.thumbnail_url || m.media_url,
+          caption: m.caption || ''
+        }));
+      }
+      return (igPosts || []).map((p) => ({
+        id: p.id,
+        mediaId: p?.metric?.ig_media_id,
+        permalink: p?.metric?.permalink,
+        date: p?.metric_date,
+        views: p?.metric?.views || 0,
+        type: 'UNKNOWN',
+        thumb: null,
+        caption: ''
+      }));
+    };
+
+    const saveMapping = async (mediaId, trackId) => {
       if (!trackId) return;
       try {
-        await apiCall('map/ig', 'POST', { ig_media_id: igMediaId, track_id: trackId });
-        setMappings((prev) => ({ ...prev, [igMediaId]: trackId }));
+        await apiCall('map/ig', 'POST', { ig_media_id: mediaId, track_id: trackId });
+        setMappings((prev) => ({ ...prev, [mediaId]: trackId }));
         addAlert('Instagram post mapped', 'success');
       } catch (e) {
         addAlert('Failed to map Instagram post', 'error');
       }
     };
 
-    const toggleSelect = (mediaId) => {
-      setSelected((s) => ({ ...s, [mediaId]: !s[mediaId] }));
-    };
+    const toggleSelect = (mediaId) => setSelected((s) => ({ ...s, [mediaId]: !s[mediaId] }));
 
     const selectAllVisible = (checked, list) => {
       const next = { ...selected };
       list.forEach((p) => {
-        const id = p?.metric?.ig_media_id;
-        if (id) next[id] = checked;
+        if (p.mediaId) next[p.mediaId] = checked;
       });
       setSelected(next);
     };
 
     const bulkMap = async () => {
-      const ids = Object.keys(selected).filter((k) => selected[k] && !mappings[k]);
-      if (!ids.length) {
-        addAlert('No posts selected for bulk mapping', 'warning');
-        return;
-      }
-      if (!bulkTrack) {
-        addAlert('Select a track for bulk mapping', 'warning');
-        return;
-      }
+      const ids = Object.keys(selected).filter((k) => selected[k] && !mappings[k] && (suggestions[k] || bulkTrack));
+      if (!ids.length) return addAlert('No posts selected for bulk mapping', 'warning');
+      const trackId = bulkTrack; // if suggestions exist, each id may have its own suggestion
       try {
         setLocalLoading((p) => ({ ...p, bulk: true }));
-        await Promise.all(ids.map((id) => apiCall('map/ig', 'POST', { ig_media_id: id, track_id: bulkTrack })));
+        await Promise.all(ids.map((id) => apiCall('map/ig', 'POST', { ig_media_id: id, track_id: suggestions[id] || trackId })));
         const update = { ...mappings };
-        ids.forEach((id) => (update[id] = bulkTrack));
+        ids.forEach((id) => (update[id] = suggestions[id] || trackId));
         setMappings(update);
-        addAlert(`Mapped ${ids.length} post(s)`, 'success');
         setSelected({});
+        addAlert(`Mapped ${ids.length} post(s)`, 'success');
       } catch (e) {
         addAlert('Bulk mapping failed', 'error');
       } finally {
@@ -1914,15 +1945,48 @@ export default function StreetsOSApp() {
       }
     };
 
-    const filtered = igPosts.filter((post) => {
-      const id = post?.metric?.ig_media_id || '';
-      const link = post?.metric?.permalink || '';
+    const normalize = (s) => (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    const autoSuggest = () => {
+      try {
+        setLocalLoading((p) => ({ ...p, suggest: true }));
+        const list = toUnified();
+        const newSug = { ...suggestions };
+        list.forEach((p) => {
+          if (mappings[p.mediaId]) return; // no suggest if already mapped
+          const cap = normalize(p.caption);
+          if (!cap) return;
+          let best = null;
+          let score = 0;
+          data.tracks.forEach((t) => {
+            const title = normalize(t.title);
+            if (!title) return;
+            let sc = 0;
+            title.split(' ').forEach((tok) => {
+              if (tok.length > 2 && cap.includes(tok)) sc += 1;
+            });
+            if (sc > score) {
+              score = sc; best = t.id;
+            }
+          });
+          if (best && score >= 2) newSug[p.mediaId] = best; // require minimal signal
+        });
+        setSuggestions(newSug);
+        addAlert('Auto-suggestions generated', 'success');
+      } finally {
+        setLocalLoading((p) => ({ ...p, suggest: false }));
+      }
+    };
+
+    const base = toUnified();
+    const filtered = base.filter((p) => {
       const q = filters.q.trim().toLowerCase();
-      const date = post?.metric_date || '';
-      const passQ = !q || id.toLowerCase().includes(q) || link.toLowerCase().includes(q);
-      const passFrom = !filters.from || (date && date >= filters.from);
-      const passTo = !filters.to || (date && date <= filters.to);
-      return passQ && passFrom && passTo;
+      const passQ = !q || p.mediaId?.toLowerCase().includes(q) || p.permalink?.toLowerCase().includes(q) || p.caption?.toLowerCase().includes(q);
+      const passFrom = !filters.from || (p.date && p.date >= filters.from);
+      const passTo = !filters.to || (p.date && p.date <= filters.to);
+      const passStatus = filters.status === 'all' || (filters.status === 'mapped' ? !!mappings[p.mediaId] : !mappings[p.mediaId]);
+      const passType = filters.type === 'all' || (p.type && p.type.toLowerCase().includes(filters.type.toLowerCase()));
+      return passQ && passFrom && passTo && passStatus && passType;
     });
 
     return (
@@ -1934,25 +1998,19 @@ export default function StreetsOSApp() {
               <CardDescription>Connect Instagram posts to tracks for attribution</CardDescription>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2 mb-4">
+          <CardContent className="space-y-4">
+            <div className="flex items-center gap-2 mb-2">
               <Button onClick={refresh} disabled={localLoading.sync}>
                 {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
               </Button>
-              <Button variant="outline" onClick={async () => {
-                try {
-                  const media = await apiCall('instagram/media');
-                  addAlert(`Fetched ${media?.length || 0} media from Instagram`, 'success');
-                } catch (e) {
-                  addAlert('Failed to fetch Instagram media', 'error');
-                }
-              }}>Fetch Live Media</Button>
+              <Button variant="outline" onClick={fetchLive} disabled={localLoading.fetch}>Fetch Live Media</Button>
+              <Button variant="secondary" onClick={autoSuggest} disabled={localLoading.suggest}>Auto-suggest</Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-2 items-end">
               <div className="md:col-span-2">
                 <Label>Search</Label>
-                <Input value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} placeholder="Search by media ID or link" />
+                <Input value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} placeholder="Search by media ID, link, caption" />
               </div>
               <div>
                 <Label>From</Label>
@@ -1961,6 +2019,32 @@ export default function StreetsOSApp() {
               <div>
                 <Label>To</Label>
                 <Input type="date" value={filters.to} onChange={(e) => setFilters({ ...filters, to: e.target.value })} />
+              </div>
+              <div>
+                <Label>Status</Label>
+                <Select value={filters.status} onValueChange={(v) => setFilters({ ...filters, status: v })}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All</SelectItem>
+                    <SelectItem value="mapped">Mapped</SelectItem>
+                    <SelectItem value="unmapped">Unmapped</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Type</Label>
+                <Select value={filters.type} onValueChange={(v) => setFilters({ ...filters, type: v })}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All</SelectItem>
+                    <SelectItem value="image">Image</SelectItem>
+                    <SelectItem value="video">Video</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
@@ -1980,7 +2064,7 @@ export default function StreetsOSApp() {
                     ))}
                   </SelectContent>
                 </Select>
-                <Button onClick={bulkMap} disabled={localLoading.bulk || !bulkTrack}>
+                <Button onClick={bulkMap} disabled={localLoading.bulk || (!bulkTrack && !Object.keys(suggestions).length)}>
                   {localLoading.bulk ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Target className="h-4 w-4 mr-2" />}Map Selected
                 </Button>
               </div>
@@ -1989,27 +2073,37 @@ export default function StreetsOSApp() {
             {filtered.length ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filtered.map((post) => {
-                  const mediaId = post?.metric?.ig_media_id;
-                  const permalink = post?.metric?.permalink;
-                  const mapped = mappings[mediaId];
+                  const mapped = mappings[post.mediaId];
+                  const suggested = suggestions[post.mediaId];
                   return (
                     <div key={post.id} className="border rounded-lg p-4">
-                      <div className="flex items-start justify-between">
+                      <div className="flex gap-4">
+                        <div className="w-32 h-32 bg-muted rounded overflow-hidden flex items-center justify-center">
+                          {post.thumb ? (
+                            <img src={post.thumb} alt="media" className="object-cover w-full h-full" />
+                          ) : (
+                            <div className="text-xs text-muted-foreground">No preview</div>
+                          )}
+                        </div>
                         <div className="flex-1 space-y-1">
                           <div className="flex items-center gap-2">
-                            <input type="checkbox" checked={!!selected[mediaId]} onChange={() => toggleSelect(mediaId)} />
+                            <input type="checkbox" checked={!!selected[post.mediaId]} onChange={() => toggleSelect(post.mediaId)} />
                             <Badge variant={mapped ? 'default' : 'secondary'}>{mapped ? 'Mapped' : 'Unmapped'}</Badge>
+                            {post.type && <Badge variant="outline" className="uppercase">{post.type}</Badge>}
                           </div>
-                          <p className="text-sm text-muted-foreground">{post.metric_date}</p>
-                          <p className="text-sm">Media ID: {mediaId}</p>
-                          <p className="text-sm">Views: {formatNumber(post?.metric?.views || 0)}</p>
-                          {permalink && (
-                            <a className="text-sm text-blue-600 hover:underline" href={permalink} target="_blank" rel="noopener noreferrer">Open Post →</a>
+                          <p className="text-sm text-muted-foreground">{post.date}</p>
+                          <p className="text-sm">Media ID: {post.mediaId}</p>
+                          {post.views != null && <p className="text-sm">Views: {formatNumber(post.views)}</p>}
+                          {post.permalink && (
+                            <a className="text-sm text-blue-600 hover:underline" href={post.permalink} target="_blank" rel="noopener noreferrer">Open Post →</a>
+                          )}
+                          {suggested && !mapped && (
+                            <div className="text-xs text-green-700">Suggested track: {data.tracks.find(t => t.id === suggested)?.title || 'Unknown'}</div>
                           )}
                         </div>
                         <div className="ml-4 w-56">
                           <Label className="text-xs">Map to track</Label>
-                          <Select onValueChange={(val) => saveMapping(mediaId, val)}>
+                          <Select onValueChange={(val) => saveMapping(post.mediaId, val)}>
                             <SelectTrigger>
                               <SelectValue placeholder={mapped ? 'Change mapping' : 'Select track'} />
                             </SelectTrigger>
@@ -2019,6 +2113,9 @@ export default function StreetsOSApp() {
                               ))}
                             </SelectContent>
                           </Select>
+                          {!mapped && suggested && (
+                            <Button size="sm" className="mt-2 w-full" onClick={() => saveMapping(post.mediaId, suggested)}>Accept Suggestion</Button>
+                          )}
                         </div>
                       </div>
                     </div>
