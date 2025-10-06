@@ -3139,7 +3139,7 @@ export default function StreetsOSApp() {
           <Card className="border-primary bg-gradient-to-r from-primary/5 to-blue-50">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Zap className="h-5 w-5 text-primary" />
+                <Target className="h-5 w-5 text-primary" />
                 Welcome to Go Platinum With Me!
               </CardTitle>
               <CardDescription>
