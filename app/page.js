@@ -1880,10 +1880,22 @@ export default function StreetsOSApp() {
 
     const loadCoverage = async () => {
       try {
-        const cov = await apiCall('instagram/coverage');
-        setCoverage(cov);
+        const [cov, last] = await Promise.all([
+          apiCall('instagram/coverage'),
+          apiCall('instagram/media/cache/last-sync').catch(() => ({ last_sync: null }))
+        ]);
+        const withLast = {
+          by_day: Array.isArray(cov?.by_day) ? cov.by_day : [],
+          overall: {
+            total: cov?.overall?.total ?? 0,
+            mapped: cov?.overall?.mapped ?? 0,
+            pct: cov?.overall?.pct ?? 0,
+            last_sync: last?.last_sync || null,
+          },
+        };
+        setCoverage(withLast);
       } catch (e) {
-        setCoverage({ by_day: [], overall: { total: 0, mapped: 0, pct: 0 } });
+        setCoverage({ by_day: [], overall: { total: 0, mapped: 0, pct: 0, last_sync: null } });
       }
     };
 
