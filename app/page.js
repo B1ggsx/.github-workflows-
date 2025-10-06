@@ -2105,7 +2105,7 @@ export default function StreetsOSApp() {
           <CardContent>
             {filteredContacts.length > 0 ? (
               <div className="space-y-3">
-                {contacts.map(contact => (
+                {filteredContacts.map(contact => (
                   <div key={contact.id} className="border rounded-lg p-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
