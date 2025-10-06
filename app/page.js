@@ -2056,6 +2056,66 @@ export default function StreetsOSApp() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
+
+            {/* Coverage Analytics Card */}
+            <div className="border rounded-lg p-4 mb-2">
+              <div className="flex items-center justify-between mb-3">
+                <div className="space-y-1">
+                  <h4 className="font-medium">Coverage Analytics</h4>
+                  <p className="text-sm text-muted-foreground">Mapped vs total IG media per day</p>
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  Last Sync: {coverage?.overall?.last_sync ? new Date(coverage.overall.last_sync).toLocaleString() : 'Unknown'}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+                <div className="p-3 rounded-md bg-muted">
+                  <div className="text-xs text-muted-foreground">Total</div>
+                  <div className="text-xl font-semibold">{coverage?.overall?.total ?? 0}</div>
+                </div>
+                <div className="p-3 rounded-md bg-muted">
+                  <div className="text-xs text-muted-foreground">Mapped</div>
+                  <div className="text-xl font-semibold">{coverage?.overall?.mapped ?? 0}</div>
+                </div>
+                <div className="p-3 rounded-md bg-muted">
+                  <div className="text-xs text-muted-foreground">Coverage</div>
+                  <div className="text-xl font-semibold">{coverage?.overall?.pct ?? 0}%</div>
+                </div>
+              </div>
+              <div className="mt-2">
+                {Array.isArray(coverage?.by_day) && coverage.by_day.length ? (
+                  <Line
+                    data={{
+                      labels: coverage.by_day.map((d) => d.date),
+                      datasets: [
+                        {
+                          label: 'Total',
+                          data: coverage.by_day.map((d) => d.total),
+                          borderColor: '#94a3b8',
+                          backgroundColor: 'rgba(148,163,184,0.2)'
+                        },
+                        {
+                          label: 'Mapped',
+                          data: coverage.by_day.map((d) => d.mapped),
+                          borderColor: '#22c55e',
+                          backgroundColor: 'rgba(34,197,94,0.2)'
+                        }
+                      ],
+                    }}
+                    options={{
+                      responsive: true,
+                      maintainAspectRatio: false,
+                      plugins: { legend: { position: 'bottom' } },
+                      scales: { x: { grid: { display: false } }, y: { beginAtZero: true } }
+                    }}
+                    height={220}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground">No coverage data yet.</p>
+                )}
+              </div>
+            </div>
+
             <div className="flex items-center gap-2 mb-2">
               <Button onClick={refresh} disabled={localLoading.sync}>
                 {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
