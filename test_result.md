@@ -282,13 +282,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Health Check Endpoint"
-    - "Supabase Integration Tests"
-    - "Bot Trigger Tests"
-    - "Slack Integration Tests"
-    - "Data Management Tests"
+    - "Frontend Testing"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
