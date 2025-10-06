@@ -358,6 +358,68 @@ export default function StreetsOSApp() {
       
       addAlert('Data exported successfully', 'success');
     } catch (error) {
+
+  const exportTodayCSV = () => {
+    try {
+      setLoadingState('exportToday', true);
+      const yt = data.todayMetrics?.youtube_today?.metric || {};
+      const ig = data.todayMetrics?.instagram_today?.metric || {};
+      const rows = [
+        ['Platform', 'Views', 'Likes', 'Comments', 'Shares'],
+        ['YouTube', yt.views ?? '', yt.likes ?? '', yt.comments ?? '', yt.shares ?? ''],
+        ['Instagram', ig.views ?? '', ig.likes ?? '', ig.comments ?? '', ig.shares ?? '']
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `today-metrics-${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      addAlert('Today metrics exported', 'success');
+    } catch (e) {
+      addAlert('Failed to export Today metrics', 'error');
+    } finally {
+      setLoadingState('exportToday', false);
+    }
+  };
+
+  const exportTotalsCSV = () => {
+    try {
+      setLoadingState('exportTotals', true);
+      const t = data.totals || {};
+      const isArray = Array.isArray(t);
+      let rows = [];
+      if (isArray && t.length > 0) {
+        const keys = Object.keys(t[0] || {});
+        rows = [keys, ...t.map(r => keys.map(k => (typeof r[k] === 'object' ? JSON.stringify(r[k]) : r[k] ?? '')) )];
+      } else if (!isArray && Object.keys(t).length > 0) {
+        const keys = Object.keys(t);
+        rows = [keys, keys.map(k => (typeof t[k] === 'object' ? JSON.stringify(t[k]) : t[k] ?? ''))];
+      } else {
+        rows = [['yt_views_28d','ig_views_28d'], [t.yt_views_28d ?? '', t.ig_views_28d ?? '']];
+      }
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `totals-28d-${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      addAlert('28-day totals exported', 'success');
+    } catch (e) {
+      addAlert('Failed to export totals', 'error');
+    } finally {
+      setLoadingState('exportTotals', false);
+    }
+  };
+
       addAlert('Failed to export data', 'error');
     } finally {
       setLoadingState('export', false);
