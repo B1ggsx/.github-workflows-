@@ -244,60 +244,53 @@ def test_health_endpoint():
         print(f"❌ FAIL: Exception testing health endpoint: {e}")
         return False
 
-def test_supabase_endpoints():
-    """Test Supabase integration endpoints"""
-    print("\n=== Testing Supabase Integration Endpoints ===")
-    results = {}
+def main():
+    """Run all backend tests"""
+    print("🚀 Starting Backend API Tests")
+    print(f"Testing API at: {API_BASE}")
+    print(f"Timestamp: {datetime.now().isoformat()}")
     
-    # Test /api/today
-    print("\n--- Testing /api/today ---")
-    try:
-        response = requests.get(f"{API_BASE}/today", timeout=10)
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
-            results['today'] = True
-            print("✅ Today endpoint working")
-        else:
-            print(f"❌ Today endpoint failed: {response.text}")
-            results['today'] = False
-            
-    except Exception as e:
-        print(f"❌ Today endpoint error: {str(e)}")
-        results['today'] = False
+    test_results = {
+        "health_endpoint": False,
+        "win_invalid_uuid": False,
+        "win_valid_uuid": False,
+        "get_endpoints": False,
+        "openai_handling": False
+    }
     
-    # Test /api/totals
-    print("\n--- Testing /api/totals ---")
-    try:
-        response = requests.get(f"{API_BASE}/totals", timeout=10)
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
-            results['totals'] = True
-            print("✅ Totals endpoint working")
-        else:
-            print(f"❌ Totals endpoint failed: {response.text}")
-            results['totals'] = False
-            
-    except Exception as e:
-        print(f"❌ Totals endpoint error: {str(e)}")
-        results['totals'] = False
+    # Run all tests
+    test_results["health_endpoint"] = test_health_endpoint()
+    test_results["win_invalid_uuid"] = test_win_endpoint_invalid_uuid()
+    test_results["win_valid_uuid"] = test_win_endpoint_valid_uuid()
+    test_results["get_endpoints"] = test_get_endpoints_for_icon_issues()
+    test_results["openai_handling"] = test_openai_emergent_llm_key_handling()
     
-    # Test /api/tracks
-    print("\n--- Testing /api/tracks ---")
-    try:
-        response = requests.get(f"{API_BASE}/tracks", timeout=10)
-        print(f"Status Code: {response.status_code}")
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
-            results['tracks'] = True
-            print("✅ Tracks endpoint working")
+    # Summary
+    print("\n" + "="*50)
+    print("📊 TEST RESULTS SUMMARY")
+    print("="*50)
+    
+    passed_tests = 0
+    total_tests = len(test_results)
+    
+    for test_name, result in test_results.items():
+        status = "✅ PASS" if result else "❌ FAIL"
+        print(f"{test_name}: {status}")
+        if result:
+            passed_tests += 1
+    
+    print(f"\nOverall: {passed_tests}/{total_tests} tests passed")
+    
+    if passed_tests == total_tests:
+        print("🎉 All tests passed!")
+        return True
+    else:
+        print("⚠️  Some tests failed - see details above")
+        return False
+
+if __name__ == "__main__":
+    success = main()
+    exit(0 if success else 1)
         else:
             print(f"❌ Tracks endpoint failed: {response.text}")
             results['tracks'] = False
