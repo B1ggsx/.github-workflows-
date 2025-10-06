@@ -1908,7 +1908,7 @@ export default function StreetsOSApp() {
     };
 
     const toUnified = () => {
-      if (liveMedia?.length) {
+      if (Array.isArray(liveMedia) && liveMedia.length) {
         return liveMedia.map((m) => ({
           id: m.id,
           mediaId: m.id,
@@ -1916,6 +1916,18 @@ export default function StreetsOSApp() {
           date: (m.timestamp || '').slice(0, 10),
           views: null,
           type: m.media_type,
+          thumb: m.thumbnail_url || m.media_url,
+          caption: m.caption || ''
+        }));
+      }
+      if (Array.isArray(cachedMedia) && cachedMedia.length) {
+        return cachedMedia.map((m) => ({
+          id: m.id,
+          mediaId: m.id,
+          permalink: m.permalink,
+          date: (m.timestamp || '').slice(0, 10),
+          views: null,
+          type: m.media_type || 'UNKNOWN',
           thumb: m.thumbnail_url || m.media_url,
           caption: m.caption || ''
         }));
