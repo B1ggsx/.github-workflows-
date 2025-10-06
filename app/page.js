@@ -2099,6 +2099,10 @@ export default function StreetsOSApp() {
                     <SelectItem value="Press">Press</SelectItem>
                   </SelectContent>
                 </Select>
+                <Button variant="outline" size="sm" onClick={copyAllEmails}>
+                  <Copy className="h-4 w-4 mr-1" /> Copy All Emails
+                </Button>
+
               </div>
               <div>
                 <Label>Organization</Label>
