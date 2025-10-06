@@ -790,7 +790,7 @@ export default function StreetsOSApp() {
                     <ul className="text-sm space-y-1">
                       {data.aiInsights.insights.promotion_strategy?.slice(0, 2).map((tip, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <Zap className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
+                          <Target className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
                           {tip}
                         </li>
                       ))}
