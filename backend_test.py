@@ -18,33 +18,230 @@ from datetime import datetime
 BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://music-metrics-hub.preview.emergentagent.com')
 API_BASE = f"{BASE_URL}/api"
 
-def test_health_endpoint():
-    """Test the health check endpoint"""
-    print("\n=== Testing Health Check Endpoint ===")
+def test_win_endpoint_invalid_uuid():
+    """Test POST /api/win with invalid contact_id - should return 400"""
+    print("\n=== Testing POST /api/win with invalid contact_id ===")
+    
     try:
-        response = requests.get(f"{API_BASE}/health", timeout=10)
+        # Test with invalid UUID format
+        invalid_ids = [
+            "not-a-uuid",
+            "12345",
+            "invalid-uuid-format",
+            "",
+            "123e4567-e89b-12d3-a456-42661417400",  # Missing digit
+            "123e4567-e89b-12d3-a456-426614174000"  # Too long
+        ]
+        
+        for invalid_id in invalid_ids:
+            print(f"Testing invalid contact_id: '{invalid_id}'")
+            
+            response = requests.post(f"{API_BASE}/win", 
+                json={
+                    "contact_id": invalid_id,
+                    "notes": "Test win with invalid UUID",
+                    "proof_url": "https://example.com/proof"
+                },
+                timeout=10
+            )
+            
+            print(f"Status Code: {response.status_code}")
+            print(f"Response: {response.text}")
+            
+            if response.status_code == 400:
+                response_data = response.json()
+                if "Invalid contact_id format" in response_data.get('error', ''):
+                    print("✅ PASS: Correctly returned 400 with proper error message")
+                else:
+                    print("❌ FAIL: 400 status but wrong error message")
+                    return False
+            else:
+                print(f"❌ FAIL: Expected 400, got {response.status_code}")
+                return False
+            
+            print("---")
+        
+        return True
+        
+    except Exception as e:
+        print(f"❌ FAIL: Exception during invalid UUID test: {e}")
+        return False
+
+def test_win_endpoint_valid_uuid():
+    """Test POST /api/win with valid UUID - should work or gracefully handle DB failure"""
+    print("\n=== Testing POST /api/win with valid UUID ===")
+    
+    try:
+        # Generate a valid UUID
+        valid_uuid = str(uuid.uuid4())
+        print(f"Testing with valid UUID: {valid_uuid}")
+        
+        response = requests.post(f"{API_BASE}/win", 
+            json={
+                "contact_id": valid_uuid,
+                "notes": "Test win with valid UUID",
+                "proof_url": "https://example.com/proof"
+            },
+            timeout=15
+        )
+        
         print(f"Status Code: {response.status_code}")
+        print(f"Response: {response.text}")
         
         if response.status_code == 200:
-            data = response.json()
-            print(f"Response: {json.dumps(data, indent=2)}")
-            
-            # Check if all required services are configured
-            required_services = ['supabase', 'slack', 'youtube', 'instagram']
-            all_configured = all(data.get(service, False) for service in required_services)
-            
-            if all_configured:
-                print("✅ Health check passed - all services configured")
+            response_data = response.json()
+            if response_data.get('ok'):
+                if 'warning' in response_data:
+                    print("✅ PASS: Win posted to Slack despite DB failure (expected behavior)")
+                else:
+                    print("✅ PASS: Win logged successfully")
                 return True
             else:
-                print("⚠️ Health check passed but some services not configured")
-                return True
+                print("❌ FAIL: Response ok=false")
+                return False
         else:
-            print(f"❌ Health check failed with status {response.status_code}")
+            print(f"❌ FAIL: Expected 200, got {response.status_code}")
             return False
             
     except Exception as e:
-        print(f"❌ Health check failed with error: {str(e)}")
+        print(f"❌ FAIL: Exception during valid UUID test: {e}")
+        return False
+
+def test_get_endpoints_for_icon_issues():
+    """Test GET endpoints to ensure no icon-related issues break them"""
+    print("\n=== Testing GET endpoints for icon issues ===")
+    
+    get_endpoints = [
+        "/health",
+        "/today", 
+        "/totals",
+        "/tracks",
+        "/digest"
+    ]
+    
+    all_passed = True
+    
+    for endpoint in get_endpoints:
+        try:
+            print(f"Testing GET {endpoint}")
+            
+            response = requests.get(f"{API_BASE}{endpoint}", timeout=10)
+            
+            print(f"Status Code: {response.status_code}")
+            
+            if response.status_code == 200:
+                try:
+                    response_data = response.json()
+                    print("✅ PASS: Endpoint returned valid JSON")
+                except json.JSONDecodeError:
+                    print("❌ FAIL: Invalid JSON response")
+                    all_passed = False
+            elif response.status_code in [404, 500]:
+                print(f"❌ FAIL: Endpoint returned error {response.status_code}")
+                print(f"Response: {response.text}")
+                all_passed = False
+            else:
+                print(f"⚠️  WARNING: Unexpected status {response.status_code}")
+                print(f"Response: {response.text}")
+            
+            print("---")
+            
+        except Exception as e:
+            print(f"❌ FAIL: Exception testing {endpoint}: {e}")
+            all_passed = False
+    
+    return all_passed
+
+def test_openai_emergent_llm_key_handling():
+    """Test OpenAI usage when EMERGENT_LLM_KEY is missing"""
+    print("\n=== Testing OpenAI EMERGENT_LLM_KEY handling ===")
+    
+    # Check if EMERGENT_LLM_KEY is set in environment
+    emergent_key = os.getenv('EMERGENT_LLM_KEY')
+    print(f"EMERGENT_LLM_KEY in environment: {'Yes' if emergent_key else 'No'}")
+    
+    # Test endpoints that use OpenAI functionality
+    ai_endpoints = [
+        "/intelligence/competitor",
+        "/intelligence/market", 
+        "/intelligence/opportunities"
+    ]
+    
+    all_passed = True
+    
+    for endpoint in ai_endpoints:
+        try:
+            print(f"Testing AI endpoint: {endpoint}")
+            
+            # These endpoints might require specific parameters
+            if "competitor" in endpoint:
+                params = {"genre": "Hip-Hop", "style": "Trap", "monthly_listeners": 50000}
+            else:
+                params = {}
+            
+            response = requests.get(f"{API_BASE}{endpoint}", 
+                                  params=params if params else None,
+                                  timeout=15)
+            
+            print(f"Status Code: {response.status_code}")
+            
+            if response.status_code == 200:
+                try:
+                    response_data = response.json()
+                    
+                    # Check if it gracefully handles missing API key
+                    if 'fallback' in response_data:
+                        print("✅ PASS: Gracefully handled missing EMERGENT_LLM_KEY with fallback")
+                    elif 'ai_powered' in response_data:
+                        if emergent_key:
+                            print("✅ PASS: AI functionality working with API key")
+                        else:
+                            print("✅ PASS: AI functionality working (possibly with fallback)")
+                    else:
+                        print("✅ PASS: Endpoint returned valid response")
+                        
+                except json.JSONDecodeError:
+                    print("❌ FAIL: Invalid JSON response")
+                    all_passed = False
+            elif response.status_code == 404:
+                print("ℹ️  INFO: Endpoint not implemented (acceptable)")
+            else:
+                print(f"❌ FAIL: Unexpected status {response.status_code}")
+                print(f"Response: {response.text}")
+                all_passed = False
+            
+            print("---")
+            
+        except Exception as e:
+            print(f"❌ FAIL: Exception testing {endpoint}: {e}")
+            all_passed = False
+    
+    return all_passed
+
+def test_health_endpoint():
+    """Test the health endpoint to verify basic functionality"""
+    print("\n=== Testing Health Endpoint ===")
+    
+    try:
+        response = requests.get(f"{API_BASE}/health", timeout=10)
+        
+        print(f"Status Code: {response.status_code}")
+        print(f"Response: {response.text}")
+        
+        if response.status_code == 200:
+            response_data = response.json()
+            if 'status' in response_data:
+                print("✅ PASS: Health endpoint working")
+                return True
+            else:
+                print("❌ FAIL: Health endpoint missing status field")
+                return False
+        else:
+            print(f"❌ FAIL: Health endpoint returned {response.status_code}")
+            return False
+            
+    except Exception as e:
+        print(f"❌ FAIL: Exception testing health endpoint: {e}")
         return False
 
 def test_supabase_endpoints():
