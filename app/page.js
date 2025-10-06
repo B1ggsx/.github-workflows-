@@ -2049,7 +2049,28 @@ export default function StreetsOSApp() {
                 {localLoading.sync ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}Sync Instagram
               </Button>
               <Button variant="outline" onClick={fetchLive} disabled={localLoading.fetch}>Fetch Live Media</Button>
+              <Button variant="outline" onClick={async () => {
+                try {
+                  setLocalLoading((p) => ({ ...p, sync: true }));
+                  const res = await fetch('/api/instagram/media/cache/sync', { method: 'POST' });
+                  const json = await res.json();
+                  if (!res.ok) throw new Error(json?.error || 'Sync failed');
+                  await loadCache();
+                  await loadCoverage();
+                  addAlert(`Cache synced (${json?.inserted || 0} items)`, 'success');
+                } catch (e) {
+                  addAlert('Cache sync failed', 'error');
+                } finally {
+                  setLocalLoading((p) => ({ ...p, sync: false }));
+                }
+              }}>Sync Cache</Button>
               <Button variant="secondary" onClick={autoSuggest} disabled={localLoading.suggest}>Auto-suggest</Button>
+            </div>
+            <div className="text-xs text-muted-foreground">
+              Last Sync: {(() => {
+                const ts = coverage?.overall?.last_sync || null;
+                return ts ? new Date(ts).toLocaleString() : 'Unknown';
+              })()}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-2 items-end">
