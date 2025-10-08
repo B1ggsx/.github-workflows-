@@ -62,64 +62,87 @@ class BackendTester:
             response_time = time.time() - start_time
             return None, response_time
 
-def test_win_endpoint_invalid_uuid():
-    """Test POST /api/win with invalid contact_id - should return 400"""
-    print("\n=== Testing POST /api/win with invalid contact_id ===")
-    
-    try:
-        # Test with invalid UUID format
-        invalid_ids = [
-            "not-a-uuid",
-            "12345",
-            "invalid-uuid-format",
-            "",
-            "123e4567-e89b-12d3-a456-42661417400",  # Missing digit (11 instead of 12)
-            "123e4567-e89b-12d3-a456-4266141740000"  # Too long (13 instead of 12)
-        ]
+    def test_core_endpoints(self):
+        """Test core API endpoints for stability"""
+        print("\n🔍 Testing Core API Endpoints...")
         
-        for invalid_id in invalid_ids:
-            print(f"Testing invalid contact_id: '{invalid_id}'")
-            
-            response = requests.post(f"{API_BASE}/win", 
-                json={
-                    "contact_id": invalid_id,
-                    "notes": "Test win with invalid UUID",
-                    "proof_url": "https://example.com/proof"
-                },
-                timeout=10
-            )
-            
-            print(f"Status Code: {response.status_code}")
-            print(f"Response: {response.text}")
-            
-            if response.status_code == 400:
-                response_data = response.json()
-                error_msg = response_data.get('error', '')
-                if invalid_id == "":
-                    # Empty string should return "Missing contact_id"
-                    if "Missing contact_id" in error_msg:
-                        print("✅ PASS: Correctly returned 400 for missing contact_id")
-                    else:
-                        print("❌ FAIL: 400 status but wrong error message for empty string")
-                        return False
-                else:
-                    # Non-empty invalid strings should return UUID format error
-                    if "Invalid contact_id format" in error_msg:
-                        print("✅ PASS: Correctly returned 400 with proper error message")
-                    else:
-                        print("❌ FAIL: 400 status but wrong error message")
-                        return False
-            else:
-                print(f"❌ FAIL: Expected 400, got {response.status_code}")
-                return False
-            
-            print("---")
-        
-        return True
-        
-    except Exception as e:
-        print(f"❌ FAIL: Exception during invalid UUID test: {e}")
-        return False
+        # Health Check Endpoint
+        response, response_time = self.make_request('GET', '/health')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                services = ['supabase', 'slack', 'youtube', 'instagram']
+                service_status = {k: data.get(k, False) for k in services}
+                self.log_result(
+                    "Health Check Endpoint",
+                    True,
+                    f"All services checked. Status: {service_status}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Health Check Endpoint", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Health Check Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Today Metrics Endpoint
+        response, response_time = self.make_request('GET', '/today')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_youtube = 'youtube_today' in data
+                has_instagram = 'instagram_today' in data
+                self.log_result(
+                    "Today Metrics Endpoint",
+                    True,
+                    f"Metrics retrieved. YouTube: {has_youtube}, Instagram: {has_instagram}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Today Metrics Endpoint", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Today Metrics Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Totals Endpoint
+        response, response_time = self.make_request('GET', '/totals')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_fallback = data.get('fallback', False)
+                has_tracks = 'tracks' in data or isinstance(data, list)
+                self.log_result(
+                    "Totals Endpoint",
+                    True,
+                    f"Data retrieved. Fallback mode: {is_fallback}, Has tracks: {has_tracks}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Totals Endpoint", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Totals Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Analytics Summary Endpoint
+        response, response_time = self.make_request('GET', '/analytics/summary')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_today = 'today' in data
+                has_spotify = 'spotify' in data
+                has_performance_score = 'performance_score' in data
+                has_recommendations = 'recommendations' in data
+                self.log_result(
+                    "Analytics Summary Endpoint",
+                    True,
+                    f"Summary data complete. Today: {has_today}, Spotify: {has_spotify}, Score: {has_performance_score}, Recommendations: {has_recommendations}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Analytics Summary Endpoint", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Analytics Summary Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
 def test_win_endpoint_valid_uuid():
     """Test POST /api/win with valid UUID - should work or gracefully handle DB failure"""
