@@ -138,7 +138,8 @@ export default function StreetsOSApp() {
     contactLimits: null
   });
   const [alerts, setAlerts] = useState([]);
-  const [showGuide, setShowGuide] = useState(false);
+  const [showGuide, setShowGuide] = usePersistedState('gpwm_dashboard_guide', true);
+  const [showSetupGuide, setShowSetupGuide] = usePersistedState('gpwm_setup_guide', true);
 
   const [timeRange, setTimeRange] = useState('7days');
   const [selectedMetric, setSelectedMetric] = useState('views');
