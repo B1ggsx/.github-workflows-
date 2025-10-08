@@ -521,6 +521,33 @@ export default function StreetsOSApp() {
         </Alert>
       ))}
 
+      {/* New Customer Guide (collapsible) */}
+      <Card className="border-dashed">
+        <CardHeader className="py-3">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-primary" /> New here? Start in 60 seconds
+            </CardTitle>
+            <Button size="sm" variant="outline" onClick={() => setShowGuide(prev => !prev)}>
+              {showGuide ? 'Hide' : 'Show'}
+            </Button>
+          </div>
+        </CardHeader>
+        {showGuide && (
+          <CardContent className="text-sm space-y-2">
+            <p>Think of this app like your music mission control. Here’s the simple path:</p>
+            <ol className="list-decimal ml-5 space-y-1">
+              <li>Connect accounts in Setup (Instagram, YouTube, etc.).</li>
+              <li>Add your tracks in Tracks → Add Track.</li>
+              <li>See Today’s numbers and 28‑day trends on this dashboard.</li>
+              <li>Use AI Insights for “what to do next” this week.</li>
+              <li>Log wins and contacts in People & Wins so nothing gets lost.</li>
+            </ol>
+            <p>If you ever get stuck, the Setup page has help and tests to fix connections.</p>
+          </CardContent>
+        )}
+      </Card>
+
       {/* AI Next Actions - What to do next */}
       {data.nextActions && (
         <Card className="border-primary bg-gradient-to-r from-primary/5 via-purple-50 to-blue-50">
