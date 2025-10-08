@@ -1165,6 +1165,8 @@ export default function StreetsOSApp() {
       apple_music_url: '',
       isrc_code: '',
       is_focus: false,
+      collaborators: '',
+      description: ''
     });
     const [releasePlan, setReleasePlan] = useState(null);
     const [optimizationTips, setOptimizationTips] = useState(null);
