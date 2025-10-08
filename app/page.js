@@ -1260,9 +1260,9 @@ export default function StreetsOSApp() {
               <div className="w-full overflow-x-auto">
                 <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
                   <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="add-track">Add Track</TabsTrigger>
-                <TabsTrigger value="distribution">Distribution</TabsTrigger>
-                <TabsTrigger value="performance">Performance</TabsTrigger>
+                  <TabsTrigger value="add-track">Add Track</TabsTrigger>
+                  <TabsTrigger value="distribution">Distribution</TabsTrigger>
+                  <TabsTrigger value="performance">Performance</TabsTrigger>
                   <TabsTrigger value="release-tools">Release Tools</TabsTrigger>
                 </TabsList>
               </div>
