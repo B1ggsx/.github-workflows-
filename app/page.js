@@ -3989,6 +3989,12 @@ export default function StreetsOSApp() {
                             <Badge variant="outline">Health Score</Badge>
                           </div>
                         </div>
+                  {isDemoData && (
+                    <div className="rounded-md border border-yellow-300 bg-yellow-50 p-3 text-xs sm:text-sm text-yellow-900 mb-3">
+                      Demo data is active — connect your integrations (Instagram, YouTube, etc.) to see live stats.
+                    </div>
+                  )}
+
                       </CardContent>
                     </Card>
                 {isAdmin && (
