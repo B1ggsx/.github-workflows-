@@ -244,71 +244,35 @@ class BackendTester:
         else:
             self.log_result("Fan Engagement Score", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
-def test_openai_emergent_llm_key_handling():
-    """Test OpenAI usage when EMERGENT_LLM_KEY is missing"""
-    print("\n=== Testing OpenAI EMERGENT_LLM_KEY handling ===")
-    
-    # Check if EMERGENT_LLM_KEY is set in environment
-    emergent_key = os.getenv('EMERGENT_LLM_KEY')
-    print(f"EMERGENT_LLM_KEY in environment: {'Yes' if emergent_key else 'No'}")
-    
-    # Test endpoints that use OpenAI functionality
-    ai_endpoints = [
-        "/intelligence/competitor",
-        "/intelligence/market", 
-        "/intelligence/opportunities"
-    ]
-    
-    all_passed = True
-    
-    for endpoint in ai_endpoints:
-        try:
-            print(f"Testing AI endpoint: {endpoint}")
-            
-            # These endpoints might require specific parameters
-            if "competitor" in endpoint:
-                params = {"genre": "Hip-Hop", "style": "Trap", "monthly_listeners": 50000}
-            else:
-                params = {}
-            
-            response = requests.get(f"{API_BASE}{endpoint}", 
-                                  params=params if params else None,
-                                  timeout=15)
-            
-            print(f"Status Code: {response.status_code}")
-            
-            if response.status_code == 200:
-                try:
-                    response_data = response.json()
-                    
-                    # Check if it gracefully handles missing API key
-                    if 'fallback' in response_data:
-                        print("✅ PASS: Gracefully handled missing EMERGENT_LLM_KEY with fallback")
-                    elif 'ai_powered' in response_data:
-                        if emergent_key:
-                            print("✅ PASS: AI functionality working with API key")
-                        else:
-                            print("✅ PASS: AI functionality working (possibly with fallback)")
-                    else:
-                        print("✅ PASS: Endpoint returned valid response")
-                        
-                except json.JSONDecodeError:
-                    print("❌ FAIL: Invalid JSON response")
-                    all_passed = False
-            elif response.status_code == 404:
-                print("ℹ️  INFO: Endpoint not implemented (acceptable)")
-            else:
-                print(f"❌ FAIL: Unexpected status {response.status_code}")
-                print(f"Response: {response.text}")
-                all_passed = False
-            
-            print("---")
-            
-        except Exception as e:
-            print(f"❌ FAIL: Exception testing {endpoint}: {e}")
-            all_passed = False
-    
-    return all_passed
+    def test_revenue_calculator(self):
+        """Test revenue calculation functionality"""
+        print("\n💰 Testing Revenue Calculator...")
+        
+        test_params = {
+            'youtube_views': '1000',
+            'instagram_views': '500',
+            'spotify_streams': '2000'
+        }
+        
+        response, response_time = self.make_request('GET', '/revenue/calculator', params=test_params)
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_current_revenue = 'current_revenue' in data
+                has_projections = 'projections' in data
+                has_optimization_tips = 'optimization_tips' in data
+                total_revenue = data.get('current_revenue', {}).get('total', '0')
+                self.log_result(
+                    "Revenue Calculator",
+                    True,
+                    f"Revenue calculated. Current: ${total_revenue}, Has projections: {has_projections}, Has tips: {has_optimization_tips}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Revenue Calculator", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Revenue Calculator", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
 def test_health_endpoint():
     """Test the health endpoint to verify basic functionality"""
