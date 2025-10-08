@@ -2658,6 +2658,10 @@ export default function StreetsOSApp() {
             AI Performance Predictor
           </CardTitle>
           <CardDescription>Advanced AI analysis of your music's potential</CardDescription>
+      <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+        Quick tip: Pick a goal (growth, revenue, reach), then use the top insights to take action this week.
+      </div>
+
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
