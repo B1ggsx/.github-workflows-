@@ -3834,8 +3834,9 @@ export default function StreetsOSApp() {
                 <TabsTrigger value="profile">Artist Profile</TabsTrigger>
                 <TabsTrigger value="subscription">Subscription</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
-                <TabsTrigger value="advanced">Advanced</TabsTrigger>
-              </TabsList>
+                  <TabsTrigger value="advanced">Advanced</TabsTrigger>
+                </TabsList>
+              </div>
 
               {/* Integrations Tab */}
               <TabsContent value="integrations" className="space-y-4">
