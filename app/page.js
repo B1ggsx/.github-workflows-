@@ -3831,9 +3831,9 @@ export default function StreetsOSApp() {
               <div className="w-full overflow-x-auto">
                 <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
                   <TabsTrigger value="integrations">Integrations</TabsTrigger>
-                <TabsTrigger value="profile">Artist Profile</TabsTrigger>
-                <TabsTrigger value="subscription">Subscription</TabsTrigger>
-                <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                  <TabsTrigger value="profile">Artist Profile</TabsTrigger>
+                  <TabsTrigger value="subscription">Subscription</TabsTrigger>
+                  <TabsTrigger value="notifications">Notifications</TabsTrigger>
                   <TabsTrigger value="advanced">Advanced</TabsTrigger>
                 </TabsList>
               </div>
