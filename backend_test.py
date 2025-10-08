@@ -418,6 +418,252 @@ class BackendTester:
         else:
             self.log_result("Win Logging with Valid UUID", False, f"Unexpected response: {response.status_code if response else 'No response'}", response_time)
 
+    def test_instagram_features(self):
+        """Test Instagram and social media integration features"""
+        print("\n📸 Testing Instagram & Social Media Features...")
+        
+        # Instagram Media Cache
+        response, response_time = self.make_request('GET', '/instagram/media/cache')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                cache_count = len(data) if isinstance(data, list) else 0
+                self.log_result(
+                    "Instagram Media Cache",
+                    True,
+                    f"Cache retrieved successfully. Items: {cache_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Instagram Media Cache", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Instagram Media Cache", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Instagram Coverage Analytics
+        response, response_time = self.make_request('GET', '/instagram/coverage')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_by_day = 'by_day' in data
+                has_overall = 'overall' in data
+                overall_pct = data.get('overall', {}).get('pct', 0)
+                self.log_result(
+                    "Instagram Coverage Analytics",
+                    True,
+                    f"Coverage analytics retrieved. By day: {has_by_day}, Overall: {has_overall}, Coverage: {overall_pct}%",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Instagram Coverage Analytics", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Instagram Coverage Analytics", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # IG Post Mapping
+        response, response_time = self.make_request('GET', '/ig-post-map')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                mapping_count = len(data) if isinstance(data, list) else 0
+                self.log_result(
+                    "IG Post Mapping",
+                    True,
+                    f"Post mappings retrieved. Mappings: {mapping_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("IG Post Mapping", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("IG Post Mapping", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_track_release_management(self):
+        """Test track and release management features"""
+        print("\n🎵 Testing Track & Release Management...")
+        
+        # Tracks Endpoint
+        response, response_time = self.make_request('GET', '/tracks')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                track_count = len(data) if isinstance(data, list) else 0
+                self.log_result(
+                    "Tracks Management",
+                    True,
+                    f"Tracks retrieved successfully. Count: {track_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Tracks Management", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Tracks Management", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Distribution Platforms
+        response, response_time = self.make_request('GET', '/tracks/distribution-platforms')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_platforms = 'platforms' in data
+                has_recommendations = 'recommendations' in data
+                platform_count = len(data.get('platforms', [])) if has_platforms else 0
+                self.log_result(
+                    "Distribution Platforms",
+                    True,
+                    f"Distribution platforms retrieved. Platforms: {platform_count}, Has recommendations: {has_recommendations}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Distribution Platforms", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Distribution Platforms", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Streaming Platforms
+        response, response_time = self.make_request('GET', '/tracks/streaming-platforms', params={'track_id': 'test-track-123'})
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_platforms = 'platforms' in data
+                has_summary = 'summary' in data
+                platform_count = len(data.get('platforms', [])) if has_platforms else 0
+                self.log_result(
+                    "Streaming Platforms Analytics",
+                    True,
+                    f"Streaming data retrieved. Platforms: {platform_count}, Has summary: {has_summary}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Streaming Platforms Analytics", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Streaming Platforms Analytics", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_setup_configuration(self):
+        """Test setup and configuration endpoints"""
+        print("\n⚙️ Testing Setup & Configuration...")
+        
+        # User Integrations
+        response, response_time = self.make_request('GET', '/setup/integrations')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_integrations = 'integrations' in data
+                has_connection_health = 'connection_health' in data
+                integration_count = len(data.get('integrations', [])) if has_integrations else 0
+                health_score = data.get('connection_health', {}).get('health_score', 0)
+                self.log_result(
+                    "User Integrations Setup",
+                    True,
+                    f"Integrations retrieved. Count: {integration_count}, Health score: {health_score}%",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("User Integrations Setup", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("User Integrations Setup", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Artist Profile
+        response, response_time = self.make_request('GET', '/setup/artist-profile')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_profile = 'profile' in data
+                completion_pct = data.get('completion_percentage', 0)
+                missing_fields = len(data.get('missing_fields', []))
+                self.log_result(
+                    "Artist Profile Setup",
+                    True,
+                    f"Profile retrieved. Completion: {completion_pct}%, Missing fields: {missing_fields}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Artist Profile Setup", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Artist Profile Setup", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_demo_data_fallback(self):
+        """Test demo data fallback mechanisms"""
+        print("\n🎭 Testing Demo Data Fallback Mechanisms...")
+        
+        # Test endpoints that should provide demo data when external services fail
+        fallback_endpoints = [
+            ('/spotify/mock', 'Spotify Mock Data'),
+            ('/dj-discovery/search', 'DJ Discovery Fallback'),
+            ('/fan-engagement/geographic', 'Geographic Data Fallback')
+        ]
+        
+        for endpoint, test_name in fallback_endpoints:
+            response, response_time = self.make_request('GET', endpoint)
+            if response and response.status_code == 200:
+                try:
+                    data = response.json()
+                    has_fallback_indicator = data.get('fallback', False)
+                    has_data = bool(data and len(str(data)) > 50)  # Basic check for substantial data
+                    self.log_result(
+                        test_name,
+                        True,
+                        f"Fallback data provided. Has fallback indicator: {has_fallback_indicator}, Has substantial data: {has_data}",
+                        response_time,
+                        response.status_code
+                    )
+                except json.JSONDecodeError:
+                    self.log_result(test_name, False, "Invalid JSON response", response_time, response.status_code)
+            else:
+                self.log_result(test_name, False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_error_handling_security(self):
+        """Test error handling and security measures"""
+        print("\n🔒 Testing Error Handling & Security...")
+        
+        # Test non-existent endpoint
+        response, response_time = self.make_request('GET', '/non-existent-endpoint')
+        if response and response.status_code == 404:
+            try:
+                data = response.json()
+                error_msg = data.get('error', '')
+                self.log_result(
+                    "Non-existent Endpoint Handling",
+                    True,
+                    f"Correctly returned 404 for non-existent endpoint. Error: {error_msg}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Non-existent Endpoint Handling", True, f"Correctly returned 404 for non-existent endpoint", response_time, response.status_code)
+        else:
+            self.log_result("Non-existent Endpoint Handling", False, f"Should have returned 404. Got: {response.status_code if response else 'No response'}", response_time)
+
+        # Test Win Logging with Invalid UUID (direct test)
+        try:
+            url = f"{BASE_URL}/win"
+            response = self.session.post(url, json={
+                'contact_id': 'invalid-uuid',
+                'notes': 'Test win with invalid UUID',
+                'proof_url': 'https://example.com/proof'
+            }, timeout=5)
+            
+            if response.status_code == 400:
+                try:
+                    data = response.json()
+                    error_msg = data.get('error', '')
+                    self.log_result(
+                        "Win Logging UUID Validation (Direct)",
+                        True,
+                        f"Correctly rejected invalid UUID. Error: {error_msg}",
+                        0.1,
+                        response.status_code
+                    )
+                except json.JSONDecodeError:
+                    self.log_result("Win Logging UUID Validation (Direct)", False, "Invalid JSON response", 0.1, response.status_code)
+            else:
+                self.log_result("Win Logging UUID Validation (Direct)", False, f"Should have returned 400 for invalid UUID. Got: {response.status_code}", 0.1)
+        except Exception as e:
+            self.log_result("Win Logging UUID Validation (Direct)", False, f"Exception during test: {str(e)}", 0)
+
     def run_all_tests(self):
         """Run all backend tests"""
         print("🚀 Starting Comprehensive Backend Testing for 'Go Platinum With Me'")
