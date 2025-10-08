@@ -116,6 +116,8 @@ export default function StreetsOSApp() {
     contactLimits: null
   });
   const [alerts, setAlerts] = useState([]);
+  const [showGuide, setShowGuide] = useState(false);
+
   const [timeRange, setTimeRange] = useState('7days');
   const [selectedMetric, setSelectedMetric] = useState('views');
 
