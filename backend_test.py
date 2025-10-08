@@ -15,7 +15,7 @@ import os
 from datetime import datetime
 
 # Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://music-metrics-hub.preview.emergentagent.com')
+BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://music-analytics-2.preview.emergentagent.com')
 API_BASE = f"{BASE_URL}/api"
 
 def test_win_endpoint_invalid_uuid():
