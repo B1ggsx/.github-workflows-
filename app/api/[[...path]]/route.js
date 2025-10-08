@@ -2563,6 +2563,33 @@ export async function GET(request, { params }) {
               }
             }
 
+
+            checks.push({ key: 'instagram', ok: igOk, message: igMsg, hint: igOk ? null : 'Verify IG token is long‑lived and user ID is correct' });
+            const slackHook = process.env.SLACK_WEBHOOK_URL;
+            const slackOk = !!(slackHook && slackHook.startsWith('https://hooks.slack.com/'));
+            checks.push({ key: 'slack', ok: slackOk, message: slackOk ? 'Slack webhook looks valid' : 'Slack webhook missing or invalid', hint: 'Paste a Slack Incoming Webhook URL in server env' });
+            const yt = process.env.YOUTUBE_VIDEO_IDS;
+            const ytOk = !!(yt && yt.split(',').filter(Boolean).length > 0);
+            checks.push({ key: 'youtube', ok: ytOk, message: ytOk ? 'YouTube IDs present' : 'No YouTube IDs configured', hint: 'Add comma‑separated IDs to YOUTUBE_VIDEO_IDS' });
+            const llm = process.env.EMERGENT_LLM_KEY;
+            checks.push({ key: 'llm_key', ok: !!llm, message: llm ? 'LLM key present' : 'LLM key missing', hint: 'Set EMERGENT_LLM_KEY for AI features' });
+            let lastSync = null;
+            try {
+              const ls = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/instagram/media/cache/last-sync`);
+              const lsj = await ls.json();
+              lastSync = lsj?.last_sync || null;
+            } catch {}
+            const cacheOk = !!lastSync;
+            const cacheMsg = cacheOk ? `Cache last sync: ${lastSync}` : 'No IG cache sync found';
+            checks.push({ key: 'ig_cache', ok: cacheOk, message: cacheMsg, hint: cacheOk ? null : 'Run Sync Cache or schedule nightly sync' });
+            const recommendations = [];
+            checks.forEach(c => { if (!c.ok && c.hint) recommendations.push(c.hint); });
+            return NextResponse.json({ ok: checks.every(c => c.ok), checks, lastSync, recommendations });
+          } catch (e) {
+            return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+          }
+        }
+
       case 'doctor/scheduled-run':
         {
           try {
