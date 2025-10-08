@@ -3988,6 +3988,54 @@ export default function StreetsOSApp() {
                         </div>
                       </CardContent>
                     </Card>
+                {isAdmin && (
+                  <Card className="border-green-300">
+                    <CardHeader>
+                      <CardTitle>Admin • Connection Doctor</CardTitle>
+                      <CardDescription>Run checks and apply safe auto-fixes</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex gap-2">
+                        <Button size="sm" onClick={runDoctor} disabled={loading.doctor}>
+                          {loading.doctor ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                          Run Checks
+                        </Button>
+                        <Button size="sm" variant="secondary" onClick={fixDoctor} disabled={loading.doctorFix}>
+                          {loading.doctorFix ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                          Apply Fix
+                        </Button>
+                      </div>
+
+                      {doctorResult && (
+                        <div className="text-sm space-y-2">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {(doctorResult.checks || []).map((c, i) => (
+                              <div key={i} className={`rounded-md p-2 border ${c.ok ? 'border-green-300 bg-green-50' : 'border-yellow-300 bg-yellow-50'}`}>
+                                <div className="font-medium">{c.key}</div>
+                                <div>{c.message}</div>
+                                {c.hint && <div className="text-xs text-muted-foreground">Hint: {c.hint}</div>}
+                              </div>
+                            ))}
+                          </div>
+                          {doctorResult.fix?.results && (
+                            <div className="rounded-md p-2 border border-blue-300 bg-blue-50">
+                              <div className="font-medium mb-1">Auto-fix Results</div>
+                              <ul className="list-disc ml-5">
+                                {doctorResult.fix.results.map((r, idx) => (
+                                  <li key={idx}>{r.action}: {r.ok ? 'OK' : 'Failed'} — {r.message}</li>
+                                ))}
+                              </ul>
+                              {doctorResult.fix.results.some(r => r.sql) && (
+                                <div className="text-xs text-muted-foreground mt-2">SQL hint provided for missing tables. Copy it to Supabase SQL editor and run.</div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                )}
+
 
                     {/* Integration List */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
