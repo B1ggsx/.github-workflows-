@@ -1820,7 +1820,18 @@ export default function StreetsOSApp() {
                       <p className="text-sm text-muted-foreground mb-4">
                         AI analyzes your track performance and provides specific strategies to increase streams and revenue.
                       </p>
-                      <Button variant="outline" className="w-full">
+                      <Button variant="outline" className="w-full" onClick={async () => {
+                        try {
+                          if (!selectedTrack) { addAlert('Please select a track on Overview first', 'warning'); return; }
+                          setLoadingState('optimize', true);
+                          const res = await apiCall('tracks/optimize', 'POST', {
+                            track_id: selectedTrack.id,
+                            genre: selectedTrack.genre || 'Hip-Hop'
+                          });
+                          setOptimizationTips(res);
+                          addAlert('Optimization tips ready', 'success');
+                        } catch (e) {} finally { setLoadingState('optimize', false); }
+                      }}>
                         <Brain className="h-4 w-4 mr-2" />
                         Get Optimization Tips
                       </Button>
