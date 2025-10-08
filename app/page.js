@@ -4363,6 +4363,7 @@ export default function StreetsOSApp() {
               Setup
             </TabsTrigger>
           </TabsList>
+          </div>
 
           <TabsContent value="dashboard">
             <DashboardPage />
