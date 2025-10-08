@@ -3973,12 +3973,18 @@ export default function StreetsOSApp() {
         {/* Setup Management */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Settings className="h-6 w-6 text-primary" />
-              Account & Integration Management
-            </CardTitle>
-            <CardDescription>
-              Think of “Account & Integration Management” like your app’s control room.
+            <div className="flex items-center justify-between">
+              <CardTitle className="flex items-center gap-2">
+                <Settings className="h-6 w-6 text-primary" />
+                Account & Integration Management
+              </CardTitle>
+              <Button size="sm" variant="outline" onClick={() => setShowSetupGuide(prev => !prev)}>
+                {showSetupGuide ? 'Hide Guide' : 'Show Guide'}
+              </Button>
+            </div>
+            {showSetupGuide && (
+              <CardDescription>
+                Think of "Account & Integration Management" like your app's control room.
 
 - Connect accounts: Hook up Instagram, YouTube, and other tools so your numbers show up here.
 - Profile: Fill in your artist name, picture, and basic info so people know who you are.
@@ -3986,7 +3992,8 @@ export default function StreetsOSApp() {
 - Settings: Turn things on/off (like alerts) to make the app work the way you like.
 
 In short: this is where you plug things in, tell the app who you are, choose your plan, and tweak how everything works.
-            </CardDescription>
+              </CardDescription>
+            )}
           </CardHeader>
           <CardContent>
             <Tabs value={setupTab} onValueChange={setSetupTab} className="space-y-4">
