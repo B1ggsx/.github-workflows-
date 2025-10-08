@@ -2530,6 +2530,73 @@ export async function GET(request, { params }) {
         {
           try {
             const checks = [];
+            try {
+              const sb = await callSupabase('tracks?select=id&limit=1');
+              checks.push({ key: 'supabase', ok: sb.ok, message: sb.ok ? 'Supabase reachable' : 'Supabase error', hint: sb.ok ? null : 'Check SUPABASE_URL and service role key' });
+            } catch (e) {
+              checks.push({ key: 'supabase', ok: false, message: e.message, hint: 'Check SUPABASE_URL and service role key' });
+            }
+            const IG_USER = process.env.IG_USER_ID;
+            const IG_TOKEN_ENV = process.env.IG_TOKEN;
+            let igOk = false; let igMsg = 'Missing IG_USER_ID or IG_TOKEN';
+            if (IG_USER && IG_TOKEN_ENV) {
+              try {
+                const url = `https://graph.facebook.com/v19.0/${IG_USER}?fields=id&access_token=${IG_TOKEN_ENV}`;
+                const r = await fetch(url);
+                igOk = r.ok;
+                igMsg = igOk ? 'Instagram token valid' : `Instagram check failed: ${await r.text()}`;
+              } catch (e) {
+                igOk = false; igMsg = e.message;
+              }
+            }
+            checks.push({ key: 'instagram', ok: igOk, message: igMsg, hint: igOk ? null : 'Verify IG token is long‑lived and user ID is correct' });
+            const slackHook = process.env.SLACK_WEBHOOK_URL;
+            const slackOk = !!(slackHook && slackHook.startsWith('https://hooks.slack.com/'));
+            checks.push({ key: 'slack', ok: slackOk, message: slackOk ? 'Slack webhook looks valid' : 'Slack webhook missing or invalid', hint: 'Paste a Slack Incoming Webhook URL in server env' });
+            const yt = process.env.YOUTUBE_VIDEO_IDS;
+            const ytOk = !!(yt && yt.split(',').filter(Boolean).length > 0);
+            checks.push({ key: 'youtube', ok: ytOk, message: ytOk ? 'YouTube IDs present' : 'No YouTube IDs configured', hint: 'Add comma‑separated IDs to YOUTUBE_VIDEO_IDS' });
+            const llm = process.env.EMERGENT_LLM_KEY;
+            checks.push({ key: 'llm_key', ok: !!llm, message: llm ? 'LLM key present' : 'LLM key missing', hint: 'Set EMERGENT_LLM_KEY for AI features' });
+            let lastSync = null;
+            try {
+              const ls = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/instagram/media/cache/last-sync`);
+              const lsj = await ls.json();
+              lastSync = lsj?.last_sync || null;
+            } catch {}
+            let cacheOk = !!lastSync;
+            let cacheMsg = cacheOk ? `Cache last sync: ${lastSync}` : 'No IG cache sync found';
+            checks.push({ key: 'ig_cache', ok: cacheOk, message: cacheMsg, hint: cacheOk ? null : 'Run Sync Cache or schedule nightly sync' });
+            const recommendations = [];
+            checks.forEach(c => { if (!c.ok && c.hint) recommendations.push(c.hint); });
+            return NextResponse.json({ ok: checks.every(c => c.ok), checks, lastSync, recommendations });
+          } catch (e) {
+            return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+          }
+        }
+
+      case 'doctor/fix':
+        {
+          try {
+            const results = [];
+            try {
+              const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/instagram/media/cache/sync`, { method: 'POST' });
+              const js = await res.json();
+              results.push({ action: 'ig_cache_sync', ok: res.ok, message: res.ok ? `Synced ${js?.inserted || 0} items` : (js?.error || 'Sync failed'), hint: js?.hint || null, sql: js?.sql || null });
+            } catch (e) {
+              results.push({ action: 'ig_cache_sync', ok: false, message: e.message });
+            }
+            const ok = results.every(r => r.ok);
+            return NextResponse.json({ ok, results });
+          } catch (e) {
+            return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+          }
+        }
+
+      case 'doctor/run':
+        {
+          try {
+            const checks = [];
 
             // Supabase connectivity
             try {
