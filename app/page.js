@@ -2360,7 +2360,6 @@ export default function StreetsOSApp() {
     const [newContact, setNewContact] = useState({
       name: '',
       role: 'DJ',
-      <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
       organization: '',
       email: ''
     });
