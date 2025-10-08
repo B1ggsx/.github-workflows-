@@ -285,6 +285,39 @@ frontend:
           agent: "main"
           comment: "Added filters (query/date/status/type), bulk-select & bulk map, auto-suggest from captions, and live media fetch button. Wrapped tracks map with Array.isArray guard and added UUID validation. Request testing on mapping flows and error handling when IG token is expired."
 
+  - task: "Setup Customer Connection Check"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added customer-facing Connection Check card on Setup → Integrations. Tests should verify button runs /api/doctor/run, shows results grid, no admin-only controls visible."
+  - task: "Mobile Sticky Tabs"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Tabs are sticky and horizontally scrollable. Verify they remain beneath header, no overlap, transparent/blur styling as requested, and responsive behavior."
+  - task: "Release Tools Buttons"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Generate Release Plan and Get Optimization Tips now wired. Verify selectedTrack requirement, success toasts, and no duplicate buttons."
 metadata:
   created_by: "testing_agent"
   version: "1.0"
