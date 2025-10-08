@@ -3693,6 +3693,48 @@ export default function StreetsOSApp() {
     const [adminLastSync, setAdminLastSync] = useState(null);
     const [adminCoverage, setAdminCoverage] = useState(null);
 
+
+    // Admin flag (hidden by default). Enable by running in console: localStorage.setItem('gpwm_admin','1')
+    const [isAdmin, setIsAdmin] = useState(false);
+    useEffect(() => {
+      try {
+        if (typeof window !== 'undefined') {
+          setIsAdmin(localStorage.getItem('gpwm_admin') === '1');
+        }
+      } catch {}
+    }, []);
+
+    // Connection Doctor state
+    const [doctorResult, setDoctorResult] = useState(null);
+
+    const runDoctor = async () => {
+      try {
+        setLoadingState('doctor', true);
+        const res = await fetch('/api/doctor/run');
+        const json = await res.json();
+        setDoctorResult(json);
+        addAlert('Connection check complete', json?.ok ? 'success' : 'warning');
+      } catch (e) {
+        addAlert('Failed to run connection check', 'error');
+      } finally {
+        setLoadingState('doctor', false);
+      }
+    };
+
+    const fixDoctor = async () => {
+      try {
+        setLoadingState('doctorFix', true);
+        const res = await fetch('/api/doctor/fix', { method: 'POST' });
+        const json = await res.json();
+        setDoctorResult((prev) => ({ ...(prev || {}), fix: json }));
+        addAlert(json?.ok ? 'Auto-fix applied' : 'Some fixes failed', json?.ok ? 'success' : 'warning');
+      } catch (e) {
+        addAlert('Failed to apply fixes', 'error');
+      } finally {
+        setLoadingState('doctorFix', false);
+      }
+    };
+
     const refreshAdminIgStats = async () => {
       try {
         const [cov, last] = await Promise.all([
