@@ -318,6 +318,18 @@ frontend:
         - working: "NA"
           agent: "main"
           comment: "Generate Release Plan and Get Optimization Tips now wired. Verify selectedTrack requirement, success toasts, and no duplicate buttons."
+
+  - task: "Show/Hide Guide Functionality"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added collapsible 'New here? Start in 60 seconds' guide to Dashboard and 'Show/Hide Guide' for Setup page Account & Integration Management. Uses localStorage to remember user preferences. Need to test guide visibility toggling, localStorage persistence, and responsiveness."
 metadata:
   created_by: "testing_agent"
   version: "1.0"
