@@ -3564,6 +3564,28 @@ export default function StreetsOSApp() {
     const [editingIntegration, setEditingIntegration] = useState(null);
     const [integrationForm, setIntegrationForm] = useState({});
 
+    // Admin IG cache/coverage state (local to SetupPage)
+    const [adminLastSync, setAdminLastSync] = useState(null);
+    const [adminCoverage, setAdminCoverage] = useState(null);
+
+    const refreshAdminIgStats = async () => {
+      try {
+        const [cov, last] = await Promise.all([
+          apiCall('instagram/coverage').catch(() => null),
+          apiCall('instagram/media/cache/last-sync').catch(() => ({ last_sync: null })),
+        ]);
+        setAdminCoverage(cov);
+        setAdminLastSync(last?.last_sync || null);
+      } catch (e) {
+        setAdminCoverage(null);
+        setAdminLastSync(null);
+      }
+    };
+
+    useEffect(() => {
+      refreshAdminIgStats();
+    }, []);
+
     useEffect(() => {
       loadSetupData();
     }, []);
