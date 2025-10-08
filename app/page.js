@@ -3955,7 +3955,14 @@ export default function StreetsOSApp() {
               Account & Integration Management
             </CardTitle>
             <CardDescription>
-              Manage your integrations, profile, subscription, and settings
+              Think of “Account & Integration Management” like your app’s control room.
+
+- Connect accounts: Hook up Instagram, YouTube, and other tools so your numbers show up here.
+- Profile: Fill in your artist name, picture, and basic info so people know who you are.
+- Subscription: Pick your plan (free or paid) and manage payments.
+- Settings: Turn things on/off (like alerts) to make the app work the way you like.
+
+In short: this is where you plug things in, tell the app who you are, choose your plan, and tweak how everything works.
             </CardDescription>
           </CardHeader>
           <CardContent>
