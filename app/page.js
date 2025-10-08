@@ -2122,8 +2122,8 @@ export default function StreetsOSApp() {
         <Card>
           <CardHeader>
             <div>
-              <CardTitle>Instagram Mapping</CardTitle>
-              <CardDescription>Connect Instagram posts to tracks for attribution</CardDescription>
+              <CardTitle>Instagram → Track Mapping</CardTitle>
+              <CardDescription>Match each IG post to the right track so views, wins, and growth are counted in the right place.</CardDescription>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
