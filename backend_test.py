@@ -1,22 +1,66 @@
 #!/usr/bin/env python3
 """
-Backend API Testing for Streets OS
-Tests the specific areas mentioned in the review request:
-1. POST /api/win UUID validation and Slack fallback
-2. GET endpoints for icon issues
-3. OpenAI EMERGENT_LLM_KEY handling
+Comprehensive Backend Testing for "Go Platinum With Me" Application
+Tests all API endpoints, integrations, and data flows for stability and reliability.
 """
 
 import requests
 import json
-import uuid
 import time
-import os
+import uuid
+import threading
+import queue
 from datetime import datetime
+from typing import Dict, List, Any, Optional
 
-# Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://music-analytics-2.preview.emergentagent.com')
-API_BASE = f"{BASE_URL}/api"
+# Configuration
+BASE_URL = "https://music-analytics-2.preview.emergentagent.com/api"
+TIMEOUT = 30
+MAX_RETRIES = 3
+
+class BackendTester:
+    def __init__(self):
+        self.results = []
+        self.session = requests.Session()
+        self.session.timeout = TIMEOUT
+        
+    def log_result(self, test_name: str, success: bool, details: str, response_time: float = 0, status_code: int = 0):
+        """Log test result with comprehensive details"""
+        result = {
+            'test_name': test_name,
+            'success': success,
+            'details': details,
+            'response_time_ms': round(response_time * 1000, 2),
+            'status_code': status_code,
+            'timestamp': datetime.now().isoformat()
+        }
+        self.results.append(result)
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {details}")
+        
+    def make_request(self, method: str, endpoint: str, data: Dict = None, params: Dict = None) -> tuple:
+        """Make HTTP request with error handling and timing"""
+        url = f"{BASE_URL}/{endpoint.lstrip('/')}"
+        start_time = time.time()
+        
+        try:
+            if method.upper() == 'GET':
+                response = self.session.get(url, params=params)
+            elif method.upper() == 'POST':
+                response = self.session.post(url, json=data, params=params)
+            elif method.upper() == 'PUT':
+                response = self.session.put(url, json=data, params=params)
+            elif method.upper() == 'DELETE':
+                response = self.session.delete(url, params=params)
+            else:
+                raise ValueError(f"Unsupported method: {method}")
+                
+            response_time = time.time() - start_time
+            return response, response_time
+            
+        except requests.exceptions.RequestException as e:
+            response_time = time.time() - start_time
+            return None, response_time
 
 def test_win_endpoint_invalid_uuid():
     """Test POST /api/win with invalid contact_id - should return 400"""
