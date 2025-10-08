@@ -3691,6 +3691,8 @@ export default function StreetsOSApp() {
     const [showExpertModal, setShowExpertModal] = useState(false);
 
     const [adminLastSync, setAdminLastSync] = useState(null);
+    const isDemoData = !!(setupData?.artistProfile?.profile?.stage_name === 'Artist Name');
+
     const [adminCoverage, setAdminCoverage] = useState(null);
 
 
