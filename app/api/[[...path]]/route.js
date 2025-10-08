@@ -2541,6 +2541,38 @@ export async function GET(request, { params }) {
           }
         }
 
+
+      case 'instagram/media/cache/last-sync':
+        {
+          try {
+            const resp = await callSupabase('ig_media_cache?select=timestamp&order=timestamp.desc&limit=1');
+            if (!resp.ok) return NextResponse.json({ last_sync: null });
+            const arr = await resp.json();
+            const ts = Array.isArray(arr) && arr[0]?.timestamp ? arr[0].timestamp : null;
+            return NextResponse.json({ last_sync: ts });
+          } catch (e) {
+            return NextResponse.json({ last_sync: null });
+          }
+        }
+
+      case 'admin/ig_media_cache/create':
+        {
+          const sql = `
+create table if not exists public.ig_media_cache (
+  id text primary key,
+  media_type text,
+  media_url text,
+  thumbnail_url text,
+  permalink text,
+  caption text,
+  timestamp timestamptz
+);
+create index if not exists idx_ig_media_cache_timestamp on public.ig_media_cache (timestamp desc);
+create index if not exists idx_ig_media_cache_media_type on public.ig_media_cache (media_type);
+alter table public.ig_media_cache disable row level security;`.trim();
+          return NextResponse.json({ sql });
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
