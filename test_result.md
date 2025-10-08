@@ -358,8 +358,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: 
-    - "Show/Hide Guide Functionality"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -375,3 +374,7 @@ agent_communication:
       message: "Requesting frontend testing on recently implemented 'Show/Hide Guide' functionality. This includes: 1) Dashboard collapsible guide 'New here? Start in 60 seconds', 2) Setup page 'Account & Integration Management' guide with localStorage persistence, 3) Mobile responsive sticky tab navigation, 4) Enhanced Instagram Mapping features, 5) Customer Connection Check on Setup page, 6) Release Tools button functionality. Priority focus on guide toggling and localStorage behavior."
     - agent: "testing"
       message: "🎯 COMPREHENSIVE FRONTEND TESTING COMPLETED: Tested all 5 requested features. ✅ WORKING: Instagram Mapping Enhancements (all buttons and features found), Setup Customer Connection Check (21 results returned), Mobile Sticky Tabs (proper positioning and scrolling), Release Tools Buttons (both buttons functional). ❌ CRITICAL ISSUE: Show/Hide Guide Functionality broken - button toggles but content stays hidden, localStorage persistence not implemented. This is a high-priority stuck task requiring main agent attention."
+    - agent: "main"
+      message: "FIXED Show/Hide Guide functionality with: 1) Dashboard Guide defaults to visible (true), 2) Implemented usePersistedState hook for localStorage persistence, 3) Added Setup Page Guide with collapsible functionality. Request retesting of all fixed functionality."
+    - agent: "testing"
+      message: "🎉 SHOW/HIDE GUIDE FUNCTIONALITY FULLY WORKING: Comprehensive testing completed on fixed implementation. ✅ Dashboard Guide: Defaults to visible, toggle buttons work perfectly (Hide ↔ Show), content shows/hides correctly, localStorage persistence with 'gpwm_dashboard_guide' key working. ✅ Setup Guide: Found in Account & Integration Management section, toggle buttons work (Hide Guide ↔ Show Guide), localStorage persistence with 'gpwm_setup_guide' key working. ✅ Persistence: Both guides maintain state across page refreshes. ✅ Independent Controls: Each guide works independently. All requested functionality is now working correctly!"
