@@ -2518,6 +2518,13 @@ export async function GET(request, { params }) {
             if (!res.ok) {
               const text = await res.text();
               return NextResponse.json({ error: text }, { status: res.status });
+            }
+            const json = await res.json();
+            return NextResponse.json(json?.data || []);
+          } catch (e) {
+            return NextResponse.json({ error: e.message }, { status: 500 });
+          }
+        }
 
       case 'doctor/run':
         {
