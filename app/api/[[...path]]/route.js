@@ -2562,6 +2562,29 @@ export async function GET(request, { params }) {
                 igOk = false; igMsg = e.message;
               }
             }
+
+      case 'doctor/scheduled-run':
+        {
+          try {
+            // Reuse doctor/run logic
+            const resp = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/doctor/run`);
+            const report = await resp.json();
+            if (!report?.ok) {
+              try {
+                const bad = (report?.checks || []).filter((c) => !c.ok);
+                const lines = bad.map((c) => `• ${c.key}: ${c.message}${c.hint ? ` (hint: ${c.hint})` : ''}`).join('\n');
+                const msg = `⚠️ Connection Doctor Report: Issues detected\n\n${lines || 'Unknown issues'}\n\nRun Connection Check in Setup → Integrations to view details.`;
+                await callSlack(msg);
+              } catch (e) {
+                // Slack posting failed; ignore to keep function safe
+              }
+            }
+            return NextResponse.json({ ok: !!report?.ok, report });
+          } catch (e) {
+            return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+          }
+        }
+
             checks.push({ key: 'instagram', ok: igOk, message: igMsg, hint: igOk ? null : 'Verify IG token is long‑lived and user ID is correct' });
             const slackHook = process.env.SLACK_WEBHOOK_URL;
             const slackOk = !!(slackHook && slackHook.startsWith('https://hooks.slack.com/'));
