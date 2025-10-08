@@ -88,6 +88,28 @@ ChartJS.register(
   ArcElement
 );
 
+// Custom hook for localStorage persistence
+function usePersistedState(key, defaultValue) {
+  const [state, setState] = useState(() => {
+    try {
+      const storedValue = localStorage.getItem(key);
+      return storedValue !== null ? JSON.parse(storedValue) : defaultValue;
+    } catch {
+      return defaultValue;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch {
+      // Handle localStorage errors gracefully
+    }
+  }, [key, state]);
+
+  return [state, setState];
+}
+
 export default function StreetsOSApp() {
   const [loading, setLoading] = useState({});
   const [data, setData] = useState({
