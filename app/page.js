@@ -4014,48 +4014,6 @@ export default function StreetsOSApp() {
               </TabsContent>
 
               {/* Artist Profile Tab */}
-        {/* DIY Modal */}
-        {showDIYModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="bg-background rounded-lg shadow-lg max-w-md w-full p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">DIY Setup (Easy Guide)</h3>
-                <Button variant="ghost" size="sm" onClick={() => setShowDIYModal(false)}>Close</Button>
-              </div>
-              <div className="text-sm space-y-2">
-                <p>Think of this like building with LEGO. We give you simple steps. You do them one by one.</p>
-                <ul className="list-disc ml-5 space-y-1">
-                  <li>Copy your keys (little secret codes) and paste them where we show.</li>
-                  <li>Click buttons that say “Connect” to link accounts like Instagram or YouTube.</li>
-                  <li>When you’re done, click “Test” to make sure it works. If it breaks, we show what to fix.</li>
-                </ul>
-                <p>If you get stuck, you can still switch to Expert Setup later.</p>
-              </div>
-              <div className="flex gap-2">
-                <Button className="w-full" onClick={() => setShowDIYModal(false)}>Got it!</Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Expert Modal */}
-        {showExpertModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="bg-background rounded-lg shadow-lg max-w-md w-full p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">Expert Setup</h3>
-                <Button variant="ghost" size="sm" onClick={() => setShowExpertModal(false)}>Close</Button>
-              </div>
-              <div className="text-sm space-y-2">
-                <p>Our team does everything for you. We connect your accounts, test, and give you a report.</p>
-                <p>One‑time fee: $299. If you’d like us to reach out, click “Request Expert Setup”.</p>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="secondary" className="w-full" onClick={() => setShowExpertModal(false)}>Request Expert Setup</Button>
-              </div>
-            </div>
-          </div>
-        )}
 
               <TabsContent value="profile" className="space-y-4">
                 {setupData.artistProfile && (
