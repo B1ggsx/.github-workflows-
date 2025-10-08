@@ -1173,9 +1173,6 @@ export default function StreetsOSApp() {
     const [distributionPlatforms, setDistributionPlatforms] = useState(null);
     const [selectedTrack, setSelectedTrack] = useState(null);
     const [trackPerformance, setTrackPerformance] = useState(null);
-    const [distributionPlatforms, setDistributionPlatforms] = useState(null);
-    const [selectedTrack, setSelectedTrack] = useState(null);
-    const [trackPerformance, setTrackPerformance] = useState(null);
 
     useEffect(() => {
       loadDistributionPlatforms();
