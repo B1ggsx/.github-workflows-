@@ -3564,6 +3564,11 @@ export default function StreetsOSApp() {
                         <span className="font-medium">{tier.monthly_searches === 'unlimited' ? '∞' : tier.monthly_searches}</span>
                       </div>
                     </div>
+    // Setup options UI state
+    const [selectedSetup, setSelectedSetup] = useState(null); // 'diy' | 'expert'
+    const [showDIYModal, setShowDIYModal] = useState(false);
+    const [showExpertModal, setShowExpertModal] = useState(false);
+
                     <div className="mt-3">
                       <ul className="text-xs space-y-1">
                         {tier.features.map((feature, i) => (
