@@ -3747,6 +3747,48 @@ export default function StreetsOSApp() {
                         {step.status === 'completed' ? 
                           <CheckCircle className="h-4 w-4 text-white" /> :
                           <span className="text-white text-sm font-bold">{step.id}</span>
+            <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <Card className="border-green-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    DIY Setup
+                    <Badge variant="outline" className="text-green-700 border-green-300">$0</Badge>
+                  </CardTitle>
+                  <CardDescription>Follow simple steps yourself. Fast and free.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="list-disc ml-5 text-sm space-y-1">
+                    <li>Guided checklist</li>
+                    <li>Copy‑paste API keys</li>
+                    <li>Help articles</li>
+                  </ul>
+                </CardContent>
+                <CardContent>
+                  <Button className="w-full" onClick={() => { setSelectedSetup('diy'); setShowDIYModal(true); }}>Choose DIY</Button>
+                </CardContent>
+              </Card>
+
+              <Card className="border-purple-200">
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    Expert Setup
+                    <Badge variant="outline" className="text-purple-700 border-purple-300">$299 one‑time</Badge>
+                  </CardTitle>
+                  <CardDescription>We connect everything for you. White‑glove.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="list-disc ml-5 text-sm space-y-1">
+                    <li>Done‑for‑you integrations</li>
+                    <li>Priority support</li>
+                    <li>Validation & test report</li>
+                  </ul>
+                </CardContent>
+                <CardContent>
+                  <Button variant="secondary" className="w-full" onClick={() => { setSelectedSetup('expert'); setShowExpertModal(true); }}>Choose Expert</Button>
+                </CardContent>
+              </Card>
+            </div>
+
                         }
                       </div>
                       <div>
