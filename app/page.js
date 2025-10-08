@@ -3994,6 +3994,39 @@ export default function StreetsOSApp() {
                   {isDemoData && (
                     <div className="rounded-md border border-yellow-300 bg-yellow-50 p-3 text-xs sm:text-sm text-yellow-900 mb-3">
                       Demo data is active — connect your integrations (Instagram, YouTube, etc.) to see live stats.
+                  {/* Customer-facing Connection Check (read-only) */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Connection Check</CardTitle>
+                      <CardDescription>Make sure your accounts are connected and working.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex gap-2">
+                        <Button size="sm" onClick={runDoctor} disabled={loading.doctor}>
+                          {loading.doctor ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                          Check My Connections
+                        </Button>
+                      </div>
+
+                      {doctorResult && (
+                        <div className="text-sm space-y-2">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {(doctorResult.checks || []).map((c, i) => (
+                              <div key={i} className={`rounded-md p-2 border ${c.ok ? 'border-green-300 bg-green-50' : 'border-yellow-300 bg-yellow-50'}`}>
+                                <div className="font-medium">{c.key}</div>
+                                <div>{c.message}</div>
+                                {c.hint && <div className="text-xs text-muted-foreground">Hint: {c.hint}</div>}
+                              </div>
+                            ))}
+                          </div>
+                          {!doctorResult.checks?.length && (
+                            <div className="text-xs text-muted-foreground">No checks returned. Try again in a moment.</div>
+                          )}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
                     </div>
                   )}
 
