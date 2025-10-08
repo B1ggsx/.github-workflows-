@@ -333,11 +333,11 @@ frontend:
 
   - task: "Show/Hide Guide Functionality"
     implemented: true
-    working: false
+    working: "NA"
     file: "app/page.js"
     stuck_count: 1
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
           agent: "main"
@@ -345,6 +345,9 @@ frontend:
         - working: false
           agent: "testing"
           comment: "❌ CRITICAL ISSUE: Dashboard guide Show/Hide functionality has problems: 1) Button toggles correctly ('Show' ↔ 'Hide') but guide content remains hidden even when button shows 'Hide', 2) localStorage persistence NOT implemented - no guide-related keys found in localStorage, state doesn't persist across page refreshes, 3) Setup page guide description not found. The toggle mechanism is broken and localStorage functionality is missing."
+        - working: "NA"
+          agent: "main"
+          comment: "FIXED: 1) Dashboard Guide now defaults to showing (visible by default), 2) Implemented custom usePersistedState hook for localStorage persistence with keys 'gpwm_dashboard_guide' and 'gpwm_setup_guide', 3) Added Setup Page Guide with collapsible functionality in Account & Integration Management section. Need retesting of all fixed functionality."
 metadata:
   created_by: "testing_agent"
   version: "1.0"
