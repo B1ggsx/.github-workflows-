@@ -1778,6 +1778,26 @@ export default function StreetsOSApp() {
                       <p className="text-sm text-muted-foreground mb-4">
                         Get a comprehensive checklist for your next release, including pre-release, launch, and post-release tasks.
                       </p>
+                      <Button variant="outline" className="w-full mt-2" onClick={async () => {
+                        try {
+                          if (!selectedTrack) { addAlert('Please select a track on Overview first', 'warning'); return; }
+                          setLoadingState('releasePlan', true);
+                          const res = await apiCall(`tracks/release-checklist`, 'POST', {
+                            track_id: selectedTrack.id,
+                            release_date: new Date().toISOString().slice(0,10),
+                            genre: selectedTrack.genre || 'Hip-Hop'
+                          });
+                          addAlert('Release plan generated', 'success');
+                          console.log('Release Plan', res);
+                        } catch (e) {
+                          // addAlert handled in apiCall
+                        } finally {
+                          setLoadingState('releasePlan', false);
+                        }
+                      }}>
+                        <Calendar className="h-4 w-4 mr-2" /> Generate Release Plan
+                      </Button>
+
                       <Button variant="outline" className="w-full">
                         <Calendar className="h-4 w-4 mr-2" />
                         Generate Release Plan
