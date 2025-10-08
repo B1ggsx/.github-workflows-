@@ -1257,8 +1257,9 @@ export default function StreetsOSApp() {
           </CardHeader>
           <CardContent>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="overview">Overview</TabsTrigger>
+              <div className="w-full overflow-x-auto">
+                <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="add-track">Add Track</TabsTrigger>
                 <TabsTrigger value="distribution">Distribution</TabsTrigger>
                 <TabsTrigger value="performance">Performance</TabsTrigger>
