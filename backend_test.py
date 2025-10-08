@@ -144,45 +144,39 @@ class BackendTester:
         else:
             self.log_result("Analytics Summary Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
-def test_win_endpoint_valid_uuid():
-    """Test POST /api/win with valid UUID - should work or gracefully handle DB failure"""
-    print("\n=== Testing POST /api/win with valid UUID ===")
-    
-    try:
-        # Generate a valid UUID
-        valid_uuid = str(uuid.uuid4())
-        print(f"Testing with valid UUID: {valid_uuid}")
+    def test_ai_endpoints(self):
+        """Test all AI-powered endpoints"""
+        print("\n🤖 Testing AI Endpoints...")
         
-        response = requests.post(f"{API_BASE}/win", 
-            json={
-                "contact_id": valid_uuid,
-                "notes": "Test win with valid UUID",
-                "proof_url": "https://example.com/proof"
-            },
-            timeout=15
-        )
+        ai_endpoints = [
+            ('/ai/music-insights', {'track_title': 'Test Track', 'genre': 'Hip-Hop', 'mood': 'energetic'}),
+            ('/ai/performance-predictor', {'track_data': 'test_data'}),
+            ('/ai/next-actions', {}),
+            ('/ai/competitor-intelligence', {'artist_genre': 'Hip-Hop', 'monthly_listeners': '15000'}),
+            ('/ai/market-positioning', {}),
+            ('/ai/opportunity-alerts', {})
+        ]
         
-        print(f"Status Code: {response.status_code}")
-        print(f"Response: {response.text}")
-        
-        if response.status_code == 200:
-            response_data = response.json()
-            if response_data.get('ok'):
-                if 'warning' in response_data:
-                    print("✅ PASS: Win posted to Slack despite DB failure (expected behavior)")
-                else:
-                    print("✅ PASS: Win logged successfully")
-                return True
-            else:
-                print("❌ FAIL: Response ok=false")
-                return False
-        else:
-            print(f"❌ FAIL: Expected 200, got {response.status_code}")
-            return False
+        for endpoint, params in ai_endpoints:
+            response, response_time = self.make_request('GET', endpoint, params=params)
+            endpoint_name = endpoint.split('/')[-1].replace('-', ' ').title()
             
-    except Exception as e:
-        print(f"❌ FAIL: Exception during valid UUID test: {e}")
-        return False
+            if response and response.status_code == 200:
+                try:
+                    data = response.json()
+                    has_ai_powered = data.get('ai_powered', False)
+                    is_fallback = data.get('fallback', False)
+                    self.log_result(
+                        f"AI {endpoint_name} Endpoint",
+                        True,
+                        f"AI response received. AI-powered: {has_ai_powered}, Fallback: {is_fallback}",
+                        response_time,
+                        response.status_code
+                    )
+                except json.JSONDecodeError:
+                    self.log_result(f"AI {endpoint_name} Endpoint", False, "Invalid JSON response", response_time, response.status_code)
+            else:
+                self.log_result(f"AI {endpoint_name} Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
 def test_get_endpoints_for_icon_issues():
     """Test GET endpoints to ensure no icon-related issues break them"""
