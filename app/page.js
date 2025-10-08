@@ -1780,7 +1780,7 @@ export default function StreetsOSApp() {
                       <p className="text-sm text-muted-foreground mb-4">
                         Get a comprehensive checklist for your next release, including pre-release, launch, and post-release tasks.
                       </p>
-                      <Button variant="outline" className="w-full mt-2" onClick={async () => {
+                      <Button variant="outline" className="w-full" onClick={async () => {
                         try {
                           if (!selectedTrack) { addAlert('Please select a track on Overview first', 'warning'); return; }
                           setLoadingState('releasePlan', true);
