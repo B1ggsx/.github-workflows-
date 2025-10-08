@@ -1855,6 +1855,38 @@ export default function StreetsOSApp() {
       })();
     }, []);
 
+    // Cache and coverage loaders (defined at component scope)
+    const loadCache = async () => {
+      try {
+        const cache = await apiCall('instagram/media/cache');
+        setCachedMedia(Array.isArray(cache) ? cache : []);
+      } catch (e) {
+        setCachedMedia([]);
+      }
+    };
+
+    const loadCoverage = async () => {
+      try {
+        const [cov, last] = await Promise.all([
+          apiCall('instagram/coverage'),
+          apiCall('instagram/media/cache/last-sync').catch(() => ({ last_sync: null }))
+        ]);
+        const withLast = {
+          by_day: Array.isArray(cov?.by_day) ? cov.by_day : [],
+          overall: {
+            total: cov?.overall?.total ?? 0,
+            mapped: cov?.overall?.mapped ?? 0,
+            pct: cov?.overall?.pct ?? 0,
+            last_sync: last?.last_sync || null,
+          },
+        };
+        setCoverage(withLast);
+      } catch (e) {
+        setCoverage({ by_day: [], overall: { total: 0, mapped: 0, pct: 0, last_sync: null } });
+      }
+    };
+
+
     const refresh = async () => {
       try {
         setLocalLoading((p) => ({ ...p, sync: true }));
