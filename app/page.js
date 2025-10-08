@@ -3712,6 +3712,8 @@ export default function StreetsOSApp() {
         setLoadingState('doctor', true);
         const res = await fetch('/api/doctor/run');
         const json = await res.json();
+    const isDemoData = !!(setupData?.artistProfile?.profile?.stage_name === 'Artist Name');
+
         setDoctorResult(json);
         addAlert('Connection check complete', json?.ok ? 'success' : 'warning');
       } catch (e) {
