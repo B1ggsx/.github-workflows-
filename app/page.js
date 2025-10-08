@@ -3747,7 +3747,11 @@ export default function StreetsOSApp() {
                         {step.status === 'completed' ? 
                           <CheckCircle className="h-4 w-4 text-white" /> :
                           <span className="text-white text-sm font-bold">{step.id}</span>
- 
+                        }
+                      </div>
+                    </div>
+                  ))}
+                </div>
 
                 <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3">
               <Card className="border-green-200">
