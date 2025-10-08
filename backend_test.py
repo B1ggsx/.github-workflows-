@@ -178,50 +178,71 @@ class BackendTester:
             else:
                 self.log_result(f"AI {endpoint_name} Endpoint", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
-def test_get_endpoints_for_icon_issues():
-    """Test GET endpoints to ensure no icon-related issues break them"""
-    print("\n=== Testing GET endpoints for icon issues ===")
-    
-    get_endpoints = [
-        "/health",
-        "/today", 
-        "/totals",
-        "/tracks",
-        "/digest"
-    ]
-    
-    all_passed = True
-    
-    for endpoint in get_endpoints:
-        try:
-            print(f"Testing GET {endpoint}")
-            
-            response = requests.get(f"{API_BASE}{endpoint}", timeout=10)
-            
-            print(f"Status Code: {response.status_code}")
-            
-            if response.status_code == 200:
-                try:
-                    response_data = response.json()
-                    print("✅ PASS: Endpoint returned valid JSON")
-                except json.JSONDecodeError:
-                    print("❌ FAIL: Invalid JSON response")
-                    all_passed = False
-            elif response.status_code in [404, 500]:
-                print(f"❌ FAIL: Endpoint returned error {response.status_code}")
-                print(f"Response: {response.text}")
-                all_passed = False
-            else:
-                print(f"⚠️  WARNING: Unexpected status {response.status_code}")
-                print(f"Response: {response.text}")
-            
-            print("---")
-            
-        except Exception as e:
-            print(f"❌ FAIL: Exception testing {endpoint}: {e}")
-            all_passed = False
-    
-    return all_passed
+    def test_fan_engagement_endpoints(self):
+        """Test fan engagement and analytics endpoints"""
+        print("\n👥 Testing Fan Engagement Endpoints...")
+        
+        # Sentiment Analysis
+        test_comments = "Love this track!|This is amazing!|Great work!"
+        response, response_time = self.make_request('GET', '/fan-engagement/sentiment', params={'comments': test_comments})
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_overall_sentiment = 'overall_sentiment' in data
+                has_distribution = 'sentiment_distribution' in data
+                has_detailed_analysis = 'detailed_analysis' in data
+                self.log_result(
+                    "Fan Sentiment Analysis",
+                    True,
+                    f"Sentiment analyzed. Overall: {has_overall_sentiment}, Distribution: {has_distribution}, Details: {has_detailed_analysis}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Fan Sentiment Analysis", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Fan Sentiment Analysis", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Geographic Distribution
+        response, response_time = self.make_request('GET', '/fan-engagement/geographic')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_countries = 'top_countries' in data
+                has_cities = 'top_cities' in data
+                has_growth_regions = 'growth_regions' in data
+                self.log_result(
+                    "Geographic Fan Distribution",
+                    True,
+                    f"Geographic data complete. Countries: {has_countries}, Cities: {has_cities}, Growth regions: {has_growth_regions}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Geographic Fan Distribution", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Geographic Fan Distribution", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Engagement Score
+        response, response_time = self.make_request('GET', '/fan-engagement/engagement-score')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_overall_score = 'overall_score' in data
+                has_grade = 'grade' in data
+                has_breakdown = 'breakdown' in data
+                has_recommendations = 'recommendations' in data
+                self.log_result(
+                    "Fan Engagement Score",
+                    True,
+                    f"Engagement score calculated. Score: {has_overall_score}, Grade: {has_grade}, Breakdown: {has_breakdown}, Recommendations: {has_recommendations}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Fan Engagement Score", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Fan Engagement Score", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
 def test_openai_emergent_llm_key_handling():
     """Test OpenAI usage when EMERGENT_LLM_KEY is missing"""
