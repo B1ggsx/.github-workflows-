@@ -352,13 +352,9 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
+  current_focus: []
+  stuck_tasks: 
     - "Show/Hide Guide Functionality"
-    - "Instagram Mapping Enhancements" 
-    - "Setup Customer Connection Check"
-    - "Mobile Sticky Tabs"
-    - "Release Tools Buttons"
-  stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
@@ -371,3 +367,5 @@ agent_communication:
       message: "🎯 FRONTEND UI TESTING COMPLETED: Executed comprehensive automated tests on live app at https://music-analytics-2.preview.emergentagent.com. All three requested areas verified: 1) Dashboard renders all key cards (YouTube/Instagram metrics) and charts without errors, 2) People & Wins page has fully functional Add Contact form, working search filter, Copy Email buttons for contacts with emails, and Export CSV download trigger, 3) Setup page shows Integrations list with 67% health score and Test buttons with Sparkles icons as specified. No critical issues found - all core functionality working as expected."
     - agent: "main"
       message: "Requesting frontend testing on recently implemented 'Show/Hide Guide' functionality. This includes: 1) Dashboard collapsible guide 'New here? Start in 60 seconds', 2) Setup page 'Account & Integration Management' guide with localStorage persistence, 3) Mobile responsive sticky tab navigation, 4) Enhanced Instagram Mapping features, 5) Customer Connection Check on Setup page, 6) Release Tools button functionality. Priority focus on guide toggling and localStorage behavior."
+    - agent: "testing"
+      message: "🎯 COMPREHENSIVE FRONTEND TESTING COMPLETED: Tested all 5 requested features. ✅ WORKING: Instagram Mapping Enhancements (all buttons and features found), Setup Customer Connection Check (21 results returned), Mobile Sticky Tabs (proper positioning and scrolling), Release Tools Buttons (both buttons functional). ❌ CRITICAL ISSUE: Show/Hide Guide Functionality broken - button toggles but content stays hidden, localStorage persistence not implemented. This is a high-priority stuck task requiring main agent attention."
