@@ -374,22 +374,25 @@ class BackendTester:
             'notes': 'Test win with invalid UUID',
             'proof_url': 'https://example.com/proof'
         }
-        response, response_time = self.make_request('POST', '/win', data=invalid_win_data)
-        if response and response.status_code == 400:
-            try:
-                data = response.json()
-                error_msg = data.get('error', '')
-                self.log_result(
-                    "Win Logging UUID Validation",
-                    True,
-                    f"Correctly rejected invalid UUID. Error: {error_msg}",
-                    response_time,
-                    response.status_code
-                )
-            except json.JSONDecodeError:
-                self.log_result("Win Logging UUID Validation", False, "Invalid JSON response", response_time, response.status_code)
-        else:
-            self.log_result("Win Logging UUID Validation", False, f"Should have returned 400 for invalid UUID. Got: {response.status_code if response else 'No response'}", response_time)
+        try:
+            response, response_time = self.make_request('POST', '/win', data=invalid_win_data)
+            if response and response.status_code == 400:
+                try:
+                    data = response.json()
+                    error_msg = data.get('error', '')
+                    self.log_result(
+                        "Win Logging UUID Validation",
+                        True,
+                        f"Correctly rejected invalid UUID. Error: {error_msg}",
+                        response_time,
+                        response.status_code
+                    )
+                except json.JSONDecodeError:
+                    self.log_result("Win Logging UUID Validation", False, "Invalid JSON response", response_time, response.status_code)
+            else:
+                self.log_result("Win Logging UUID Validation", False, f"Should have returned 400 for invalid UUID. Got: {response.status_code if response else 'No response'}", response_time)
+        except Exception as e:
+            self.log_result("Win Logging UUID Validation", False, f"Exception during test: {str(e)}", 0)
 
         # Test Win Logging with Valid UUID (should handle gracefully even if contact doesn't exist)
         valid_win_data = {
