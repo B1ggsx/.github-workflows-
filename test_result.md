@@ -333,11 +333,11 @@ frontend:
 
   - task: "Show/Hide Guide Functionality"
     implemented: true
-    working: "NA"
+    working: true
     file: "app/page.js"
     stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
@@ -348,6 +348,9 @@ frontend:
         - working: "NA"
           agent: "main"
           comment: "FIXED: 1) Dashboard Guide now defaults to showing (visible by default), 2) Implemented custom usePersistedState hook for localStorage persistence with keys 'gpwm_dashboard_guide' and 'gpwm_setup_guide', 3) Added Setup Page Guide with collapsible functionality in Account & Integration Management section. Need retesting of all fixed functionality."
+        - working: true
+          agent: "testing"
+          comment: "✅ ALL FIXES VERIFIED WORKING: 1) Dashboard Guide: Defaults to visible (true), toggle buttons work correctly (Hide ↔ Show), content shows/hides properly, localStorage persistence with key 'gpwm_dashboard_guide' working. 2) Setup Guide: Found in Account & Integration Management section, toggle buttons work (Hide Guide ↔ Show Guide), localStorage persistence with key 'gpwm_setup_guide' working. 3) Persistence: Both guides maintain state across page refreshes. 4) Independent Controls: Each guide works independently. All requested functionality is now working correctly!"
 metadata:
   created_by: "testing_agent"
   version: "1.0"
