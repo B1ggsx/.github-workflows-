@@ -1263,8 +1263,9 @@ export default function StreetsOSApp() {
                 <TabsTrigger value="add-track">Add Track</TabsTrigger>
                 <TabsTrigger value="distribution">Distribution</TabsTrigger>
                 <TabsTrigger value="performance">Performance</TabsTrigger>
-                <TabsTrigger value="release-tools">Release Tools</TabsTrigger>
-              </TabsList>
+                  <TabsTrigger value="release-tools">Release Tools</TabsTrigger>
+                </TabsList>
+              </div>
 
               {/* Overview Tab */}
               <TabsContent value="overview" className="space-y-4">
