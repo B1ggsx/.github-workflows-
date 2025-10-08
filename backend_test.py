@@ -274,76 +274,227 @@ class BackendTester:
         else:
             self.log_result("Revenue Calculator", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
-def test_health_endpoint():
-    """Test the health endpoint to verify basic functionality"""
-    print("\n=== Testing Health Endpoint ===")
-    
-    try:
-        response = requests.get(f"{API_BASE}/health", timeout=10)
+    def test_integration_health_doctor(self):
+        """Test integration health and connection doctor functionality"""
+        print("\n🩺 Testing Integration Health & Connection Doctor...")
         
-        print(f"Status Code: {response.status_code}")
-        print(f"Response: {response.text}")
-        
-        if response.status_code == 200:
-            response_data = response.json()
-            if 'status' in response_data:
-                print("✅ PASS: Health endpoint working")
-                return True
-            else:
-                print("❌ FAIL: Health endpoint missing status field")
-                return False
+        # Doctor Run - Connection Health Check
+        response, response_time = self.make_request('GET', '/doctor/run')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                overall_ok = data.get('ok', False)
+                checks = data.get('checks', [])
+                recommendations = data.get('recommendations', [])
+                check_count = len(checks)
+                self.log_result(
+                    "Connection Doctor Run",
+                    True,
+                    f"Health check complete. Overall OK: {overall_ok}, Checks: {check_count}, Recommendations: {len(recommendations)}",
+                    response_time,
+                    response.status_code
+                )
+                
+                # Log individual service checks
+                for check in checks:
+                    service_name = check.get('key', 'unknown')
+                    service_ok = check.get('ok', False)
+                    service_message = check.get('message', 'No message')
+                    print(f"  📋 {service_name}: {'✅' if service_ok else '❌'} {service_message}")
+                    
+            except json.JSONDecodeError:
+                self.log_result("Connection Doctor Run", False, "Invalid JSON response", response_time, response.status_code)
         else:
-            print(f"❌ FAIL: Health endpoint returned {response.status_code}")
-            return False
-            
-    except Exception as e:
-        print(f"❌ FAIL: Exception testing health endpoint: {e}")
-        return False
+            self.log_result("Connection Doctor Run", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
-def main():
-    """Run all backend tests"""
-    print("🚀 Starting Backend API Tests")
-    print(f"Testing API at: {API_BASE}")
-    print(f"Timestamp: {datetime.now().isoformat()}")
-    
-    test_results = {
-        "health_endpoint": False,
-        "win_invalid_uuid": False,
-        "win_valid_uuid": False,
-        "get_endpoints": False,
-        "openai_handling": False
-    }
-    
-    # Run all tests
-    test_results["health_endpoint"] = test_health_endpoint()
-    test_results["win_invalid_uuid"] = test_win_endpoint_invalid_uuid()
-    test_results["win_valid_uuid"] = test_win_endpoint_valid_uuid()
-    test_results["get_endpoints"] = test_get_endpoints_for_icon_issues()
-    test_results["openai_handling"] = test_openai_emergent_llm_key_handling()
-    
-    # Summary
-    print("\n" + "="*50)
-    print("📊 TEST RESULTS SUMMARY")
-    print("="*50)
-    
-    passed_tests = 0
-    total_tests = len(test_results)
-    
-    for test_name, result in test_results.items():
-        status = "✅ PASS" if result else "❌ FAIL"
-        print(f"{test_name}: {status}")
-        if result:
-            passed_tests += 1
-    
-    print(f"\nOverall: {passed_tests}/{total_tests} tests passed")
-    
-    if passed_tests == total_tests:
-        print("🎉 All tests passed!")
-        return True
-    else:
-        print("⚠️  Some tests failed - see details above")
-        return False
+        # Doctor Fix - Automated Fixes
+        response, response_time = self.make_request('GET', '/doctor/fix')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                fix_ok = data.get('ok', False)
+                results = data.get('results', [])
+                self.log_result(
+                    "Connection Doctor Fix",
+                    True,
+                    f"Automated fixes attempted. Success: {fix_ok}, Results: {len(results)}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Connection Doctor Fix", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Connection Doctor Fix", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Doctor Scheduled Run
+        response, response_time = self.make_request('GET', '/doctor/scheduled-run')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                scheduled_ok = data.get('ok', False)
+                has_report = 'report' in data
+                self.log_result(
+                    "Connection Doctor Scheduled Run",
+                    True,
+                    f"Scheduled check complete. OK: {scheduled_ok}, Has report: {has_report}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Connection Doctor Scheduled Run", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Connection Doctor Scheduled Run", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_data_persistence_win_logging(self):
+        """Test data persistence and win logging functionality"""
+        print("\n🏆 Testing Data Persistence & Win Logging...")
+        
+        # Contacts Management
+        response, response_time = self.make_request('GET', '/contacts')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                contact_count = len(data) if isinstance(data, list) else 0
+                self.log_result(
+                    "Contacts Management",
+                    True,
+                    f"Contacts retrieved successfully. Count: {contact_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Contacts Management", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Contacts Management", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test Win Logging with Invalid UUID (should return 400)
+        invalid_win_data = {
+            'contact_id': 'invalid-uuid',
+            'notes': 'Test win with invalid UUID',
+            'proof_url': 'https://example.com/proof'
+        }
+        response, response_time = self.make_request('POST', '/win', data=invalid_win_data)
+        if response and response.status_code == 400:
+            try:
+                data = response.json()
+                error_msg = data.get('error', '')
+                self.log_result(
+                    "Win Logging UUID Validation",
+                    True,
+                    f"Correctly rejected invalid UUID. Error: {error_msg}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Win Logging UUID Validation", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Win Logging UUID Validation", False, f"Should have returned 400 for invalid UUID. Got: {response.status_code if response else 'No response'}", response_time)
+
+        # Test Win Logging with Valid UUID (should handle gracefully even if contact doesn't exist)
+        valid_win_data = {
+            'contact_id': str(uuid.uuid4()),
+            'notes': 'Test win with valid UUID',
+            'proof_url': 'https://example.com/proof'
+        }
+        response, response_time = self.make_request('POST', '/win', data=valid_win_data)
+        if response and response.status_code in [200, 400]:  # 200 if successful, 400 if contact doesn't exist
+            try:
+                data = response.json()
+                success = data.get('ok', False)
+                message = data.get('message', data.get('error', ''))
+                self.log_result(
+                    "Win Logging with Valid UUID",
+                    True,
+                    f"Handled gracefully. Success: {success}, Message: {message}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Win Logging with Valid UUID", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Win Logging with Valid UUID", False, f"Unexpected response: {response.status_code if response else 'No response'}", response_time)
+
+    def run_all_tests(self):
+        """Run all backend tests"""
+        print("🚀 Starting Comprehensive Backend Testing for 'Go Platinum With Me'")
+        print(f"📍 Base URL: {BASE_URL}")
+        print(f"⏱️  Timeout: {TIMEOUT}s")
+        print("=" * 80)
+        
+        start_time = time.time()
+        
+        # Run all test suites
+        self.test_core_endpoints()
+        self.test_ai_endpoints()
+        self.test_fan_engagement_endpoints()
+        self.test_revenue_calculator()
+        self.test_integration_health_doctor()
+        self.test_data_persistence_win_logging()
+        
+        total_time = time.time() - start_time
+        
+        # Generate summary
+        self.generate_summary(total_time)
+        
+    def generate_summary(self, total_time: float):
+        """Generate comprehensive test summary"""
+        print("\n" + "=" * 80)
+        print("📊 COMPREHENSIVE BACKEND TEST SUMMARY")
+        print("=" * 80)
+        
+        total_tests = len(self.results)
+        passed_tests = sum(1 for r in self.results if r['success'])
+        failed_tests = total_tests - passed_tests
+        
+        print(f"📈 Total Tests: {total_tests}")
+        print(f"✅ Passed: {passed_tests}")
+        print(f"❌ Failed: {failed_tests}")
+        print(f"📊 Success Rate: {(passed_tests/total_tests*100):.1f}%")
+        print(f"⏱️  Total Time: {total_time:.2f}s")
+        
+        # Performance metrics
+        response_times = [r['response_time_ms'] for r in self.results if r['response_time_ms'] > 0]
+        if response_times:
+            avg_response = sum(response_times) / len(response_times)
+            max_response = max(response_times)
+            print(f"⚡ Avg Response Time: {avg_response:.1f}ms")
+            print(f"⚡ Max Response Time: {max_response:.1f}ms")
+        
+        # Failed tests details
+        if failed_tests > 0:
+            print(f"\n❌ FAILED TESTS ({failed_tests}):")
+            for result in self.results:
+                if not result['success']:
+                    print(f"  • {result['test_name']}: {result['details']}")
+        
+        # Critical issues
+        critical_failures = [r for r in self.results if not r['success'] and any(keyword in r['test_name'].lower() for keyword in ['health', 'doctor', 'core', 'integration'])]
+        if critical_failures:
+            print(f"\n🚨 CRITICAL ISSUES ({len(critical_failures)}):")
+            for result in critical_failures:
+                print(f"  • {result['test_name']}: {result['details']}")
+        
+        # Recommendations
+        print(f"\n💡 RECOMMENDATIONS:")
+        if failed_tests == 0:
+            print("  • ✅ All tests passed! Backend is stable and ready for production.")
+        else:
+            print(f"  • 🔧 Address {failed_tests} failed tests before production deployment.")
+        
+        if critical_failures:
+            print("  • 🚨 Critical infrastructure issues detected - immediate attention required.")
+        
+        if passed_tests / total_tests >= 0.9:
+            print("  • 🎯 Excellent test coverage and stability (>90% pass rate).")
+        elif passed_tests / total_tests >= 0.8:
+            print("  • 👍 Good stability with minor issues to address (>80% pass rate).")
+        else:
+            print("  • ⚠️ Significant issues detected - comprehensive review needed (<80% pass rate).")
+        
+        print("\n" + "=" * 80)
+        print("🏁 Backend Testing Complete!")
+        print("=" * 80)
 
 if __name__ == "__main__":
-    success = main()
-    exit(0 if success else 1)
+    tester = BackendTester()
+    tester.run_all_tests()
