@@ -1800,10 +1800,6 @@ export default function StreetsOSApp() {
                         <Calendar className="h-4 w-4 mr-2" /> Generate Release Plan
                       </Button>
 
-                      <Button variant="outline" className="w-full">
-                        <Calendar className="h-4 w-4 mr-2" />
-                        Generate Release Plan
-                      </Button>
                     </CardContent>
                   </Card>
 
