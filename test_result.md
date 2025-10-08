@@ -338,7 +338,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Frontend Testing"
+    - "Show/Hide Guide Functionality"
+    - "Instagram Mapping Enhancements" 
+    - "Setup Customer Connection Check"
+    - "Mobile Sticky Tabs"
+    - "Release Tools Buttons"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
