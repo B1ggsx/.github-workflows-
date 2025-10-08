@@ -3604,6 +3604,11 @@ export default function StreetsOSApp() {
     const [integrationForm, setIntegrationForm] = useState({});
 
     // Admin IG cache/coverage state (local to SetupPage)
+    // Setup options UI state (scoped to SetupPage)
+    const [selectedSetup, setSelectedSetup] = useState(null); // 'diy' | 'expert'
+    const [showDIYModal, setShowDIYModal] = useState(false);
+    const [showExpertModal, setShowExpertModal] = useState(false);
+
     const [adminLastSync, setAdminLastSync] = useState(null);
     const [adminCoverage, setAdminCoverage] = useState(null);
 
