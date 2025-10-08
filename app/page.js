@@ -1158,6 +1158,9 @@ export default function StreetsOSApp() {
       title: '',
       artist: '',
       genre: 'Hip-Hop',
+    const [releasePlan, setReleasePlan] = useState(null);
+    const [optimizationTips, setOptimizationTips] = useState(null);
+
       release_date: '',
       distribution_platform: 'distrokid',
       youtube_video_id: '',
