@@ -3749,6 +3749,10 @@ export default function StreetsOSApp() {
                           <span className="text-white text-sm font-bold">{step.id}</span>
                         }
                       </div>
+                      <div>
+                        <h4 className="font-medium text-sm">{step.title}</h4>
+                        <p className="text-xs text-muted-foreground">{step.description}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
