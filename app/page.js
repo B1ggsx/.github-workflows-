@@ -4389,7 +4389,7 @@ export default function StreetsOSApp() {
 
       <div className="container mx-auto px-4 pt-0 pb-8">
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <div className="sticky top-[var(--header-h,56px)] z-50 w-full overflow-x-auto bg-background/20 backdrop-blur-[20px] supports-[backdrop-filter]:bg-background/10 shadow-sm">
+          <div className="sticky top-[var(--header-h,56px)] z-50 w-full overflow-x-auto bg-transparent">
             <TabsList className="flex min-w-[720px] sm:min-w-0 w-full gap-2 text-xs px-2 py-1">
 
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
