@@ -1254,6 +1254,10 @@ export default function StreetsOSApp() {
               🎵 Comprehensive Track Manager
             </CardTitle>
             <CardDescription>
+            <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+              Quick start: 1) Add a track, 2) Fill in distribution links, 3) Click “View Analytics” on Overview, 4) Use Release Tools to plan your launch.
+            </div>
+
               Professional release and distribution management for independent artists
             </CardDescription>
           </CardHeader>
