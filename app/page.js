@@ -1257,7 +1257,7 @@ export default function StreetsOSApp() {
           </CardHeader>
           <CardContent>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-              <div className="w-full overflow-x-auto bg-background/70 backdrop-blur-[20px] supports-[backdrop-filter]:bg-background/60">
+              <div className="w-full overflow-x-auto bg-background/70">
                 <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
                   <TabsTrigger value="overview">Overview</TabsTrigger>
                   <TabsTrigger value="add-track">Add Track</TabsTrigger>
@@ -3828,7 +3828,7 @@ export default function StreetsOSApp() {
           </CardHeader>
           <CardContent>
             <Tabs value={setupTab} onValueChange={setSetupTab} className="space-y-4">
-              <div className="w-full overflow-x-auto bg-background/70 backdrop-blur-[20px] supports-[backdrop-filter]:bg-background/60">
+              <div className="w-full overflow-x-auto bg-background/70">
                 <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
                   <TabsTrigger value="integrations">Integrations</TabsTrigger>
                   <TabsTrigger value="profile">Artist Profile</TabsTrigger>
