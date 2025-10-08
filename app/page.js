@@ -1158,9 +1158,6 @@ export default function StreetsOSApp() {
       title: '',
       artist: '',
       genre: 'Hip-Hop',
-    const [releasePlan, setReleasePlan] = useState(null);
-    const [optimizationTips, setOptimizationTips] = useState(null);
-
       release_date: '',
       distribution_platform: 'distrokid',
       youtube_video_id: '',
@@ -1168,6 +1165,9 @@ export default function StreetsOSApp() {
       apple_music_url: '',
       isrc_code: '',
       is_focus: false,
+    });
+    const [releasePlan, setReleasePlan] = useState(null);
+    const [optimizationTips, setOptimizationTips] = useState(null);
       collaborators: '',
       description: ''
     });
