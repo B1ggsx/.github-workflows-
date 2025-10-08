@@ -433,7 +433,12 @@ class BackendTester:
         self.test_fan_engagement_endpoints()
         self.test_revenue_calculator()
         self.test_integration_health_doctor()
+        self.test_instagram_features()
+        self.test_track_release_management()
+        self.test_setup_configuration()
         self.test_data_persistence_win_logging()
+        self.test_demo_data_fallback()
+        self.test_error_handling_security()
         
         total_time = time.time() - start_time
         
