@@ -1168,9 +1168,9 @@ export default function StreetsOSApp() {
     });
     const [releasePlan, setReleasePlan] = useState(null);
     const [optimizationTips, setOptimizationTips] = useState(null);
-      collaborators: '',
-      description: ''
-    });
+    const [distributionPlatforms, setDistributionPlatforms] = useState(null);
+    const [selectedTrack, setSelectedTrack] = useState(null);
+    const [trackPerformance, setTrackPerformance] = useState(null);
     const [distributionPlatforms, setDistributionPlatforms] = useState(null);
     const [selectedTrack, setSelectedTrack] = useState(null);
     const [trackPerformance, setTrackPerformance] = useState(null);
