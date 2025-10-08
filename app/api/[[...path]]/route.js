@@ -2678,13 +2678,6 @@ export async function GET(request, { params }) {
           }
         }
 
-            }
-            const json = await res.json();
-            return NextResponse.json(json?.data || []);
-          } catch (e) {
-            return NextResponse.json({ error: e.message }, { status: 500 });
-          }
-        }
 
       case 'instagram/media/cache':
         {
