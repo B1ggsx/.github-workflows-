@@ -358,9 +358,14 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Comprehensive Backend API Testing"
+    - "Demo Data Fallback Verification"
+    - "Integration Health Checks"
+    - "AI Endpoints Stability"
+    - "Error Handling Validation"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
