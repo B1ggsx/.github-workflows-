@@ -22,7 +22,7 @@ class BackendTester:
     def __init__(self):
         self.results = []
         self.session = requests.Session()
-        self.session.timeout = TIMEOUT
+        self.session.timeout = 10  # Shorter timeout for individual requests
         
     def log_result(self, test_name: str, success: bool, details: str, response_time: float = 0, status_code: int = 0):
         """Log test result with comprehensive details"""
