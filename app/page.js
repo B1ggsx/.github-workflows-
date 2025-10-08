@@ -2370,13 +2370,6 @@ export default function StreetsOSApp() {
         Quick tip: Add people you contact and log wins; use copy buttons and CSV export to work faster.
       </div>
     );
-
-        Quick tip: Add people you contact and log wins; use copy buttons and CSV export to work faster.
-      </div>
-
-      organization: '',
-      email: ''
-    });
     const [newWin, setNewWin] = useState({
       contact_id: '',
       notes: '',
