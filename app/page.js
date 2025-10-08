@@ -3942,10 +3942,10 @@ export default function StreetsOSApp() {
               }}>Sync Cache Now</Button>
             </div>
             <div className="text-sm text-muted-foreground">
-              Last Sync: {coverage?.overall?.last_sync ? new Date(coverage.overall.last_sync).toLocaleString() : 'Unknown'}
+              Last Sync: {adminLastSync ? new Date(adminLastSync).toLocaleString() : 'Unknown'}
             </div>
             {/* Alerting when coverage low */}
-            {typeof coverage?.overall?.pct === 'number' && coverage.overall.pct < 50 && (
+            {typeof adminCoverage?.overall?.pct === 'number' && adminCoverage.overall.pct < 50 && (
               <div className="p-3 rounded-md bg-red-50 border border-red-200 text-sm text-red-700">
                 Coverage below threshold (50%). Consider mapping recent posts or running a cache sync.
               </div>
