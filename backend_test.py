@@ -109,12 +109,13 @@ class BackendTester:
         if response and response.status_code == 200:
             try:
                 data = response.json()
-                is_fallback = data.get('fallback', False)
-                has_tracks = 'tracks' in data or isinstance(data, list)
+                is_fallback = data.get('fallback', False) if isinstance(data, dict) else False
+                has_tracks = 'tracks' in data if isinstance(data, dict) else isinstance(data, list)
+                data_count = len(data) if isinstance(data, list) else len(data.get('tracks', [])) if isinstance(data, dict) else 0
                 self.log_result(
                     "Totals Endpoint",
                     True,
-                    f"Data retrieved. Fallback mode: {is_fallback}, Has tracks: {has_tracks}",
+                    f"Data retrieved. Fallback mode: {is_fallback}, Has tracks: {has_tracks}, Count: {data_count}",
                     response_time,
                     response.status_code
                 )
