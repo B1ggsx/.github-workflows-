@@ -3828,8 +3828,9 @@ export default function StreetsOSApp() {
           </CardHeader>
           <CardContent>
             <Tabs value={setupTab} onValueChange={setSetupTab} className="space-y-4">
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="integrations">Integrations</TabsTrigger>
+              <div className="w-full overflow-x-auto">
+                <TabsList className="flex min-w-[600px] sm:min-w-0 w-full gap-2">
+                  <TabsTrigger value="integrations">Integrations</TabsTrigger>
                 <TabsTrigger value="profile">Artist Profile</TabsTrigger>
                 <TabsTrigger value="subscription">Subscription</TabsTrigger>
                 <TabsTrigger value="notifications">Notifications</TabsTrigger>
