@@ -3600,6 +3600,47 @@ export default function StreetsOSApp() {
                           <>
                             <Users className="h-4 w-4 mr-1" />
                             Add Contact
+    // Admin flag (hidden by default). Enable by running in console: localStorage.setItem('gpwm_admin','1')
+    const [isAdmin, setIsAdmin] = useState(false);
+    useEffect(() => {
+      try {
+        if (typeof window !== 'undefined') {
+          setIsAdmin(localStorage.getItem('gpwm_admin') === '1');
+        }
+      } catch {}
+    }, []);
+
+    // Connection Doctor state
+    const [doctorResult, setDoctorResult] = useState(null);
+
+    const runDoctor = async () => {
+      try {
+        setLoadingState('doctor', true);
+        const res = await fetch('/api/doctor/run');
+        const json = await res.json();
+        setDoctorResult(json);
+        addAlert('Connection check complete', json?.ok ? 'success' : 'warning');
+      } catch (e) {
+        addAlert('Failed to run connection check', 'error');
+      } finally {
+        setLoadingState('doctor', false);
+      }
+    };
+
+    const fixDoctor = async () => {
+      try {
+        setLoadingState('doctorFix', true);
+        const res = await fetch('/api/doctor/fix', { method: 'POST' });
+        const json = await res.json();
+        setDoctorResult((prev) => ({ ...prev, fix: json }));
+        addAlert(json?.ok ? 'Auto-fix applied' : 'Some fixes failed', json?.ok ? 'success' : 'warning');
+      } catch (e) {
+        addAlert('Failed to apply fixes', 'error');
+      } finally {
+        setLoadingState('doctorFix', false);
+      }
+    };
+
                           </>
                         )}
                       </Button>
