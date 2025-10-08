@@ -3764,9 +3764,7 @@ export default function StreetsOSApp() {
                     <li>Copy‑paste API keys</li>
                     <li>Help articles</li>
                   </ul>
-                </CardContent>
-                <CardContent>
-                  <Button className="w-full" onClick={() => { setSelectedSetup('diy'); setShowDIYModal(true); }}>Choose DIY</Button>
+                  <Button className="w-full mt-4" onClick={() => { setSelectedSetup('diy'); setShowDIYModal(true); }}>Choose DIY</Button>
                 </CardContent>
               </Card>
 
