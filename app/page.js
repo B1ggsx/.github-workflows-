@@ -233,7 +233,9 @@ export default function StreetsOSApp() {
         apiCall('analytics/kpis-rolling-28'),
         apiCall('analytics/units-28d'),
         apiCall('analytics/units-by-release'),
-        apiCall('analytics/riaa-certifications')
+        apiCall('analytics/riaa-certifications'),
+        apiCall('payments/subscription-plans'),
+        apiCall('payments/one-time-products')
       ]);
       
       setData(prev => ({
