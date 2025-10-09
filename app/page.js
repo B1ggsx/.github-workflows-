@@ -2218,7 +2218,8 @@ export default function StreetsOSApp() {
     // return (
       // <div className="space-y-6">
         // {/* Track Management Tabs */}
-        <Card>
+    return <div>TracksPage temporarily disabled</div>;
+        /*<Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Music className="h-6 w-6 text-primary" />
