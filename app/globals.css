@@ -134,8 +134,116 @@ code {
 @layer base {
   * {
     @apply border-border;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
+}
+
+/* Mobile-First Enhanced Styles */
+@layer components {
+  /* Mobile-optimized header */
+  .mobile-header {
+    @apply sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b;
+  }
+  
+  /* Mobile-optimized navigation */
+  .mobile-nav {
+    @apply flex overflow-x-auto scrollbar-hide py-2 px-4 gap-2;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Mobile card optimizations */
+  .mobile-card {
+    @apply p-4 rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+  
+  /* Mobile analytics grid */
+  .mobile-analytics-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+  }
+  
+  /* Mobile chart container */
+  .mobile-chart-container {
+    @apply w-full h-64 sm:h-80 lg:h-96;
+  }
+  
+  /* Touch-friendly buttons */
+  .mobile-touch-button {
+    @apply min-h-[44px] min-w-[44px] px-4 py-2 rounded-md font-medium transition-colors;
+  }
+  
+  /* Mobile form inputs */
+  .mobile-input {
+    @apply min-h-[44px] px-3 py-2 text-base;
+  }
+  
+  /* Mobile table container */
+  .mobile-table-container {
+    @apply overflow-x-auto -mx-4 sm:mx-0;
+  }
+  
+  /* Hide scrollbars but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mobile-specific responsive utilities */
+@layer utilities {
+  /* Mobile spacing */
+  .mobile-px {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .mobile-py {
+    @apply py-4 sm:py-6 lg:py-8;
+  }
+  
+  /* Mobile text sizing */
+  .mobile-text-xs {
+    @apply text-xs sm:text-sm;
+  }
+  
+  .mobile-text-sm {
+    @apply text-sm sm:text-base;
+  }
+  
+  .mobile-text-base {
+    @apply text-base sm:text-lg;
+  }
+  
+  .mobile-text-lg {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  /* Mobile safe area padding */
+  .mobile-safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .mobile-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Mobile touch targets */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Mobile viewport adjustments */
+  .mobile-viewport {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  }
+  
+  /* Mobile container optimizations */
+  .mobile-container {
+    @apply w-full max-w-none px-4 sm:max-w-screen-sm sm:px-6 md:max-w-screen-md lg:max-w-screen-lg lg:px-8 xl:max-w-screen-xl 2xl:max-w-screen-2xl mx-auto;
+  }
 }
