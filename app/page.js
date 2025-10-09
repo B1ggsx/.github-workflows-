@@ -6140,10 +6140,6 @@ export default function StreetsOSApp() {
     });
     const [djResults, setDjResults] = useState(null);
     const [subscriptionTiers, setSubscriptionTiers] = useState(null);
-      <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-        Quick tip: Search by city/genre, save top DJs, then export or copy contacts for outreach.
-      </div>
-
     const [contactLimits, setContactLimits] = useState(null);
     const [selectedDJs, setSelectedDJs] = useState(new Set());
 
