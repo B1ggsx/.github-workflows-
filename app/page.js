@@ -5212,7 +5212,7 @@ export default function StreetsOSApp() {
           details: error.message
         });
       } finally {
-        setLoadingState(prev => ({ ...prev, subscription: false }));
+        setLoadingState('subscription', false);
       }
     };
 
