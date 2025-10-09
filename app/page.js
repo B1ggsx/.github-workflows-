@@ -307,9 +307,9 @@ export default function StreetsOSApp() {
         soundcloudProfile,
         soundcloudTracks,
         soundcloudAnalytics,
-        bandcampSales: apiCall('bandcamp/sales'),
-        bandcampFanFunding: apiCall('bandcamp/fan-funding'), 
-        bandcampAnalytics: apiCall('bandcamp/analytics')
+        bandcampSales,
+        bandcampFanFunding,
+        bandcampAnalytics
       }));
 
       // Check for missing data and show warnings
