@@ -6129,8 +6129,7 @@ export default function StreetsOSApp() {
         </Card>
       )}
     </div>
-    );
-  };
+  );
 
   const DJDiscoveryPage = () => {
     const [searchParams, setSearchParams] = useState({
