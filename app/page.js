@@ -261,7 +261,10 @@ export default function StreetsOSApp() {
         apiCall('apple-music/analytics'),
         apiCall('soundcloud/user/profile'),
         apiCall('soundcloud/user/tracks'),
-        apiCall('soundcloud/analytics')
+        apiCall('soundcloud/analytics'),
+        apiCall('bandcamp/sales'),
+        apiCall('bandcamp/fan-funding'),
+        apiCall('bandcamp/analytics')
       ]);
       
       setData(prev => ({
