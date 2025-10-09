@@ -4026,35 +4026,6 @@ export async function POST(request, { params }) {
           return NextResponse.json(result);
         }
 
-      case 'setup/integrations':
-        {
-          // Update integration settings
-          const result = await updateUserIntegrations(body);
-          return NextResponse.json(result);
-        }
-
-      case 'setup/artist-profile':
-        {
-          // Update artist profile
-          const result = await updateArtistProfile(body);
-          return NextResponse.json(result);
-        }
-
-      case 'setup/test-integration':
-        {
-          // Test a specific integration
-          const { integration_type, credentials } = body;
-          const result = await testIntegration(integration_type, credentials);
-          return NextResponse.json(result);
-        }
-
-      case 'setup/notifications':
-        {
-          // Update notification preferences
-          const result = await updateNotificationSettings(body);
-          return NextResponse.json(result);
-        }
-
       // Music Management Endpoints
 
       // Release Management
