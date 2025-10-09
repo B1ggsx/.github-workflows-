@@ -19,8 +19,8 @@ BANDCAMP_ENDPOINTS = [
     "bandcamp/analytics"
 ]
 
-def test_endpoint(endpoint):
-    """Test a single endpoint and return results"""
+def test_bandcamp_endpoint(endpoint):
+    """Test a Bandcamp endpoint and validate specific data structure"""
     url = f"{BASE_URL}/{endpoint}"
     
     try:
@@ -32,31 +32,40 @@ def test_endpoint(endpoint):
         # Check status code
         if response.status_code == 200:
             print(f"✅ Status: {response.status_code} OK")
+            print(f"⏱️  Response time: {response_time:.3f}s")
             
             # Check if response is valid JSON
             try:
                 data = response.json()
                 print(f"✅ Valid JSON response")
                 
-                # Check if data is not empty
-                if data:
-                    print(f"✅ Data returned: {len(data) if isinstance(data, list) else 'Object'} items")
-                    
-                    # Show sample of data structure
-                    if isinstance(data, list) and len(data) > 0:
-                        print(f"📋 Sample item keys: {list(data[0].keys()) if isinstance(data[0], dict) else 'Non-dict item'}")
-                    elif isinstance(data, dict):
-                        print(f"📋 Response keys: {list(data.keys())}")
-                else:
-                    print(f"⚠️  Empty response (but valid)")
+                # Validate specific endpoint data structures
+                validation_result = validate_bandcamp_data(endpoint, data)
                 
-                return {
-                    'endpoint': endpoint,
-                    'status': 'PASS',
-                    'status_code': response.status_code,
-                    'data_count': len(data) if isinstance(data, list) else 1,
-                    'response_time': response_time
-                }
+                if validation_result['valid']:
+                    print(f"✅ Data structure validation: PASSED")
+                    for detail in validation_result['details']:
+                        print(f"   • {detail}")
+                    
+                    return {
+                        'endpoint': endpoint,
+                        'status': 'PASS',
+                        'status_code': response.status_code,
+                        'response_time': response_time,
+                        'validation': validation_result
+                    }
+                else:
+                    print(f"❌ Data structure validation: FAILED")
+                    for error in validation_result['errors']:
+                        print(f"   • {error}")
+                    
+                    return {
+                        'endpoint': endpoint,
+                        'status': 'FAIL',
+                        'error': 'Data structure validation failed',
+                        'status_code': response.status_code,
+                        'validation_errors': validation_result['errors']
+                    }
                 
             except json.JSONDecodeError as e:
                 print(f"❌ Invalid JSON response: {e}")
@@ -91,6 +100,82 @@ def test_endpoint(endpoint):
             'status': 'FAIL',
             'error': str(e)
         }
+
+def validate_bandcamp_data(endpoint, data):
+    """Validate the data structure for each Bandcamp endpoint"""
+    
+    if endpoint == "bandcamp/sales":
+        # Expected structure: { total: number, sales: array }
+        if not isinstance(data, dict):
+            return {'valid': False, 'errors': ['Response should be an object']}
+        
+        if 'total' not in data or 'sales' not in data:
+            return {'valid': False, 'errors': ['Missing required fields: total, sales']}
+        
+        if not isinstance(data['sales'], list):
+            return {'valid': False, 'errors': ['Sales field should be an array']}
+        
+        # Check sales item structure
+        required_sale_fields = ['sale_id', 'sale_date', 'item_name', 'item_type', 'amount_paid', 'buyer_name', 'buyer_country']
+        details = [f"Total sales: {data['total']}", f"Sales items: {len(data['sales'])}"]
+        
+        if len(data['sales']) > 0:
+            sale_item = data['sales'][0]
+            missing_fields = [field for field in required_sale_fields if field not in sale_item]
+            if missing_fields:
+                return {'valid': False, 'errors': [f'Missing fields in sales items: {missing_fields}']}
+            details.append(f"Sample sale: {sale_item['item_name']} - ${sale_item['amount_paid']}")
+        
+        return {'valid': True, 'details': details, 'errors': []}
+    
+    elif endpoint == "bandcamp/fan-funding":
+        # Expected structure: { total: number, funding: array }
+        if not isinstance(data, dict):
+            return {'valid': False, 'errors': ['Response should be an object']}
+        
+        if 'total' not in data or 'funding' not in data:
+            return {'valid': False, 'errors': ['Missing required fields: total, funding']}
+        
+        if not isinstance(data['funding'], list):
+            return {'valid': False, 'errors': ['Funding field should be an array']}
+        
+        # Check funding item structure
+        required_funding_fields = ['funding_id', 'sale_date', 'amount_paid', 'buyer_name', 'buyer_country', 'message']
+        details = [f"Total funding entries: {data['total']}", f"Funding items: {len(data['funding'])}"]
+        
+        if len(data['funding']) > 0:
+            funding_item = data['funding'][0]
+            missing_fields = [field for field in required_funding_fields if field not in funding_item]
+            if missing_fields:
+                return {'valid': False, 'errors': [f'Missing fields in funding items: {missing_fields}']}
+            details.append(f"Sample funding: ${funding_item['amount_paid']} from {funding_item['buyer_name']}")
+        
+        return {'valid': True, 'details': details, 'errors': []}
+    
+    elif endpoint == "bandcamp/analytics":
+        # Expected structure: analytics overview object
+        if not isinstance(data, dict):
+            return {'valid': False, 'errors': ['Response should be an object']}
+        
+        required_analytics_fields = ['total_sales_revenue', 'total_fan_funding', 'sales_count', 'top_selling_items', 'geographic_breakdown']
+        missing_fields = [field for field in required_analytics_fields if field not in data]
+        
+        if missing_fields:
+            return {'valid': False, 'errors': [f'Missing required analytics fields: {missing_fields}']}
+        
+        details = [
+            f"Total sales revenue: ${data['total_sales_revenue']}",
+            f"Total fan funding: ${data['total_fan_funding']}",
+            f"Digital sales: {data['sales_count'].get('digital', 0)}",
+            f"Physical sales: {data['sales_count'].get('physical', 0)}",
+            f"Top selling items: {len(data['top_selling_items'])}",
+            f"Geographic regions: {len(data['geographic_breakdown'])}"
+        ]
+        
+        return {'valid': True, 'details': details, 'errors': []}
+    
+    else:
+        return {'valid': False, 'errors': [f'Unknown endpoint: {endpoint}']}
 
 def main():
     """Run all endpoint tests"""
