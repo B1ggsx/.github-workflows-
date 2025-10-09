@@ -14,232 +14,199 @@ from datetime import datetime
 BASE_URL = "https://artist-analytics-2.preview.emergentagent.com/api"
 TIMEOUT = 30
 
-def test_bandcamp_endpoint(endpoint):
-    """Test a Bandcamp endpoint and validate specific data structure"""
-    url = f"{BASE_URL}/{endpoint}"
-    
-    try:
-        print(f"\n🔍 Testing: GET {endpoint}")
-        start_time = time.time()
-        response = requests.get(url, timeout=10)
-        response_time = time.time() - start_time
+class AdvancedFeaturesTest:
+    def __init__(self):
+        self.results = []
+        self.total_tests = 0
+        self.passed_tests = 0
+        self.failed_tests = 0
         
-        # Check status code
-        if response.status_code == 200:
-            print(f"✅ Status: {response.status_code} OK")
-            print(f"⏱️  Response time: {response_time:.3f}s")
+    def log_result(self, endpoint, status_code, response_time, success, data_structure, error_msg=None):
+        """Log test result"""
+        result = {
+            'endpoint': endpoint,
+            'status_code': status_code,
+            'response_time_ms': round(response_time * 1000, 2),
+            'success': success,
+            'data_structure': data_structure,
+            'error': error_msg,
+            'timestamp': datetime.now().isoformat()
+        }
+        self.results.append(result)
+        
+        if success:
+            self.passed_tests += 1
+            print(f"✅ {endpoint} - {status_code} - {result['response_time_ms']}ms")
+        else:
+            self.failed_tests += 1
+            print(f"❌ {endpoint} - {status_code} - {error_msg}")
+        
+        self.total_tests += 1
+
+    def test_endpoint(self, endpoint, expected_fields=None):
+        """Test a single endpoint"""
+        url = f"{BASE_URL}/{endpoint}"
+        
+        try:
+            start_time = time.time()
+            response = requests.get(url, timeout=TIMEOUT)
+            response_time = time.time() - start_time
             
-            # Check if response is valid JSON
+            # Check status code
+            if response.status_code != 200:
+                self.log_result(endpoint, response.status_code, response_time, False, 
+                              None, f"Non-200 status code: {response.status_code}")
+                return False
+            
+            # Parse JSON response
             try:
                 data = response.json()
-                print(f"✅ Valid JSON response")
-                
-                # Validate specific endpoint data structures
-                validation_result = validate_bandcamp_data(endpoint, data)
-                
-                if validation_result['valid']:
-                    print(f"✅ Data structure validation: PASSED")
-                    for detail in validation_result['details']:
-                        print(f"   • {detail}")
-                    
-                    return {
-                        'endpoint': endpoint,
-                        'status': 'PASS',
-                        'status_code': response.status_code,
-                        'response_time': response_time,
-                        'validation': validation_result
-                    }
-                else:
-                    print(f"❌ Data structure validation: FAILED")
-                    for error in validation_result['errors']:
-                        print(f"   • {error}")
-                    
-                    return {
-                        'endpoint': endpoint,
-                        'status': 'FAIL',
-                        'error': 'Data structure validation failed',
-                        'status_code': response.status_code,
-                        'validation_errors': validation_result['errors']
-                    }
-                
             except json.JSONDecodeError as e:
-                print(f"❌ Invalid JSON response: {e}")
-                print(f"📄 Response content: {response.text[:200]}...")
-                return {
-                    'endpoint': endpoint,
-                    'status': 'FAIL',
-                    'error': 'Invalid JSON response',
-                    'status_code': response.status_code
-                }
-        else:
-            print(f"❌ Status: {response.status_code}")
-            print(f"📄 Response: {response.text[:200]}...")
-            return {
-                'endpoint': endpoint,
-                'status': 'FAIL',
-                'error': f'HTTP {response.status_code}',
-                'status_code': response.status_code
-            }
+                self.log_result(endpoint, response.status_code, response_time, False,
+                              None, f"Invalid JSON response: {str(e)}")
+                return False
             
-    except requests.exceptions.Timeout:
-        print(f"❌ Timeout after 10 seconds")
-        return {
-            'endpoint': endpoint,
-            'status': 'FAIL',
-            'error': 'Timeout'
-        }
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Request error: {e}")
-        return {
-            'endpoint': endpoint,
-            'status': 'FAIL',
-            'error': str(e)
-        }
+            # Validate data structure
+            data_structure = self.analyze_data_structure(data)
+            
+            # Check for expected fields if provided
+            if expected_fields:
+                missing_fields = []
+                for field in expected_fields:
+                    if field not in data:
+                        missing_fields.append(field)
+                
+                if missing_fields:
+                    self.log_result(endpoint, response.status_code, response_time, False,
+                                  data_structure, f"Missing fields: {missing_fields}")
+                    return False
+            
+            self.log_result(endpoint, response.status_code, response_time, True, data_structure)
+            return True
+            
+        except requests.exceptions.Timeout:
+            self.log_result(endpoint, 0, TIMEOUT, False, None, "Request timeout")
+            return False
+        except requests.exceptions.RequestException as e:
+            self.log_result(endpoint, 0, 0, False, None, f"Request error: {str(e)}")
+            return False
 
-def validate_bandcamp_data(endpoint, data):
-    """Validate the data structure for each Bandcamp endpoint"""
-    
-    if endpoint == "bandcamp/sales":
-        # Expected structure: { total: number, sales: array }
-        if not isinstance(data, dict):
-            return {'valid': False, 'errors': ['Response should be an object']}
-        
-        if 'total' not in data or 'sales' not in data:
-            return {'valid': False, 'errors': ['Missing required fields: total, sales']}
-        
-        if not isinstance(data['sales'], list):
-            return {'valid': False, 'errors': ['Sales field should be an array']}
-        
-        # Check sales item structure
-        required_sale_fields = ['sale_id', 'sale_date', 'item_name', 'item_type', 'amount_paid', 'buyer_name', 'buyer_country']
-        details = [f"Total sales: {data['total']}", f"Sales items: {len(data['sales'])}"]
-        
-        if len(data['sales']) > 0:
-            sale_item = data['sales'][0]
-            missing_fields = [field for field in required_sale_fields if field not in sale_item]
-            if missing_fields:
-                return {'valid': False, 'errors': [f'Missing fields in sales items: {missing_fields}']}
-            details.append(f"Sample sale: {sale_item['item_name']} - ${sale_item['amount_paid']}")
-        
-        return {'valid': True, 'details': details, 'errors': []}
-    
-    elif endpoint == "bandcamp/fan-funding":
-        # Expected structure: { total: number, funding: array }
-        if not isinstance(data, dict):
-            return {'valid': False, 'errors': ['Response should be an object']}
-        
-        if 'total' not in data or 'funding' not in data:
-            return {'valid': False, 'errors': ['Missing required fields: total, funding']}
-        
-        if not isinstance(data['funding'], list):
-            return {'valid': False, 'errors': ['Funding field should be an array']}
-        
-        # Check funding item structure
-        required_funding_fields = ['funding_id', 'sale_date', 'amount_paid', 'buyer_name', 'buyer_country', 'message']
-        details = [f"Total funding entries: {data['total']}", f"Funding items: {len(data['funding'])}"]
-        
-        if len(data['funding']) > 0:
-            funding_item = data['funding'][0]
-            missing_fields = [field for field in required_funding_fields if field not in funding_item]
-            if missing_fields:
-                return {'valid': False, 'errors': [f'Missing fields in funding items: {missing_fields}']}
-            details.append(f"Sample funding: ${funding_item['amount_paid']} from {funding_item['buyer_name']}")
-        
-        return {'valid': True, 'details': details, 'errors': []}
-    
-    elif endpoint == "bandcamp/analytics":
-        # Expected structure: analytics overview object
-        if not isinstance(data, dict):
-            return {'valid': False, 'errors': ['Response should be an object']}
-        
-        required_analytics_fields = ['total_sales_revenue', 'total_fan_funding', 'sales_count', 'top_selling_items', 'geographic_breakdown']
-        missing_fields = [field for field in required_analytics_fields if field not in data]
-        
-        if missing_fields:
-            return {'valid': False, 'errors': [f'Missing required analytics fields: {missing_fields}']}
-        
-        details = [
-            f"Total sales revenue: ${data['total_sales_revenue']}",
-            f"Total fan funding: ${data['total_fan_funding']}",
-            f"Digital sales: {data['sales_count'].get('digital', 0)}",
-            f"Physical sales: {data['sales_count'].get('physical', 0)}",
-            f"Top selling items: {len(data['top_selling_items'])}",
-            f"Geographic regions: {len(data['geographic_breakdown'])}"
-        ]
-        
-        return {'valid': True, 'details': details, 'errors': []}
-    
-    else:
-        return {'valid': False, 'errors': [f'Unknown endpoint: {endpoint}']}
+    def analyze_data_structure(self, data):
+        """Analyze the structure of response data"""
+        if isinstance(data, dict):
+            return {
+                'type': 'object',
+                'keys': list(data.keys()),
+                'key_count': len(data.keys())
+            }
+        elif isinstance(data, list):
+            return {
+                'type': 'array',
+                'length': len(data),
+                'item_type': type(data[0]).__name__ if data else 'empty'
+            }
+        else:
+            return {
+                'type': type(data).__name__,
+                'value': str(data)[:100]  # First 100 chars
+            }
 
-def main():
-    """Run Bandcamp endpoint tests"""
-    print("🎵 Bandcamp Integration Endpoints Test")
-    print("=" * 60)
-    print(f"Base URL: {BASE_URL}")
-    print(f"Test Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("Testing Bandcamp endpoints: sales, fan-funding, analytics")
-    print("=" * 60)
-    
-    results = []
-    
-    for endpoint in BANDCAMP_ENDPOINTS:
-        result = test_bandcamp_endpoint(endpoint)
-        results.append(result)
-    
-    # Summary
-    print("\n" + "=" * 60)
-    print("📊 BANDCAMP TEST SUMMARY")
-    print("=" * 60)
-    
-    passed = [r for r in results if r['status'] == 'PASS']
-    failed = [r for r in results if r['status'] == 'FAIL']
-    
-    print(f"✅ PASSED: {len(passed)}/{len(results)} endpoints")
-    print(f"❌ FAILED: {len(failed)}/{len(results)} endpoints")
-    
-    if passed:
-        print(f"\n✅ WORKING ENDPOINTS:")
-        for result in passed:
-            response_time = result.get('response_time', 0)
-            print(f"   • {result['endpoint']} - {response_time:.3f}s")
-            if 'validation' in result and result['validation']['details']:
-                for detail in result['validation']['details']:
-                    print(f"     - {detail}")
-    
-    if failed:
-        print(f"\n❌ FAILED ENDPOINTS:")
-        for result in failed:
-            error = result.get('error', 'Unknown error')
-            status_code = result.get('status_code', 'N/A')
-            print(f"   • {result['endpoint']} - {error} (Status: {status_code})")
-            if 'validation_errors' in result:
-                for validation_error in result['validation_errors']:
-                    print(f"     - {validation_error}")
-    
-    # Performance analysis
-    if passed:
-        avg_response_time = sum(r.get('response_time', 0) for r in passed) / len(passed)
-        print(f"\n⏱️  PERFORMANCE:")
-        print(f"   • Average response time: {avg_response_time:.3f}s")
-        print(f"   • All responses under 2s: {'✅' if all(r.get('response_time', 0) < 2.0 for r in passed) else '❌'}")
-    
-    # Overall result
-    success_rate = (len(passed) / len(results)) * 100
-    print(f"\n🎯 SUCCESS RATE: {success_rate:.1f}%")
-    
-    if success_rate == 100:
-        print("🎉 ALL BANDCAMP ENDPOINTS WORKING CORRECTLY!")
-        print("✅ Ready for frontend integration")
-        return 0
-    elif success_rate >= 66:  # 2/3 endpoints working
-        print("⚠️  MOSTLY WORKING - Some issues detected")
-        return 1
-    else:
-        print("🚨 CRITICAL ISSUES - Multiple endpoints failing")
-        return 2
+    def test_tiktok_analytics(self):
+        """Test TikTok Analytics Integration endpoints"""
+        print("\n🎵 Testing TikTok Analytics Integration...")
+        
+        # 1. TikTok Profile
+        self.test_endpoint('tiktok/profile', ['user_id', 'username', 'display_name', 'follower_count'])
+        
+        # 2. TikTok Videos
+        self.test_endpoint('tiktok/videos', ['videos'])
+        
+        # 3. TikTok Analytics
+        self.test_endpoint('tiktok/analytics', ['overview', 'engagement_metrics', 'audience_insights'])
+        
+        # 4. TikTok Music Insights
+        self.test_endpoint('tiktok/music-insights', ['music_usage', 'trending_sounds', 'viral_potential'])
+
+    def test_advanced_analytics(self):
+        """Test Advanced Analytics Features endpoints"""
+        print("\n📊 Testing Advanced Analytics Features...")
+        
+        # 5. Real-time Analytics
+        self.test_endpoint('analytics/realtime', ['current_listeners', 'live_metrics'])
+        
+        # 6. Revenue Forecasting
+        self.test_endpoint('analytics/forecasting', ['revenue_forecast', 'growth_projections'])
+        
+        # 7. Cross-platform Performance
+        self.test_endpoint('analytics/cross-platform', ['platform_comparison', 'unified_metrics'])
+        
+        # 8. Automated Alerts
+        self.test_endpoint('analytics/alerts', ['active_alerts', 'alert_settings'])
+
+    def test_enhanced_monetization(self):
+        """Test Enhanced Monetization endpoints"""
+        print("\n💰 Testing Enhanced Monetization...")
+        
+        # 9. Advanced Subscription Plans
+        self.test_endpoint('stripe/advanced-plans', ['plans'])
+        
+        # 10. Invoicing System
+        self.test_endpoint('stripe/invoicing', ['invoices', 'invoice_settings'])
+        
+        # 11. Royalty Tracking
+        self.test_endpoint('analytics/royalty-tracking', ['royalty_splits', 'earnings_breakdown'])
+
+    def run_all_tests(self):
+        """Run all advanced features tests"""
+        print("🚀 Starting Advanced Features Backend Testing...")
+        print(f"Base URL: {BASE_URL}")
+        print(f"Timeout: {TIMEOUT}s")
+        print("=" * 60)
+        
+        start_time = time.time()
+        
+        # Run test suites
+        self.test_tiktok_analytics()
+        self.test_advanced_analytics() 
+        self.test_enhanced_monetization()
+        
+        total_time = time.time() - start_time
+        
+        # Print summary
+        print("\n" + "=" * 60)
+        print("🎯 ADVANCED FEATURES TESTING SUMMARY")
+        print("=" * 60)
+        print(f"Total Tests: {self.total_tests}")
+        print(f"✅ Passed: {self.passed_tests}")
+        print(f"❌ Failed: {self.failed_tests}")
+        print(f"Success Rate: {(self.passed_tests/self.total_tests*100):.1f}%")
+        print(f"Total Time: {total_time:.2f}s")
+        print(f"Average Response Time: {sum(r['response_time_ms'] for r in self.results if r['success'])/max(1, self.passed_tests):.1f}ms")
+        
+        # Print failed tests details
+        if self.failed_tests > 0:
+            print(f"\n❌ FAILED TESTS ({self.failed_tests}):")
+            for result in self.results:
+                if not result['success']:
+                    print(f"  - {result['endpoint']}: {result['error']}")
+        
+        # Print successful tests with response times
+        if self.passed_tests > 0:
+            print(f"\n✅ SUCCESSFUL TESTS ({self.passed_tests}):")
+            for result in self.results:
+                if result['success']:
+                    print(f"  - {result['endpoint']}: {result['response_time_ms']}ms")
+        
+        return self.passed_tests == self.total_tests
 
 if __name__ == "__main__":
-    exit_code = main()
-    exit(exit_code)
+    tester = AdvancedFeaturesTest()
+    success = tester.run_all_tests()
+    
+    if success:
+        print("\n🎉 All advanced features tests passed!")
+    else:
+        print(f"\n⚠️  {tester.failed_tests} test(s) failed. Check details above.")
+    
+    exit(0 if success else 1)
 
