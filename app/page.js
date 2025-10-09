@@ -5830,7 +5830,7 @@ export default function StreetsOSApp() {
 
   const CompetitorIntelPage = () => {
     return (
-    <div className="space-y-6">
+      <div className="space-y-6">
       {/* Market Position Overview */}
       {data.marketPositioning && (
         <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
