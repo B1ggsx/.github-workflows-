@@ -2413,6 +2413,414 @@ function generateDemoPlatformsData() {
   ];
 }
 
+// Music Management Demo Data Functions
+
+// Generate demo releases data
+function generateDemoReleasesData() {
+  return [
+    {
+      id: 1,
+      title: 'Fire Track - Single',
+      release_type: 'single',
+      release_date: '2024-10-15',
+      status: 'released',
+      artists: { stage_name: 'Artist Name' },
+      labels: { name: 'Independent' },
+      platforms_released: ['Spotify', 'Apple Music', 'YouTube Music'],
+      total_streams: 125430,
+      total_sales: 2340
+    },
+    {
+      id: 2,
+      title: 'Greatest Hits Album',
+      release_type: 'album',
+      release_date: '2024-09-01',
+      status: 'released',
+      artists: { stage_name: 'Artist Name' },
+      labels: { name: 'Major Label Records' },
+      platforms_released: ['All Platforms'],
+      total_streams: 567890,
+      total_sales: 8900
+    }
+  ];
+}
+
+// Generate demo upcoming releases
+function generateDemoUpcomingReleases() {
+  return [
+    {
+      id: 3,
+      title: 'Next Big Hit',
+      release_type: 'single',
+      release_date: '2024-11-01',
+      status: 'scheduled',
+      artists: { stage_name: 'Artist Name' },
+      labels: { name: 'Independent' },
+      platforms_scheduled: ['All Platforms'],
+      pre_save_count: 1250
+    },
+    {
+      id: 4,
+      title: 'Holiday Special EP',
+      release_type: 'ep',
+      release_date: '2024-12-15',
+      status: 'in_production',
+      artists: { stage_name: 'Artist Name' },
+      labels: { name: 'Holiday Music Co' },
+      tracks_count: 4
+    }
+  ];
+}
+
+// Generate demo labels data
+function generateDemoLabelsData() {
+  return [
+    {
+      id: 1,
+      name: 'Independent',
+      type: 'independent',
+      contact_email: 'contact@independent.com',
+      contact_person: 'Jane Smith',
+      releases: { count: 15 },
+      active: true
+    },
+    {
+      id: 2,
+      name: 'Major Label Records',
+      type: 'major',
+      contact_email: 'a&r@majorlabel.com',
+      contact_person: 'John Producer',
+      releases: { count: 3 },
+      active: true
+    }
+  ];
+}
+
+// Generate demo pitches data
+function generateDemoPitchesData() {
+  return [
+    {
+      id: 1,
+      release_title: 'Fire Track',
+      contact_name: 'DJ Mike Radio',
+      organization: 'Hot 97 FM',
+      pitch_type: 'radio_play',
+      status: 'pending',
+      priority: 'high',
+      sent_date: '2024-10-01',
+      follow_up_date: '2024-10-08',
+      notes: 'Follow up needed this week'
+    },
+    {
+      id: 2,
+      release_title: 'Fire Track',
+      contact_name: 'Playlist Curator Sarah',
+      organization: 'Spotify Editorial',
+      pitch_type: 'playlist_placement',
+      status: 'accepted',
+      priority: 'high',
+      sent_date: '2024-09-25',
+      response_date: '2024-10-02',
+      notes: 'Added to New Music Friday!'
+    },
+    {
+      id: 3,
+      release_title: 'Greatest Hits',
+      contact_name: 'Blog Writer Tom',
+      organization: 'Music Review Blog',
+      pitch_type: 'press_coverage',
+      status: 'rejected',
+      priority: 'medium',
+      sent_date: '2024-09-20',
+      response_date: '2024-09-22',
+      notes: 'Not a fit for their audience'
+    }
+  ];
+}
+
+// Generate demo pitch summary
+function generateDemoPitchSummary() {
+  return {
+    total_pitches: 24,
+    pending: 8,
+    accepted: 12,
+    rejected: 4,
+    success_rate: 75.0,
+    by_type: {
+      radio_play: { total: 10, accepted: 6 },
+      playlist_placement: { total: 8, accepted: 4 },
+      press_coverage: { total: 6, accepted: 2 }
+    },
+    response_time_avg: '3.2 days'
+  };
+}
+
+// Aggregate pitch data
+function aggregatePitchData(data) {
+  const summary = {
+    total_pitches: data.length,
+    pending: data.filter(p => p.status === 'pending').length,
+    accepted: data.filter(p => p.status === 'accepted').length,
+    rejected: data.filter(p => p.status === 'rejected').length,
+    by_type: {}
+  };
+  
+  summary.success_rate = summary.total_pitches > 0 
+    ? ((summary.accepted / summary.total_pitches) * 100).toFixed(1) 
+    : 0;
+    
+  return summary;
+}
+
+// Generate demo tours data
+function generateDemoToursData() {
+  return [
+    {
+      id: 1,
+      tour_name: 'Fire Track Tour 2024',
+      start_date: '2024-11-15',
+      end_date: '2024-12-20',
+      status: 'announced',
+      total_shows: 12,
+      cities: ['New York', 'Los Angeles', 'Chicago', 'Miami'],
+      total_capacity: 45000,
+      tickets_sold: 32500,
+      revenue_projected: 892000
+    },
+    {
+      id: 2,
+      tour_name: 'Summer Festival Circuit',
+      start_date: '2024-06-01',
+      end_date: '2024-08-31',
+      status: 'completed',
+      total_shows: 8,
+      cities: ['Austin', 'Denver', 'Portland', 'Seattle'],
+      total_capacity: 120000,
+      tickets_sold: 118500,
+      revenue_actual: 2350000
+    }
+  ];
+}
+
+// Generate demo upcoming tours
+function generateDemoUpcomingTours() {
+  return [
+    {
+      id: 3,
+      tour_name: 'Holiday Special Shows',
+      start_date: '2024-12-01',
+      end_date: '2024-12-23',
+      status: 'planning',
+      total_shows: 6,
+      cities: ['Boston', 'Philadelphia', 'Atlanta'],
+      venue_type: 'theater'
+    }
+  ];
+}
+
+// Generate demo luminate data
+function generateDemoLuminateData() {
+  return [
+    {
+      id: 1,
+      registration_status: 'active',
+      client_id: 'LUM_12345',
+      access_level: 'premium',
+      data_sources: ['Nielsen', 'BDS', 'MediaBase'],
+      last_sync: '2024-10-08T10:00:00Z',
+      monthly_reports: true,
+      real_time_data: true
+    }
+  ];
+}
+
+// Advanced Analytics Demo Data Functions
+
+// Generate demo KPIs rolling 28 days
+function generateDemoKPIsRolling28() {
+  const data = [];
+  for (let i = 0; i < 28; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    data.push({
+      date: date.toISOString().split('T')[0],
+      total_streams: Math.floor(Math.random() * 10000) + 5000,
+      total_revenue: (Math.random() * 500 + 100).toFixed(2),
+      fan_growth: Math.floor(Math.random() * 100) + 20,
+      engagement_rate: (Math.random() * 10 + 2).toFixed(1),
+      conversion_rate: (Math.random() * 5 + 1).toFixed(2),
+      market_share: (Math.random() * 2 + 0.5).toFixed(3)
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// Generate demo units 28 days
+function generateDemoUnits28d() {
+  const data = [];
+  for (let i = 0; i < 28; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    data.push({
+      date: date.toISOString().split('T')[0],
+      digital_sales: Math.floor(Math.random() * 100) + 10,
+      physical_sales: Math.floor(Math.random() * 20) + 2,
+      streaming_equivalent_units: Math.floor(Math.random() * 500) + 100,
+      total_units: Math.floor(Math.random() * 600) + 150
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// Generate demo units by release
+function generateDemoUnitsByRelease() {
+  return [
+    {
+      release_title: 'Fire Track',
+      release_date: '2024-10-15',
+      digital_sales: 2340,
+      physical_sales: 156,
+      streaming_units: 12543,
+      total_units: 15039,
+      revenue: 18756.80,
+      charts_peak: 32
+    },
+    {
+      release_title: 'Greatest Hits Album',
+      release_date: '2024-09-01',
+      digital_sales: 8900,
+      physical_sales: 1200,
+      streaming_units: 56789,
+      total_units: 66889,
+      revenue: 89445.60,
+      charts_peak: 15
+    }
+  ];
+}
+
+// Generate demo RIAA data
+function generateDemoRIAAData() {
+  return [
+    {
+      certification_level: 'Platinum',
+      threshold: 1000000,
+      description: 'One million units sold',
+      current_progress: 756000,
+      percentage_complete: 75.6,
+      estimated_completion: '2024-12-15'
+    },
+    {
+      certification_level: 'Gold',
+      threshold: 500000,
+      description: 'Five hundred thousand units sold',
+      current_progress: 500000,
+      percentage_complete: 100,
+      achieved_date: '2024-09-22'
+    }
+  ];
+}
+
+// Advanced Features Demo Data Functions
+
+// Generate demo email verification data
+function generateDemoEmailVerificationData() {
+  return [
+    {
+      id: 1,
+      email: 'fan@example.com',
+      status: 'verified',
+      verification_code: 'ABC123',
+      sent_at: '2024-10-08T10:00:00Z',
+      verified_at: '2024-10-08T10:05:00Z',
+      attempts: 1
+    },
+    {
+      id: 2,
+      email: 'newsubscriber@example.com',
+      status: 'pending',
+      verification_code: 'XYZ789',
+      sent_at: '2024-10-08T14:30:00Z',
+      attempts: 2
+    }
+  ];
+}
+
+// Generate demo send queue data
+function generateDemoSendQueueData() {
+  return [
+    {
+      id: 1,
+      recipient: 'fan@example.com',
+      subject: 'New Release: Fire Track Available Now!',
+      template: 'new_release_announcement',
+      status: 'sent',
+      sent_at: '2024-10-08T12:00:00Z',
+      opened: true,
+      clicked: true
+    },
+    {
+      id: 2,
+      recipient: 'subscriber@example.com',
+      subject: 'Exclusive Behind The Scenes Content',
+      template: 'exclusive_content',
+      status: 'pending',
+      scheduled_for: '2024-10-09T10:00:00Z'
+    }
+  ];
+}
+
+// Generate demo webhook data
+function generateDemoWebhookData() {
+  return [
+    {
+      id: 1,
+      endpoint: 'https://your-app.com/webhooks/spotify',
+      event_type: 'stream_milestone',
+      payload: { track_id: 1, milestone: 100000, platform: 'spotify' },
+      status: 'delivered',
+      delivered_at: '2024-10-08T11:30:00Z',
+      response_code: 200
+    },
+    {
+      id: 2,
+      endpoint: 'https://your-app.com/webhooks/sales',
+      event_type: 'sales_milestone',
+      payload: { release_id: 2, milestone: 50000, type: 'digital' },
+      status: 'failed',
+      attempted_at: '2024-10-08T15:00:00Z',
+      response_code: 500,
+      retry_count: 3
+    }
+  ];
+}
+
+// Generate demo notes/documents data
+function generateDemoNotesData() {
+  return [
+    {
+      id: 1,
+      title: 'Radio Promotion Strategy Notes',
+      content: 'Focus on alternative rock stations. Target afternoon drive time slots.',
+      category: 'promotion',
+      tags: ['radio', 'strategy', 'rock'],
+      created_at: '2024-10-01T00:00:00Z',
+      updated_at: '2024-10-05T00:00:00Z'
+    },
+    {
+      id: 2,
+      title: 'Tour Planning Document',
+      content: 'Venue contracts, rider requirements, and technical specifications.',
+      category: 'touring',
+      tags: ['tour', 'logistics', 'contracts'],
+      created_at: '2024-09-28T00:00:00Z'
+    }
+  ];
+}
+
 export async function GET(request, { params }) {
   try {
     const { path } = params;
