@@ -6621,7 +6621,7 @@ In short: this is where you plug things in, tell the app who you are, choose you
         </div>
       </header>
 
-      <div className="container mx-auto px-4 pt-0 pb-8">
+      <div className="mobile-container pt-0 pb-8">
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="sticky top-[var(--header-h,64px)] z-50 w-full">
             <div className="mobile-nav bg-background/95 backdrop-blur-md border-b">
