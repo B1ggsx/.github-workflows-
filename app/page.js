@@ -4503,6 +4503,227 @@ export default function StreetsOSApp() {
           </CardContent>
         </Card>
 
+        {/* Bandcamp Analytics */}
+        <Card className="border-cyan-200 bg-gradient-to-r from-cyan-50 to-teal-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-cyan-600" />
+              Bandcamp Analytics
+            </CardTitle>
+            <CardDescription>Your Bandcamp sales, fan funding, and merchandise data</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.bandcampAnalytics ? (
+              <div className="space-y-6">
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-cyan-600">
+                      ${data.bandcampAnalytics.total_sales_revenue}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Sales Revenue</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-teal-600">
+                      ${data.bandcampAnalytics.total_fan_funding}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Fan Funding</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-blue-600">
+                      ${data.bandcampAnalytics.total_merchandise_revenue}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Merchandise</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {data.bandcampAnalytics.fan_funding_stats?.total_contributors}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Contributors</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Sales Breakdown */}
+                  <div>
+                    <h4 className="font-medium mb-3">Sales Performance</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-cyan-500 rounded-full"></div>
+                          Digital Sales
+                        </span>
+                        <span className="text-cyan-600 font-medium">{data.bandcampAnalytics.sales_count?.digital}</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-teal-500 rounded-full"></div>
+                          Physical Sales
+                        </span>
+                        <span className="text-teal-600 font-medium">{data.bandcampAnalytics.sales_count?.physical}</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                          Merchandise
+                        </span>
+                        <span className="text-blue-600 font-medium">{data.bandcampAnalytics.sales_count?.merchandise}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top Countries */}
+                  <div>
+                    <h4 className="font-medium mb-3">Top Markets</h4>
+                    <div className="space-y-2">
+                      {data.bandcampAnalytics.geographic_breakdown?.map((location, i) => (
+                        <div key={location.country} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <span className="font-medium">{location.country}</span>
+                          <div className="text-right">
+                            <div className="text-sm font-medium text-cyan-600">{location.sales} sales</div>
+                            <div className="text-xs text-muted-foreground">${location.revenue}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top Selling Items */}
+                {data.bandcampAnalytics.top_selling_items && (
+                  <div>
+                    <h4 className="font-medium mb-3">Best Sellers</h4>
+                    <div className="space-y-3">
+                      {data.bandcampAnalytics.top_selling_items.map((item, i) => (
+                        <div key={item.name} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-cyan-100 rounded flex items-center justify-center">
+                              <span className="text-sm font-bold text-cyan-600">#{i + 1}</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium">{item.name}</h5>
+                              <p className="text-sm text-muted-foreground">{item.sales} sales</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium text-green-600">${item.revenue}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Fan Funding Stats */}
+                {data.bandcampAnalytics.fan_funding_stats && (
+                  <div className="p-4 bg-teal-50 rounded-lg">
+                    <h4 className="font-medium mb-3">Fan Support Details</h4>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-teal-600">
+                          ${data.bandcampAnalytics.fan_funding_stats.average_contribution}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Avg. Contribution</p>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-green-600">
+                          ${data.bandcampAnalytics.fan_funding_stats.highest_contribution}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Highest</p>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-blue-600">
+                          {data.bandcampAnalytics.fan_funding_stats.repeat_contributors}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Repeat Fans</p>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-purple-600">
+                          {data.bandcampAnalytics.merchandise_performance?.fulfillment_rate}%
+                        </div>
+                        <p className="text-xs text-muted-foreground">Fulfillment</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Recent Sales Data */}
+                {data.bandcampSales?.sales && data.bandcampSales.sales.length > 0 && (
+                  <div>
+                    <h4 className="font-medium mb-3">Recent Sales</h4>
+                    <div className="space-y-2">
+                      {data.bandcampSales.sales.slice(0, 3).map((sale, i) => (
+                        <div key={sale.sale_id} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <div>
+                            <h5 className="font-medium text-sm">{sale.item_name}</h5>
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(sale.sale_date).toLocaleDateString()} • {sale.buyer_country}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium text-green-600">${sale.amount_paid}</div>
+                            <div className="text-xs text-muted-foreground">{sale.item_type}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Fan Funding Messages */}
+                {data.bandcampFanFunding?.funding && data.bandcampFanFunding.funding.length > 0 && (
+                  <div>
+                    <h4 className="font-medium mb-3">Recent Fan Support</h4>
+                    <div className="space-y-3">
+                      {data.bandcampFanFunding.funding.slice(0, 2).map((funding, i) => (
+                        <div key={funding.funding_id} className="p-4 bg-white rounded-lg border">
+                          <div className="flex justify-between items-start mb-2">
+                            <div>
+                              <h5 className="font-medium text-sm">{funding.buyer_name}</h5>
+                              <p className="text-xs text-muted-foreground">{funding.buyer_country}</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-sm font-bold text-green-600">${funding.amount_paid}</div>
+                              <div className="text-xs text-muted-foreground">
+                                {new Date(funding.sale_date).toLocaleDateString()}
+                              </div>
+                            </div>
+                          </div>
+                          {funding.message && (
+                            <blockquote className="text-sm italic text-muted-foreground border-l-2 border-teal-200 pl-3 mt-2">
+                              "{funding.message}"
+                            </blockquote>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* External Link */}
+                <div className="mt-4 text-center">
+                  <Button variant="outline" size="sm">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    View on Bandcamp
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">Connect Your Bandcamp Account</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Get detailed sales analytics, fan funding data, and merchandise insights from Bandcamp
+                </p>
+                <Button>
+                  <Music className="h-4 w-4 mr-2" />
+                  Connect Bandcamp
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
