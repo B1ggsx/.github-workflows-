@@ -255,7 +255,10 @@ export default function StreetsOSApp() {
         apiCall('automation/predictive-analytics'),
         apiCall('apple-music/artist/profile'),
         apiCall('apple-music/charts'),
-        apiCall('apple-music/analytics')
+        apiCall('apple-music/analytics'),
+        apiCall('soundcloud/user/profile'),
+        apiCall('soundcloud/user/tracks'),
+        apiCall('soundcloud/analytics')
       ]);
       
       setData(prev => ({
