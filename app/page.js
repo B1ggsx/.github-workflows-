@@ -2227,11 +2227,6 @@ export default function StreetsOSApp() {
   };
 
   // Removed malformed TracksPage function - using the proper one below
-  // All orphaned JSX content removed to fix syntax errors
-  // (Large block of JSX removed - see proper TracksPage function below)
-            </CardTitle>
-            <CardDescription>
-            <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
               Quick start: 1) Add a track, 2) Fill in distribution links, 3) Click “View Analytics” on Overview, 4) Use Release Tools to plan your launch.
             </div>
 
