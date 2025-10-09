@@ -3778,6 +3778,57 @@ In short: this is where you plug things in, tell the app who you are, choose you
       </header>
 
       <div className="mobile-container pt-0 pb-8">
+        {/* Setup Progress Banner */}
+        {!onboardingComplete && (
+          <div className="mb-6 mt-4">
+            <Alert className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+              <Target className="h-4 w-4 text-blue-600" />
+              <AlertDescription>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <strong>Complete Your Setup</strong>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {connectedPlatforms.length === 0 ? (
+                        "Connect your first platform to start tracking RIAA units"
+                      ) : certificationGoal === null ? (
+                        `Great! ${connectedPlatforms[0]} connected. Now set your certification goal.`
+                      ) : (
+                        `You're all set! Add more platforms for better accuracy.`
+                      )}
+                    </p>
+                  </div>
+                  <Button 
+                    size="sm" 
+                    onClick={() => {
+                      setShowWelcomeModal(true);
+                      if (connectedPlatforms.length === 0) {
+                        setOnboardingStep(1);
+                      } else if (certificationGoal === null) {
+                        setOnboardingStep(3);
+                      } else {
+                        setOnboardingStep(1);
+                      }
+                    }}
+                  >
+                    {connectedPlatforms.length === 0 ? 'Get Started' : 'Continue Setup'}
+                  </Button>
+                </div>
+                <div className="mt-3 flex items-center gap-2">
+                  <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div 
+                      className="bg-blue-500 h-2 rounded-full transition-all" 
+                      style={{ width: `${(connectedPlatforms.length > 0 ? 33 : 0) + (certificationGoal ? 67 : 0)}%` }}
+                    ></div>
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {(connectedPlatforms.length > 0 ? 33 : 0) + (certificationGoal ? 67 : 0)}%
+                  </span>
+                </div>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="sticky top-[var(--header-h,64px)] z-50 w-full overflow-x-auto bg-background/95 backdrop-blur-md border-b">
             <TabsList className="flex min-w-[720px] sm:min-w-0 w-full gap-1 sm:gap-2 text-xs px-2 py-1 bg-transparent shadow-none border-0">
