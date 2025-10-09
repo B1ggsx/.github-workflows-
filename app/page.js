@@ -2216,10 +2216,11 @@ export default function StreetsOSApp() {
     };
 
     return <div>TracksPage temporarily disabled</div>;
+  };
+
+  const TracksPageOldDisabled = () => {
+    return null;
     /*
-    // return (
-      // <div className="space-y-6">
-        // {/* Track Management Tabs */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
