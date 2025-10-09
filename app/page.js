@@ -2227,7 +2227,7 @@ export default function StreetsOSApp() {
   };
 
   // Removed malformed TracksPage function - using the proper one below
-              <Music className="h-6 w-6 text-primary" />
+  // All orphaned JSX content removed to fix syntax errors
               🎵 Comprehensive Track Manager
             </CardTitle>
             <CardDescription>
