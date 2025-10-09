@@ -5111,6 +5111,241 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(demoAnalytics);
         }
 
+      // TikTok Analytics Integration Endpoints
+      case 'tiktok/profile':
+        {
+          // Demo TikTok profile data - in production, call TikTok Business API
+          const demoProfile = {
+            user_id: 'tt_user_123456789',
+            display_name: 'Your Artist Name',
+            username: 'yourartistrehandle',
+            bio_description: 'Music Artist | Streaming on all platforms 🎵',
+            follower_count: 125000,
+            following_count: 1200,
+            video_count: 85,
+            likes_count: 2450000,
+            profile_image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=150',
+            is_verified: false,
+            is_business_account: true,
+            category: 'Music',
+            website_url: 'https://linktr.ee/yourartistrehandle',
+            created_at: '2022-01-15T10:30:00Z'
+          };
+
+          return NextResponse.json(demoProfile);
+        }
+
+      case 'tiktok/videos':
+        {
+          // Demo TikTok videos data
+          const demoVideos = [
+            {
+              video_id: 'tt_vid_001',
+              title: 'New track preview! What do you think? 🔥',
+              description: 'Working on something special... #NewMusic #Preview #Artist',
+              create_time: '2024-10-06T15:30:00Z',
+              cover_image_url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300',
+              video_url: 'https://example.com/tiktok/video1',
+              duration: 29,
+              view_count: 85200,
+              like_count: 12450,
+              comment_count: 1250,
+              share_count: 2100,
+              hashtags: ['#NewMusic', '#Preview', '#Artist', '#Studio', '#ComingSoon'],
+              music_info: {
+                music_title: 'Original Sound - Your Artist Name',
+                music_author: 'Your Artist Name',
+                is_original: true
+              }
+            },
+            {
+              video_id: 'tt_vid_002',
+              title: 'Behind the scenes studio vibes ✨',
+              description: 'Creating magic in the studio! Process video 🎤 #BTS #Studio',
+              create_time: '2024-10-04T20:15:00Z',
+              cover_image_url: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=300',
+              video_url: 'https://example.com/tiktok/video2',
+              duration: 25,
+              view_count: 156000,
+              like_count: 18900,
+              comment_count: 2100,
+              share_count: 3400,
+              hashtags: ['#BTS', '#Studio', '#Producer', '#Music', '#Creative'],
+              music_info: {
+                music_title: 'Studio Session Beat',
+                music_author: 'Your Artist Name',
+                is_original: true
+              }
+            },
+            {
+              video_id: 'tt_vid_003',
+              title: 'Dancing to my latest release! 💃',
+              description: 'Can you dance to this? Show me your moves! #Dance #Challenge',
+              create_time: '2024-10-02T18:45:00Z',
+              cover_image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300',
+              video_url: 'https://example.com/tiktok/video3',
+              duration: 15,
+              view_count: 234000,
+              like_count: 28700,
+              comment_count: 3500,
+              share_count: 5200,
+              hashtags: ['#Dance', '#Challenge', '#NewSong', '#Viral', '#Music'],
+              music_info: {
+                music_title: 'Fire Track - Radio Edit',
+                music_author: 'Your Artist Name',
+                is_original: true
+              }
+            }
+          ];
+
+          return NextResponse.json({
+            total: demoVideos.length,
+            videos: demoVideos
+          });
+        }
+
+      case 'tiktok/analytics':
+        {
+          // Demo TikTok comprehensive analytics
+          const demoAnalytics = {
+            profile_overview: {
+              total_followers: 125000,
+              followers_growth_7d: 2340,
+              followers_growth_30d: 8900,
+              total_likes: 2450000,
+              total_views: 15600000,
+              total_shares: 185000,
+              total_comments: 95000,
+              engagement_rate: 8.7,
+              average_watch_time: 18.5
+            },
+            content_performance: {
+              total_videos: 85,
+              videos_last_30d: 12,
+              avg_views_per_video: 183529,
+              avg_likes_per_video: 28824,
+              avg_comments_per_video: 1118,
+              avg_shares_per_video: 2176,
+              top_performing_video: {
+                video_id: 'tt_vid_003',
+                title: 'Dancing to my latest release! 💃',
+                views: 234000,
+                likes: 28700
+              }
+            },
+            audience_insights: {
+              top_territories: [
+                { territory: 'United States', percentage: 45.2, followers: 56500 },
+                { territory: 'United Kingdom', percentage: 12.8, followers: 16000 },
+                { territory: 'Canada', percentage: 8.5, followers: 10625 },
+                { territory: 'Australia', percentage: 6.1, followers: 7625 },
+                { territory: 'Germany', percentage: 5.4, followers: 6750 }
+              ],
+              age_demographics: {
+                '13-17': 15.2,
+                '18-24': 42.8,
+                '25-34': 28.6,
+                '35-44': 10.1,
+                '45+': 3.3
+              },
+              gender_split: {
+                female: 62.4,
+                male: 37.6
+              },
+              active_hours: {
+                peak_day: 'Friday',
+                peak_hours: ['19:00', '20:00', '21:00'],
+                timezone: 'EST'
+              }
+            },
+            trending_content: {
+              trending_hashtags: [
+                { hashtag: '#NewMusic', usage_count: 23, total_views: 1200000 },
+                { hashtag: '#Artist', usage_count: 19, total_views: 850000 },
+                { hashtag: '#Studio', usage_count: 15, total_views: 675000 },
+                { hashtag: '#Music', usage_count: 28, total_views: 1800000 },
+                { hashtag: '#Producer', usage_count: 12, total_views: 420000 }
+              ],
+              trending_sounds: [
+                { sound_title: 'Fire Track - Radio Edit', usage_count: 156, user_generated: true },
+                { sound_title: 'Studio Session Beat', usage_count: 89, user_generated: true },
+                { sound_title: 'Original Sound', usage_count: 234, user_generated: true }
+              ]
+            },
+            growth_metrics: {
+              daily_growth: Array.from({ length: 30 }, (_, i) => ({
+                date: new Date(Date.now() - (29 - i) * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                followers: Math.floor(Math.random() * 300) + 50,
+                views: Math.floor(Math.random() * 15000) + 5000,
+                engagement: Math.floor(Math.random() * 500) + 200
+              })),
+              weekly_summary: {
+                followers_gained: 2340,
+                total_views: 156000,
+                total_likes: 18400,
+                total_shares: 3200,
+                engagement_rate_change: '+0.8%'
+              }
+            }
+          };
+
+          return NextResponse.json(demoAnalytics);
+        }
+
+      case 'tiktok/music-insights':
+        {
+          // Demo TikTok music-specific insights
+          const musicInsights = {
+            original_sounds: {
+              total_sounds_created: 15,
+              total_usage_by_others: 1240,
+              most_used_sound: {
+                sound_title: 'Fire Track - Radio Edit',
+                usage_count: 456,
+                total_views: 2300000,
+                user_generated_content: 456
+              },
+              trending_sounds: [
+                { title: 'Fire Track - Radio Edit', uses: 456, trend: '+25%' },
+                { title: 'Acoustic Session Clip', uses: 289, trend: '+18%' },
+                { title: 'Studio Beat Drop', uses: 195, trend: '+12%' }
+              ]
+            },
+            music_promotion_impact: {
+              songs_promoted: 8,
+              total_promotion_views: 1850000,
+              average_completion_rate: 72.4,
+              click_through_to_streaming: 12300,
+              streaming_platform_clicks: {
+                spotify: 4500,
+                apple_music: 3200,
+                youtube_music: 2800,
+                other: 1800
+              }
+            },
+            duets_and_collabs: {
+              duets_created: 23,
+              collab_videos: 8,
+              featured_collaborations: [
+                { artist: '@musicproducer_x', video_views: 89000, engagement: 'High' },
+                { artist: '@vocalist_star', video_views: 156000, engagement: 'Very High' },
+                { artist: '@dj_mixer_pro', video_views: 67000, engagement: 'Medium' }
+              ]
+            },
+            hashtag_performance: {
+              music_hashtags_used: 45,
+              best_performing_tags: [
+                { tag: '#NewMusic', avg_views: 45000, usage: 23 },
+                { tag: '#Artist', avg_views: 38000, usage: 19 },
+                { tag: '#Producer', avg_views: 35000, usage: 12 },
+                { tag: '#Studio', avg_views: 32000, usage: 15 }
+              ]
+            }
+          };
+
+          return NextResponse.json(musicInsights);
+        }
+
       case 'system/send-queue':
         {
           try {
