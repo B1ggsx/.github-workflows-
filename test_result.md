@@ -371,13 +371,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Comprehensive Backend API Testing"
-    - "Demo Data Fallback Verification"
-    - "Integration Health Checks"
-    - "AI Endpoints Stability"
-    - "Error Handling Validation"
+    - "Music Management Endpoints Fix Verification"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
