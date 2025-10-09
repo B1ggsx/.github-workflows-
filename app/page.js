@@ -5179,7 +5179,7 @@ export default function StreetsOSApp() {
     // Payment handling functions
     const handleSubscriptionUpgrade = async (plan) => {
       try {
-        setLoadingState(prev => ({ ...prev, subscription: true }));
+        setLoadingState('subscription', true);
         setPaymentStatus(null);
         
         const origin = window.location.origin;
