@@ -3695,7 +3695,7 @@ export default function StreetsOSApp() {
     );
   };
 
-  const WinsPage = () => (
+  const WinsPage = () => {
     const [activeTab, setActiveTab] = useState('contacts');
     const [contacts, setContacts] = useState([]);
     const [newContact, setNewContact] = useState({
