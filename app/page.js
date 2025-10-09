@@ -6290,11 +6290,11 @@ export default function StreetsOSApp() {
             </CardContent>
           </Card>
         )}
-        </div>
-          </TabsContent>
+      </div>
+    );
+  };
 
-          {/* Creator Outreach Tab */}
-          <TabsContent value="outreach">
+  const TracksPage = () => {
             <div className="space-y-6">
               {data.creatorPipeline ? (
                 <div className="space-y-6">
