@@ -1424,7 +1424,7 @@ export default function StreetsOSApp() {
             </div>
             
             <div className="mt-4 text-xs text-muted-foreground text-center">
-              Last updated: {new Date(data.realtimeAnalytics.last_updated).toLocaleTimeString()}
+              Last updated: Just now
             </div>
           </CardContent>
         </Card>
