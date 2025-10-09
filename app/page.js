@@ -1430,6 +1430,163 @@ export default function StreetsOSApp() {
         </Card>
       )}
 
+      {/* Cost Efficiency Panel */}
+      {data.costEfficiency && (
+        <Card className="mb-6 border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <DollarSign className="h-6 w-6 text-blue-600" />
+              Cost Efficiency Dashboard
+            </CardTitle>
+            <CardDescription>
+              CPU (Cost per Unit) and CP1KS (Cost per 1K Streams) optimization
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="mobile-analytics-grid gap-4 mb-6">
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-blue-600">
+                  ${data.costEfficiency.current_period?.cpu?.toFixed(3)}
+                </div>
+                <p className="text-sm text-muted-foreground">Cost Per Unit</p>
+                <div className="text-xs text-green-600 mt-1">{data.costEfficiency.current_period?.trend}</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-indigo-600">
+                  ${data.costEfficiency.current_period?.cp1ks?.toFixed(2)}
+                </div>
+                <p className="text-sm text-muted-foreground">Cost Per 1K Streams</p>
+                <div className="text-xs font-medium text-indigo-600 mt-1">{data.costEfficiency.current_period?.efficiency_score}</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-purple-600">
+                  ${data.costEfficiency.current_period?.total_spend?.toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">Total Spend</p>
+                <div className="text-xs text-muted-foreground mt-1">This Period</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-green-600">
+                  {data.costEfficiency.current_period?.total_units_generated?.toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">Units Generated</p>
+                <div className="text-xs text-green-600 mt-1">RIAA Units</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Platform Efficiency */}
+              <div>
+                <h4 className="font-medium mb-3">Platform Performance</h4>
+                <div className="space-y-3">
+                  {data.costEfficiency.platform_efficiency?.map((platform, i) => (
+                    <div key={platform.platform} className="p-3 bg-white rounded border">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-medium text-sm">{platform.platform}</span>
+                        <Badge className={`text-xs ${
+                          platform.efficiency_grade?.startsWith('A') ? 'bg-green-500' :
+                          platform.efficiency_grade?.startsWith('B') ? 'bg-blue-500' :
+                          platform.efficiency_grade?.startsWith('C') ? 'bg-yellow-500' :
+                          'bg-red-500'
+                        } text-white`}>
+                          {platform.efficiency_grade}
+                        </Badge>
+                      </div>
+                      
+                      <div className="grid grid-cols-3 gap-2 text-xs mb-2">
+                        <div>
+                          <div className="font-medium">${platform.cpu?.toFixed(3)}</div>
+                          <div className="text-muted-foreground">CPU</div>
+                        </div>
+                        <div>
+                          <div className="font-medium">${platform.cp1ks?.toFixed(2)}</div>
+                          <div className="text-muted-foreground">CP1KS</div>
+                        </div>
+                        <div>
+                          <div className="font-medium">{platform.units_generated?.toLocaleString()}</div>
+                          <div className="text-muted-foreground">Units</div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-xs p-2 bg-gray-50 rounded">
+                        <strong>Rec:</strong> {platform.recommendation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Geographic Efficiency */}
+              <div>
+                <h4 className="font-medium mb-3">Geographic Performance</h4>
+                <div className="space-y-3">
+                  {data.costEfficiency.geographic_efficiency?.map((geo, i) => (
+                    <div key={geo.territory} className="p-3 bg-white rounded border">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-medium text-sm">{geo.territory}</span>
+                        <Badge className={`text-xs ${
+                          geo.efficiency_grade?.startsWith('A') ? 'bg-green-500' :
+                          geo.efficiency_grade?.startsWith('B') ? 'bg-blue-500' :
+                          geo.efficiency_grade?.startsWith('C') ? 'bg-yellow-500' :
+                          'bg-red-500'
+                        } text-white`}>
+                          {geo.efficiency_grade}
+                        </Badge>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-2 text-xs mb-2">
+                        <div>
+                          <div className="font-medium">${geo.cpu?.toFixed(3)}</div>
+                          <div className="text-muted-foreground">CPU</div>
+                        </div>
+                        <div>
+                          <div className="font-medium">${geo.cp1ks?.toFixed(2)}</div>
+                          <div className="text-muted-foreground">CP1KS</div>
+                        </div>
+                      </div>
+                      
+                      <div className="text-xs p-2 bg-gray-50 rounded">
+                        <strong>Rec:</strong> {geo.recommendation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Optimization Opportunities */}
+            {data.costEfficiency.optimization_opportunities && (
+              <div className="mt-6 p-4 bg-blue-100 rounded-lg">
+                <h4 className="font-medium mb-3">Optimization Opportunities</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div className="p-3 bg-white rounded border">
+                    <h5 className="font-medium mb-2">Budget Reallocation</h5>
+                    <div className="text-xs space-y-1">
+                      <div>Move <strong>${data.costEfficiency.optimization_opportunities.budget_reallocation?.suggested_amount}</strong> from {data.costEfficiency.optimization_opportunities.budget_reallocation?.move_from}</div>
+                      <div>To: {data.costEfficiency.optimization_opportunities.budget_reallocation?.move_to}</div>
+                      <div className="text-green-600 font-medium">
+                        Projected lift: +{data.costEfficiency.optimization_opportunities.budget_reallocation?.projected_unit_lift} units
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-white rounded border">
+                    <h5 className="font-medium mb-2">Geographic Shift</h5>
+                    <div className="text-xs space-y-1">
+                      <div>Reduce: {data.costEfficiency.optimization_opportunities.geographic_shift?.reduce_spend}</div>
+                      <div>Increase: {data.costEfficiency.optimization_opportunities.geographic_shift?.increase_spend}</div>
+                      <div className="text-blue-600 font-medium">
+                        Efficiency gain: {data.costEfficiency.optimization_opportunities.geographic_shift?.projected_efficiency_gain}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
