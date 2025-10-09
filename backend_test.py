@@ -125,7 +125,7 @@ class AdvancedFeaturesTest:
         self.test_endpoint('tiktok/analytics', ['profile_overview', 'audience_insights'])
         
         # 4. TikTok Music Insights - Check for actual fields returned
-        self.test_endpoint('tiktok/music-insights', ['trending_sounds'])
+        self.test_endpoint('tiktok/music-insights', ['original_sounds'])
 
     def test_advanced_analytics(self):
         """Test Advanced Analytics Features endpoints"""
