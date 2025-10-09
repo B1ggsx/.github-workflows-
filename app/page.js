@@ -4018,7 +4018,7 @@ export default function StreetsOSApp() {
         </Card>
       </div>
     );
-  };
+  }
 
   const AIInsightsPage = () => (
     <div className="space-y-6">
