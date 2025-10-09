@@ -4328,6 +4328,172 @@ export default function StreetsOSApp() {
           </CardContent>
         </Card>
 
+        {/* SoundCloud Analytics */}
+        <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-orange-600" />
+              SoundCloud Analytics
+            </CardTitle>
+            <CardDescription>Your SoundCloud streaming data and community engagement</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.soundcloudAnalytics ? (
+              <div className="space-y-6">
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-orange-600">
+                      {data.soundcloudAnalytics.total_plays?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Plays</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-red-600">
+                      {data.soundcloudAnalytics.total_likes?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Likes</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-pink-600">
+                      {data.soundcloudAnalytics.total_reposts?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Reposts</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {data.soundcloudAnalytics.followers_growth?.total?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Followers</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Growth Metrics */}
+                  <div>
+                    <h4 className="font-medium mb-3">Growth Metrics (30d)</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span>Plays Growth</span>
+                        <Badge className="bg-green-500">
+                          +{data.soundcloudAnalytics.growth_metrics?.plays_growth_30d}%
+                        </Badge>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span>Engagement Growth</span>
+                        <Badge className="bg-blue-500">
+                          +{data.soundcloudAnalytics.growth_metrics?.engagement_growth_30d}%
+                        </Badge>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white rounded border">
+                        <span>New Followers</span>
+                        <Badge variant="outline">
+                          +{data.soundcloudAnalytics.followers_growth?.last_30_days}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top Countries */}
+                  <div>
+                    <h4 className="font-medium mb-3">Top Listening Countries</h4>
+                    <div className="space-y-2">
+                      {data.soundcloudAnalytics.audience_locations?.map((location, i) => (
+                        <div key={location.country} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <span className="font-medium">{location.country}</span>
+                          <span className="text-orange-600">{location.plays.toLocaleString()} plays</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top Tracks Performance */}
+                {data.soundcloudAnalytics.top_tracks && (
+                  <div>
+                    <h4 className="font-medium mb-3">Top Performing Tracks</h4>
+                    <div className="space-y-3">
+                      {data.soundcloudAnalytics.top_tracks.map((track, i) => (
+                        <div key={track.title} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-orange-200 rounded flex items-center justify-center">
+                              <span className="text-sm font-bold text-orange-600">#{i + 1}</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium">{track.title}</h5>
+                              <p className="text-sm text-muted-foreground">
+                                {track.engagement_rate}% engagement rate
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">{track.plays.toLocaleString()} plays</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* SoundCloud Tracks List */}
+                {data.soundcloudTracks && data.soundcloudTracks.length > 0 && (
+                  <div>
+                    <h4 className="font-medium mb-3">Your SoundCloud Tracks</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {data.soundcloudTracks.slice(0, 4).map((track, i) => (
+                        <div key={track.id} className="p-4 bg-white rounded-lg border">
+                          <div className="flex items-start gap-3">
+                            <div className="w-12 h-12 bg-orange-100 rounded overflow-hidden">
+                              {track.artwork_url && (
+                                <img 
+                                  src={track.artwork_url} 
+                                  alt={track.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h5 className="font-medium truncate">{track.title}</h5>
+                              <p className="text-xs text-muted-foreground">{track.genre}</p>
+                              <div className="flex gap-3 mt-2 text-xs">
+                                <span>🎵 {track.playback_count?.toLocaleString()}</span>
+                                <span>❤️ {track.likes_count?.toLocaleString()}</span>
+                                <span>🔄 {track.reposts_count?.toLocaleString()}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Profile Link */}
+                {data.soundcloudProfile && (
+                  <div className="mt-4 text-center">
+                    <Button variant="outline" size="sm">
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      View on SoundCloud
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">Connect Your SoundCloud Account</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Get detailed analytics from your SoundCloud tracks and engagement data
+                </p>
+                <Button>
+                  <Music className="h-4 w-4 mr-2" />
+                  Connect SoundCloud
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
