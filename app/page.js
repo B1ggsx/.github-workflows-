@@ -62,8 +62,7 @@ import {
   Lock,
   ShoppingCart,
   ExternalLink,
-  TrendingUp,
-  AlertCircle
+  TrendingUp
 } from 'lucide-react';
 import {
   Chart as ChartJS,
