@@ -211,7 +211,9 @@ export default function StreetsOSApp() {
         kpisRolling28,
         units28d,
         unitsByRelease,
-        riaaCertifications
+        riaaCertifications,
+        subscriptionPlans,
+        oneTimeProducts
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
