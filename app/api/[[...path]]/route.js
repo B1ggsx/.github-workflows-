@@ -5886,42 +5886,53 @@ alter table public.ig_media_cache disable row level security;`.trim();
         {
           // Luminate (ex-SoundScan) registration and Billboard eligibility tracking
           const luminateStatus = {
-            account_status: 'registered',
+            is_demo_data: true,
+            demo_disclaimer: 'This is demonstration data. Real Luminate integration requires business partnership and API access.',
+            account_status: 'demo_mode',
+            real_integration_available: false,
             upc_registrations: [
               {
                 upc: '194398718312',
                 title: 'Fire Track',
-                status: 'registered',
+                status: 'demo',
                 territories: ['US', 'CA', 'UK', 'AU'],
                 registration_date: '2024-08-15',
-                billboard_eligible: true,
-                pricing_submitted: true
+                billboard_eligible: false,
+                pricing_submitted: false,
+                is_demo: true
               },
               {
                 upc: '194398718399',
                 title: 'Acoustic Sessions EP',
-                status: 'pending_validation',
+                status: 'demo',
                 territories: ['US', 'CA'],
                 registration_date: '2024-09-20',
                 billboard_eligible: false,
-                pricing_submitted: false
+                pricing_submitted: false,
+                is_demo: true
               }
             ],
             registration_checklist: {
-              account_verified: true,
-              distribution_agreement: true,
-              territory_selection: true,
+              account_verified: false,
+              distribution_agreement: false,
+              territory_selection: false,
               pricing_structure: false,
-              metadata_complete: true,
+              metadata_complete: false,
               isrc_validation: false
             },
             billboard_eligibility: {
-              total_registered_releases: 1,
-              total_eligible_releases: 1,
+              total_registered_releases: 0,
+              total_eligible_releases: 0,
               next_chart_date: '2024-10-19',
-              estimated_chart_position: 'Tracking for Hot 100'
+              estimated_chart_position: 'Not tracking - Demo mode',
+              is_demo: true
             },
-            packet_generation_ready: true
+            packet_generation_ready: false,
+            integration_info: {
+              message: 'Connect your distributor or streaming platforms to track real RIAA units',
+              required_connections: ['Spotify', 'Apple Music', 'Distributor'],
+              learn_more_url: '/setup'
+            }
           };
 
           return NextResponse.json(luminateStatus);
