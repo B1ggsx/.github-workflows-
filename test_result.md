@@ -399,6 +399,18 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ ALL FIXES VERIFIED WORKING: 1) Dashboard Guide: Defaults to visible (true), toggle buttons work correctly (Hide ↔ Show), content shows/hides properly, localStorage persistence with key 'gpwm_dashboard_guide' working. 2) Setup Guide: Found in Account & Integration Management section, toggle buttons work (Hide Guide ↔ Show Guide), localStorage persistence with key 'gpwm_setup_guide' working. 3) Persistence: Both guides maintain state across page refreshes. 4) Independent Controls: Each guide works independently. All requested functionality is now working correctly!"
+
+  - task: "Bandcamp Analytics Integration on AI Insights Page"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented Bandcamp Analytics section on AI Insights page with sales revenue, fan funding, merchandise metrics, geographic breakdown, top markets, best selling items, fan support details, fulfillment metrics, recent sales, fan funding messages, and 'View on Bandcamp' button. Uses cyan/teal color scheme matching Bandcamp branding. Backend endpoints confirmed working via curl testing."
 metadata:
   created_by: "testing_agent"
   version: "1.0"
