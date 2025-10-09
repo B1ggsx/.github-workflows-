@@ -3122,6 +3122,241 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json({ sql });
         }
 
+      // Stream Analytics Endpoints
+      case 'analytics/streams':
+      case 'analytics/streams/daily':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `stream_daily?date=gte.${startDate}&order=date.desc&limit=1000`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              // Demo fallback data
+              const demoData = generateDemoStreamData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoStreamData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      case 'analytics/streams/summary':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `stream_daily?date=gte.${startDate}&select=*,platforms(name)`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              // Aggregate data by platform
+              const summary = aggregateStreamData(data);
+              return NextResponse.json(summary);
+            } else {
+              const demoSummary = generateDemoStreamSummary();
+              return NextResponse.json(demoSummary);
+            }
+          } catch (error) {
+            const demoSummary = generateDemoStreamSummary();
+            return NextResponse.json(demoSummary);
+          }
+        }
+
+      // Sales Analytics Endpoints
+      case 'analytics/sales':
+      case 'analytics/sales/daily':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `sales_daily?date=gte.${startDate}&order=date.desc&limit=1000`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoSalesData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoSalesData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      case 'analytics/sales/summary':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `sales_daily?date=gte.${startDate}&select=*,platforms(name)`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              const summary = aggregateSalesData(data);
+              return NextResponse.json(summary);
+            } else {
+              const demoSummary = generateDemoSalesSummary();
+              return NextResponse.json(demoSummary);
+            }
+          } catch (error) {
+            const demoSummary = generateDemoSalesSummary();
+            return NextResponse.json(demoSummary);
+          }
+        }
+
+      // Ad Spend Analytics Endpoints
+      case 'analytics/adspend':
+      case 'analytics/adspend/daily':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `ad_spend_daily?date=gte.${startDate}&order=date.desc&limit=1000`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoAdSpendData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoAdSpendData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      case 'analytics/adspend/summary':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `ad_spend_daily?date=gte.${startDate}`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              const summary = aggregateAdSpendData(data);
+              return NextResponse.json(summary);
+            } else {
+              const demoSummary = generateDemoAdSpendSummary();
+              return NextResponse.json(demoSummary);
+            }
+          } catch (error) {
+            const demoSummary = generateDemoAdSpendSummary();
+            return NextResponse.json(demoSummary);
+          }
+        }
+
+      // Smart Links Endpoints
+      case 'analytics/smartlinks':
+        {
+          try {
+            const response = await callSupabase('smartlinks?select=*,smartlink_clicks(*)&order=created_at.desc');
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoSmartLinksData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoSmartLinksData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      case 'analytics/smartlinks/clicks':
+        {
+          try {
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const startDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            const response = await callSupabase(
+              `smartlink_clicks?ts=gte.${startDate}&order=ts.desc&limit=5000`
+            );
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoClicksData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoClicksData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      // Chart Performance Endpoints
+      case 'analytics/charts':
+        {
+          try {
+            const response = await callSupabase('chart_metrics?order=created_at.desc');
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoChartData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoChartData();
+            return NextResponse.json(demoData);
+          }
+        }
+
+      // Platform Management Endpoints
+      case 'analytics/platforms':
+        {
+          try {
+            const response = await callSupabase('platforms?order=name');
+            
+            if (response.ok) {
+              const data = await response.json();
+              return NextResponse.json(data);
+            } else {
+              const demoData = generateDemoPlatformsData();
+              return NextResponse.json(demoData);
+            }
+          } catch (error) {
+            const demoData = generateDemoPlatformsData();
+            return NextResponse.json(demoData);
+          }
+        }
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
