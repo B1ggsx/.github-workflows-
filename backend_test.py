@@ -985,6 +985,7 @@ class BackendTester:
         
         # Run all test suites
         self.test_core_endpoints()
+        self.test_music_analytics_enhancement_endpoints()  # NEW: Test the newly implemented analytics endpoints
         self.test_ai_endpoints()
         self.test_fan_engagement_endpoints()
         self.test_revenue_calculator()
