@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 """
-Comprehensive Backend Testing for "Go Platinum With Me" Application
-Tests all API endpoints, integrations, and data flows for stability and reliability.
+Music Management Endpoints Verification Test
+Testing the fixed endpoints after duplicate case statement resolution
 """
 
 import requests
 import json
 import time
-import uuid
-import threading
-import queue
 from datetime import datetime
-from typing import Dict, List, Any, Optional
 
 # Configuration
 BASE_URL = "https://music-analytics-2.preview.emergentagent.com/api"
-TIMEOUT = 30
-MAX_RETRIES = 3
+
+# Test endpoints as requested
+ENDPOINTS_TO_TEST = [
+    "music-management/releases",
+    "music-management/pitches", 
+    "analytics/riaa-certifications",
+    "analytics/kpis-rolling-28",
+    "system/notes-documents"
+]
 
 class BackendTester:
     def __init__(self):
