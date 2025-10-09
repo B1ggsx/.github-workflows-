@@ -4042,6 +4042,138 @@ export default function StreetsOSApp() {
           </Card>
         </div>
 
+        {/* Spotify Analytics Integration */}
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-green-600" />
+              Spotify Analytics
+            </CardTitle>
+            <CardDescription>Your Spotify streaming data and audience insights</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.spotifyAnalytics ? (
+              <div className="space-y-6">
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-green-600">
+                      {data.spotifyAnalytics.monthly_listeners?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Monthly Listeners</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-emerald-600">
+                      {data.spotifyAnalytics.total_streams?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Streams</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-blue-600">
+                      +{data.spotifyAnalytics.streaming_growth?.last_28_days}%
+                    </div>
+                    <p className="text-sm text-muted-foreground">28d Growth</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {data.spotifyAnalytics.top_countries?.length}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Countries</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Top Countries */}
+                  <div>
+                    <h4 className="font-medium mb-3">Top Countries</h4>
+                    <div className="space-y-2">
+                      {data.spotifyAnalytics.top_countries?.map((country, i) => (
+                        <div key={country.country} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <span className="font-medium">{country.country}</span>
+                          <span className="text-green-600">{country.listeners.toLocaleString()} listeners</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Age Demographics */}
+                  <div>
+                    <h4 className="font-medium mb-3">Audience Age Groups</h4>
+                    <div className="space-y-2">
+                      {data.spotifyAnalytics.audience_age && Object.entries(data.spotifyAnalytics.audience_age).map(([age, percentage]) => (
+                        <div key={age} className="flex items-center justify-between">
+                          <span>{age} years</span>
+                          <div className="flex items-center gap-2 w-24">
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div 
+                                className="bg-green-500 h-2 rounded-full" 
+                                style={{ width: `${percentage}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-sm font-medium">{percentage}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top Tracks */}
+                {data.spotifyTopTracks?.items && (
+                  <div>
+                    <h4 className="font-medium mb-3">Your Top Tracks on Spotify</h4>
+                    <div className="space-y-3">
+                      {data.spotifyTopTracks.items.slice(0, 3).map((track, i) => (
+                        <div key={track.id} className="flex items-center gap-4 p-3 bg-white rounded border">
+                          <div className="w-12 h-12 bg-gray-200 rounded overflow-hidden">
+                            {track.album?.images?.[0] && (
+                              <img 
+                                src={track.album.images[0].url} 
+                                alt={track.name}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </div>
+                          <div className="flex-1">
+                            <h5 className="font-medium">{track.name}</h5>
+                            <p className="text-sm text-muted-foreground">
+                              {track.artists?.map(a => a.name).join(', ')}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">Popularity: {track.popularity}/100</div>
+                            <div className="text-xs text-muted-foreground">
+                              {Math.floor(track.duration_ms / 60000)}:{((track.duration_ms % 60000) / 1000).toFixed(0).padStart(2, '0')}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 text-center">
+                      <Button variant="outline" size="sm">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View on Spotify
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">Connect Your Spotify Account</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Get detailed streaming analytics and insights from Spotify
+                </p>
+                <Button>
+                  <Music className="h-4 w-4 mr-2" />
+                  Connect Spotify
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
