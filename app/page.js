@@ -6290,6 +6290,7 @@ export default function StreetsOSApp() {
             </CardContent>
           </Card>
         )}
+        </div>
           </TabsContent>
 
           {/* Creator Outreach Tab */}
