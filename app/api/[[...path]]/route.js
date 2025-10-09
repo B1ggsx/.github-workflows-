@@ -4012,6 +4012,144 @@ alter table public.ig_media_cache disable row level security;`.trim();
           }
         }
 
+      // Payment & Subscription Endpoints
+      case 'payments/subscription-plans':
+        {
+          const subscriptionPlans = [
+            {
+              id: 'basic',
+              name: 'Basic Plan',
+              price: 999, // $9.99 in cents
+              currency: 'usd',
+              interval: 'month',
+              features: [
+                'Basic analytics dashboard',
+                'Up to 5 track uploads',
+                'Email support',
+                'Basic chart tracking'
+              ],
+              stripe_price_id: 'price_demo_basic_monthly',
+              popular: false
+            },
+            {
+              id: 'pro',
+              name: 'Pro Plan', 
+              price: 2999, // $29.99 in cents
+              currency: 'usd',
+              interval: 'month',
+              features: [
+                'Advanced analytics & insights',
+                'Unlimited track uploads',
+                'Priority support',
+                'Advanced chart tracking',
+                'Smart links management',
+                'Tour management tools',
+                'Label relationship tracking'
+              ],
+              stripe_price_id: 'price_demo_pro_monthly',
+              popular: true
+            },
+            {
+              id: 'platinum',
+              name: 'Platinum Plan',
+              price: 9999, // $99.99 in cents
+              currency: 'usd', 
+              interval: 'month',
+              features: [
+                'Everything in Pro',
+                'AI-powered music insights',
+                'Advanced automation tools',
+                'Custom branding',
+                'API access',
+                'Dedicated account manager',
+                'White-label solutions'
+              ],
+              stripe_price_id: 'price_demo_platinum_monthly',
+              popular: false
+            }
+          ];
+          return NextResponse.json(subscriptionPlans);
+        }
+
+      case 'payments/one-time-products':
+        {
+          const oneTimeProducts = [
+            {
+              id: 'expert_setup',
+              name: 'Expert Setup Service',
+              price: 29900, // $299 in cents
+              currency: 'usd',
+              description: 'Professional setup of your music analytics platform with personalized onboarding',
+              features: [
+                'Complete platform setup',
+                'Data integration assistance', 
+                'Custom analytics configuration',
+                'Training session included',
+                '30-day follow-up support'
+              ],
+              stripe_price_id: 'price_demo_expert_setup'
+            },
+            {
+              id: 'track_mastering',
+              name: 'Professional Track Mastering',
+              price: 4999, // $49.99 in cents
+              currency: 'usd',
+              description: 'Professional mastering service for your tracks',
+              features: [
+                'Professional audio mastering',
+                '24-hour turnaround',
+                'Unlimited revisions',
+                'Multiple format delivery',
+                'Industry-standard quality'
+              ],
+              stripe_price_id: 'price_demo_track_mastering'
+            },
+            {
+              id: 'promotion_package',
+              name: 'Music Promotion Package',
+              price: 9999, // $99.99 in cents
+              currency: 'usd',
+              description: '30-day music promotion campaign across multiple platforms',
+              features: [
+                'Social media promotion',
+                'Playlist submission campaign',
+                'Press release distribution',
+                'Analytics & reporting',
+                'Performance tracking'
+              ],
+              stripe_price_id: 'price_demo_promotion_package'
+            }
+          ];
+          return NextResponse.json(oneTimeProducts);
+        }
+
+      case 'payments/checkout/session/status':
+        {
+          const { session_id } = request.url.split('?')[1]?.split('=')[1] || '';
+          
+          if (!session_id) {
+            return NextResponse.json({ error: 'Session ID required' }, { status: 400 });
+          }
+
+          // Demo response for payment status - in real implementation, query Stripe API
+          const demoStatus = {
+            session_id,
+            status: 'complete',
+            payment_status: 'paid', 
+            amount_total: 2999,
+            currency: 'usd',
+            customer_email: 'customer@example.com',
+            metadata: {
+              plan_type: 'pro_monthly',
+              source: 'subscription_page'
+            },
+            created: Math.floor(Date.now() / 1000),
+            expires_at: Math.floor(Date.now() / 1000) + 86400 // 24 hours from now
+          };
+
+          return NextResponse.json(demoStatus);
+        }
+
       case 'system/send-queue':
         {
           try {
