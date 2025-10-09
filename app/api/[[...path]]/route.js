@@ -4467,6 +4467,81 @@ export async function POST(request, { params }) {
 
       // Music management endpoints removed - moved to GET handler
 
+      // Stripe Payment Endpoints
+      case 'payments/checkout/session':
+        {
+          try {
+            const { 
+              stripe_price_id, 
+              quantity = 1,
+              success_url,
+              cancel_url,
+              metadata = {}
+            } = body;
+
+            if (!stripe_price_id || !success_url || !cancel_url) {
+              return NextResponse.json({ 
+                error: 'Missing required fields: stripe_price_id, success_url, cancel_url' 
+              }, { status: 400 });
+            }
+
+            // Demo implementation - in production, use actual Stripe API
+            const sessionId = `cs_demo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+            const checkoutUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/demo-checkout?session_id=${sessionId}&price_id=${stripe_price_id}`;
+
+            // Store demo transaction
+            const transactionData = {
+              session_id: sessionId,
+              price_id: stripe_price_id,
+              quantity,
+              success_url,
+              cancel_url,
+              metadata,
+              status: 'pending',
+              created_at: new Date().toISOString()
+            };
+
+            // In production, store this in your database
+            console.log('Demo transaction created:', transactionData);
+
+            return NextResponse.json({ 
+              url: checkoutUrl,
+              session_id: sessionId
+            });
+          } catch (error) {
+            console.error('Checkout session creation error:', error);
+            return NextResponse.json({ 
+              error: 'Failed to create checkout session' 
+            }, { status: 500 });
+          }
+        }
+
+      case 'payments/webhook/stripe':
+        {
+          try {
+            // Demo webhook handler - in production, verify Stripe signature
+            console.log('Received Stripe webhook:', body);
+            
+            // Handle different event types
+            if (body.type === 'checkout.session.completed') {
+              const session = body.data.object;
+              console.log('Payment successful for session:', session.id);
+              
+              // In production:
+              // 1. Update transaction status in database
+              // 2. Activate user subscription/purchase
+              // 3. Send confirmation email
+            }
+
+            return NextResponse.json({ received: true });
+          } catch (error) {
+            console.error('Webhook processing error:', error);
+            return NextResponse.json({ 
+              error: 'Webhook processing failed' 
+            }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
