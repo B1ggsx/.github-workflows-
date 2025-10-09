@@ -4021,8 +4021,8 @@ export default function StreetsOSApp() {
   };
 
   const AIInsightsPage = () => (
-    <div>
-      <h1>AI Insights Page</h1>
+    <div className="space-y-6">
+      {/* AI Performance Predictor */}
       <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
