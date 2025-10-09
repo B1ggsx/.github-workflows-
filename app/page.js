@@ -285,7 +285,13 @@ export default function StreetsOSApp() {
         apiCall('analytics/realtime'),
         apiCall('analytics/forecasting'),
         apiCall('analytics/cross-platform'),
-        apiCall('analytics/alerts')
+        apiCall('analytics/alerts'),
+        apiCall('riaa/units-calculator'),
+        apiCall('luminate/registration-status'),
+        apiCall('riaa/export-pack'),
+        apiCall('analytics/action-recommendations'),
+        apiCall('analytics/cost-efficiency'),
+        apiCall('creator-outreach/pipeline')
       ]);
       
       setData(prev => ({
