@@ -288,7 +288,10 @@ export default function StreetsOSApp() {
         spotifyAnalytics,
         automationWorkflows,
         notifications,
-        predictiveAnalytics
+        predictiveAnalytics,
+        appleMusicProfile,
+        appleMusicCharts,
+        appleMusicAnalytics
       }));
 
       // Check for missing data and show warnings
