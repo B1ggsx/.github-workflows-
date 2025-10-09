@@ -6428,9 +6428,9 @@ In short: this is where you plug things in, tell the app who you are, choose you
                               className="w-full" 
                               variant="outline"
                               onClick={() => handleOneTimePurchase(product)}
-                              disabled={loadingState.purchase}
+                              disabled={loading.purchase}
                             >
-                              {loadingState.purchase ? 'Processing...' : 'Buy Now'}
+                              {loading.purchase ? 'Processing...' : 'Buy Now'}
                             </Button>
                           </div>
                         ))}
