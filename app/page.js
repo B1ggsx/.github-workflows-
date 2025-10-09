@@ -5252,7 +5252,7 @@ export default function StreetsOSApp() {
           details: error.message
         });
       } finally {
-        setLoadingState(prev => ({ ...prev, purchase: false }));
+        setLoadingState('purchase', false);
       }
     };
 
