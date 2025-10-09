@@ -347,7 +347,13 @@ export default function StreetsOSApp() {
         realtimeAnalytics,
         forecastingData,
         crossPlatformData,
-        alertsData
+        alertsData,
+        riaaUnitsData,
+        luminateStatus,
+        riaaExportPack,
+        actionRecommendations,
+        costEfficiency,
+        creatorPipeline
       }));
 
       // Check for missing data and show warnings
