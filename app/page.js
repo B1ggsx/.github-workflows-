@@ -189,17 +189,39 @@ export default function StreetsOSApp() {
 
   const loadDashboardData = async () => {
     try {
-      const [todayMetrics, totals, tracks] = await Promise.all([
+      const [
+        todayMetrics, 
+        totals, 
+        tracks, 
+        streamingSummary,
+        salesSummary,
+        adSpendSummary,
+        smartLinksData,
+        chartsData,
+        platformsData
+      ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
-        apiCall('tracks')
+        apiCall('tracks'),
+        apiCall('analytics/streams/summary'),
+        apiCall('analytics/sales/summary'),
+        apiCall('analytics/adspend/summary'),
+        apiCall('analytics/smartlinks'),
+        apiCall('analytics/charts'),
+        apiCall('analytics/platforms')
       ]);
       
       setData(prev => ({
         ...prev,
         todayMetrics,
         totals,
-        tracks
+        tracks,
+        streamingSummary,
+        salesSummary,
+        adSpendSummary,
+        smartLinksData,
+        chartsData,
+        platformsData
       }));
 
       // Check for missing data and show warnings
