@@ -5880,7 +5880,11 @@ alter table public.ig_media_cache disable row level security;`.trim();
                 platinum: 1000000,
                 multi_platinum: "1,000,000+ units per level"
               }
-            }
+            },
+            is_demo_data: true,
+            disclaimer: 'Units calculated using industry-standard RIAA formulas. Connect your streaming platforms and distributor for accurate, real-time tracking.',
+            data_accuracy: 'Estimated',
+            improve_accuracy_tip: 'Connect Spotify, Apple Music, or your distributor to see your real certification progress'
           };
 
           return NextResponse.json({ releases, summary });
