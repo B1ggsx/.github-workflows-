@@ -5036,6 +5036,230 @@ export default function StreetsOSApp() {
           </CardContent>
         </Card>
 
+        {/* Revenue Forecasting & Advanced Analytics */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Revenue Forecasting */}
+          <Card className="border-indigo-200 bg-gradient-to-r from-indigo-50 to-purple-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <TrendingUp className="h-6 w-6 text-indigo-600" />
+                Revenue Forecasting
+              </CardTitle>
+              <CardDescription>AI-powered revenue predictions and growth projections</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.forecastingData ? (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-xl font-bold text-indigo-600">
+                        ${data.forecastingData.revenue_forecast?.next_30_days?.projected_revenue}
+                      </div>
+                      <p className="text-sm text-muted-foreground">30 Days</p>
+                      <div className="text-xs text-green-600 mt-1">
+                        {data.forecastingData.revenue_forecast?.next_30_days?.growth_rate}
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-xl font-bold text-purple-600">
+                        ${data.forecastingData.revenue_forecast?.next_90_days?.projected_revenue}
+                      </div>
+                      <p className="text-sm text-muted-foreground">90 Days</p>
+                      <div className="text-xs text-green-600 mt-1">
+                        {data.forecastingData.revenue_forecast?.next_90_days?.growth_rate}
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-xl font-bold text-blue-600">
+                        ${data.forecastingData.revenue_forecast?.next_year?.projected_revenue}
+                      </div>
+                      <p className="text-sm text-muted-foreground">1 Year</p>
+                      <div className="text-xs text-green-600 mt-1">
+                        {data.forecastingData.revenue_forecast?.next_year?.growth_rate}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4 bg-white rounded-lg border">
+                    <h4 className="font-medium mb-3">Growth Factors</h4>
+                    <div className="space-y-2">
+                      {data.forecastingData.growth_factors && Object.entries(data.forecastingData.growth_factors).map(([factor, data]) => (
+                        <div key={factor} className="flex justify-between items-center">
+                          <span className="text-sm capitalize">{factor.replace('_', ' ')}</span>
+                          <div className="flex items-center gap-2">
+                            <Badge className={`text-xs ${data.confidence === 'High' ? 'bg-green-500' : data.confidence === 'Medium' ? 'bg-yellow-500' : 'bg-gray-500'}`}>
+                              {data.confidence}
+                            </Badge>
+                            <span className="text-sm font-medium text-green-600">{data.impact}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <TrendingUp className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                  <p className="text-sm text-muted-foreground">Revenue forecasting data loading...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Cross-Platform Performance */}
+          <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="h-6 w-6 text-orange-600" />
+                Cross-Platform Analysis
+              </CardTitle>
+              <CardDescription>Compare performance across all streaming platforms</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.crossPlatformData ? (
+                <div className="space-y-4">
+                  <div className="space-y-3">
+                    {data.crossPlatformData.platform_comparison?.slice(0, 4).map((platform, i) => (
+                      <div key={platform.platform} className="p-3 bg-white rounded border">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="font-medium">{platform.platform}</span>
+                          <Badge variant="outline" className="text-green-600">
+                            {platform.growth_rate}
+                          </Badge>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 text-xs">
+                          <div>
+                            <div className="font-medium">{platform.monthly_streams?.toLocaleString()}</div>
+                            <div className="text-muted-foreground">Streams</div>
+                          </div>
+                          <div>
+                            <div className="font-medium">${platform.revenue}</div>
+                            <div className="text-muted-foreground">Revenue</div>
+                          </div>
+                          <div>
+                            <div className="font-medium">{platform.engagement_score}</div>
+                            <div className="text-muted-foreground">Score</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded border">
+                    <h4 className="font-medium mb-2">Performance Insights</h4>
+                    {data.crossPlatformData.performance_insights?.best_performing_platform && (
+                      <div className="text-xs space-y-1">
+                        <div>
+                          <strong>Best ROI:</strong> {data.crossPlatformData.performance_insights.best_performing_platform.name} 
+                          ({data.crossPlatformData.performance_insights.best_performing_platform.value})
+                        </div>
+                        <div>
+                          <strong>Fastest Growth:</strong> {data.crossPlatformData.performance_insights.fastest_growing_platform.name}
+                          ({data.crossPlatformData.performance_insights.fastest_growing_platform.value})
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <BarChart3 className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                  <p className="text-sm text-muted-foreground">Cross-platform analysis loading...</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Automated Alerts & Reporting */}
+        <Card className="border-red-200 bg-gradient-to-r from-red-50 to-pink-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <AlertCircle className="h-6 w-6 text-red-600" />
+              Smart Alerts & Reporting
+            </CardTitle>
+            <CardDescription>Automated performance monitoring and intelligent notifications</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.alertsData ? (
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-medium mb-3">Active Alerts</h4>
+                  <div className="space-y-3">
+                    {data.alertsData.active_alerts?.map((alert, i) => (
+                      <div key={alert.id} className={`p-4 rounded border ${
+                        alert.priority === 'high' ? 'border-red-200 bg-red-50' :
+                        alert.priority === 'medium' ? 'border-yellow-200 bg-yellow-50' :
+                        'border-blue-200 bg-blue-50'
+                      }`}>
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <h5 className="font-medium text-sm">{alert.title}</h5>
+                            <p className="text-xs text-muted-foreground">{alert.platform}</p>
+                          </div>
+                          <Badge className={`text-xs ${
+                            alert.priority === 'high' ? 'bg-red-500' :
+                            alert.priority === 'medium' ? 'bg-yellow-500' :
+                            'bg-blue-500'
+                          }`}>
+                            {alert.priority}
+                          </Badge>
+                        </div>
+                        <p className="text-sm">{alert.message}</p>
+                        {alert.celebration && (
+                          <div className="mt-2 text-sm text-green-600 font-medium">🎉 Celebration worthy!</div>
+                        )}
+                        {alert.suggested_actions && alert.suggested_actions.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs font-medium mb-1">Suggested Actions:</p>
+                            <ul className="text-xs space-y-1">
+                              {alert.suggested_actions.slice(0, 2).map((action, j) => (
+                                <li key={j} className="flex items-start gap-1">
+                                  <span className="text-primary">•</span>
+                                  {action}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-3 bg-white rounded border text-center">
+                    <div className="text-lg font-bold text-green-600">Daily</div>
+                    <p className="text-xs text-muted-foreground">Summary Reports</p>
+                    <div className="text-xs text-green-600 mt-1">
+                      {data.alertsData.report_schedule?.daily_summary?.enabled ? 'Enabled' : 'Disabled'}
+                    </div>
+                  </div>
+                  <div className="p-3 bg-white rounded border text-center">
+                    <div className="text-lg font-bold text-blue-600">Weekly</div>
+                    <p className="text-xs text-muted-foreground">Insights Report</p>
+                    <div className="text-xs text-blue-600 mt-1">
+                      {data.alertsData.report_schedule?.weekly_insights?.enabled ? 'Enabled' : 'Disabled'}
+                    </div>
+                  </div>
+                  <div className="p-3 bg-white rounded border text-center">
+                    <div className="text-lg font-bold text-purple-600">Monthly</div>
+                    <p className="text-xs text-muted-foreground">Deep Dive</p>
+                    <div className="text-xs text-purple-600 mt-1">
+                      {data.alertsData.report_schedule?.monthly_deep_dive?.enabled ? 'Enabled' : 'Disabled'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <p className="text-sm text-muted-foreground">Smart alerts system loading...</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
