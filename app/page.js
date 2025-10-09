@@ -6295,7 +6295,8 @@ export default function StreetsOSApp() {
         )}
       </div>
     );
-  };
+  */ 
+  // END OF COMMENTED OUT ORPHANED JSX - MALFORMED TRACKSPAGE REMOVED
 
   const TracksPage = () => {
     const [activeTracksTab, setActiveTracksTab] = useState('releases');
