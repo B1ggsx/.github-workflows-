@@ -801,11 +801,16 @@ export default function StreetsOSApp() {
                     )}
                   </div>
 
-                  {/* Validation Status */}
+                  {/* Data Source & Validation Status */}
+                  {release.is_demo_data && (
+                    <div className="text-xs text-center text-muted-foreground bg-yellow-50 rounded p-2 border border-yellow-200">
+                      ℹ️ {release.data_source}
+                    </div>
+                  )}
                   <div className="flex justify-center gap-2">
-                    <div className={`w-2 h-2 rounded-full ${release.luminate_registered ? 'bg-green-500' : 'bg-red-500'}`} title="Luminate Registered"></div>
-                    <div className={`w-2 h-2 rounded-full ${release.isrc_validated ? 'bg-green-500' : 'bg-red-500'}`} title="ISRC Validated"></div>
-                    <div className={`w-2 h-2 rounded-full ${release.upc_validated ? 'bg-green-500' : 'bg-red-500'}`} title="UPC Validated"></div>
+                    <div className={`w-2 h-2 rounded-full ${release.luminate_registered ? 'bg-green-500' : 'bg-gray-300'}`} title={release.luminate_registered ? "Luminate Registered" : "Not Registered - Demo Mode"}></div>
+                    <div className={`w-2 h-2 rounded-full ${release.isrc_validated ? 'bg-green-500' : 'bg-gray-300'}`} title={release.isrc_validated ? "ISRC Validated" : "Validation Pending"}></div>
+                    <div className={`w-2 h-2 rounded-full ${release.upc_validated ? 'bg-green-500' : 'bg-gray-300'}`} title={release.upc_validated ? "UPC Validated" : "Validation Pending"}></div>
                   </div>
                 </div>
               </div>
