@@ -3073,6 +3073,105 @@ export default function StreetsOSApp() {
           )}
         </CardContent>
       </Card>
+
+      {/* Chart Performance Analytics */}
+      <Card className="border-yellow-200 bg-gradient-to-r from-yellow-50 to-orange-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Trophy className="h-6 w-6 text-yellow-600" />
+            Chart Performance & Rankings
+          </CardTitle>
+          <CardDescription>Track your position on music charts and streaming platforms</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {data.chartsData && data.chartsData.length > 0 ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <h4 className="font-medium mb-4">Current Chart Positions</h4>
+                <div className="space-y-3">
+                  {data.chartsData.map((chart, i) => (
+                    <div key={i} className="flex items-center justify-between p-3 border rounded-lg bg-white">
+                      <div>
+                        <div className="font-medium text-sm">{chart.chart_name}</div>
+                        <div className="text-xs text-muted-foreground">{chart.track_title}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-yellow-600">#{chart.position}</div>
+                        <div className="text-xs text-muted-foreground">
+                          Peak: #{chart.peak_position} • {chart.weeks_on_chart} weeks
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-medium mb-4">Performance Summary</h4>
+                <div className="space-y-3">
+                  <div className="p-3 bg-yellow-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Highest Chart Position</span>
+                      <Badge className="bg-yellow-500">
+                        #{Math.min(...data.chartsData.map(c => c.peak_position))}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Best performance on {data.chartsData.find(c => c.peak_position === Math.min(...data.chartsData.map(ch => ch.peak_position)))?.chart_name}
+                    </p>
+                  </div>
+                  
+                  <div className="p-3 bg-orange-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Total Chart Weeks</span>
+                      <Badge variant="outline">
+                        {data.chartsData.reduce((sum, c) => sum + c.weeks_on_chart, 0)} weeks
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Across {data.chartsData.length} charts
+                    </p>
+                  </div>
+                  
+                  <div className="p-3 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Chart Momentum</span>
+                      <Badge className="bg-green-500">
+                        {data.chartsData.filter(c => c.position <= c.peak_position * 1.1).length > data.chartsData.length / 2 ? 'Rising' : 'Stable'}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Current trajectory analysis
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 className="font-medium mb-2">No Chart Data Yet</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Keep growing your audience! Chart positions will appear here when your tracks start making waves.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                <div className="p-3 bg-muted rounded-lg">
+                  <div className="font-medium text-sm">Streaming Growth</div>
+                  <div className="text-xs text-muted-foreground">Focus on consistent releases</div>
+                </div>
+                <div className="p-3 bg-muted rounded-lg">
+                  <div className="font-medium text-sm">Playlist Placement</div>
+                  <div className="text-xs text-muted-foreground">Target editorial playlists</div>
+                </div>
+                <div className="p-3 bg-muted rounded-lg">
+                  <div className="font-medium text-sm">Social Media</div>
+                  <div className="text-xs text-muted-foreground">Build organic following</div>
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 
