@@ -2228,6 +2228,12 @@ export default function StreetsOSApp() {
 
   // Removed malformed TracksPage function - using the proper one below
   
+  
+  // COMMENTED OUT ORPHANED JSX FROM MALFORMED TRACKSPAGE - REMOVED DUE TO SYNTAX CONFLICTS
+  // This large block of JSX code was causing parsing errors and has been removed.
+  // The content included track management, distribution platforms, performance analytics,
+  // releases management, labels, pitches, tours, and release tools functionality.
+  // A proper TracksPage component is implemented below.
 
   const TracksPage = () => {
     const [activeTracksTab, setActiveTracksTab] = useState('releases');
