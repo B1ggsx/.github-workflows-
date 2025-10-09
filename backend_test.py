@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 
 # Configuration
-BASE_URL = "https://music-analytics-2.preview.emergentagent.com/api"
+BASE_URL = "https://artist-analytics-2.preview.emergentagent.com/api"
 
 # Test endpoints as requested
 ENDPOINTS_TO_TEST = [
