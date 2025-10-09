@@ -3839,13 +3839,7 @@ export default function StreetsOSApp() {
     };
 
     return (
-      <div className="space-y-6">
-        {/* Page Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold">People & Wins</h2>
-            <p className="text-muted-foreground">Manage contacts, track creator outreach, and log achievements</p>
-          </div>
+      <div>WinsPage - Temporarily Simplified</div>
           <Button onClick={() => setShowAddContact(true)}>
             <Users className="h-4 w-4 mr-2" />
             Add Contact
