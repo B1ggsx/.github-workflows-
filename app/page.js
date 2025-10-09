@@ -230,7 +230,11 @@ export default function StreetsOSApp() {
         soundcloudAnalytics,
         bandcampSales,
         bandcampFanFunding,
-        bandcampAnalytics
+        bandcampAnalytics,
+        tiktokProfile,
+        tiktokVideos,
+        tiktokAnalytics,
+        tiktokMusicInsights
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
