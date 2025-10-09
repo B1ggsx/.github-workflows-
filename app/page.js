@@ -4192,6 +4192,133 @@ export default function StreetsOSApp() {
           </CardContent>
         </Card>
 
+        {/* Apple Music Connect Analytics */}
+        <Card className="border-gray-200 bg-gradient-to-r from-gray-50 to-slate-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-gray-600" />
+              Apple Music Connect Analytics
+            </CardTitle>
+            <CardDescription>Your Apple Music streaming data and performance metrics</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.appleMusicAnalytics ? (
+              <div className="space-y-6">
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-gray-600">
+                      {data.appleMusicAnalytics.listeners_monthly?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Monthly Listeners</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-slate-600">
+                      {data.appleMusicAnalytics.streams_total?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Streams</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-blue-600">
+                      +{data.appleMusicAnalytics.growth_metrics?.plays_growth_30d}%
+                    </div>
+                    <p className="text-sm text-muted-foreground">30d Growth</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {data.appleMusicAnalytics.plays_last_30_days?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">30d Plays</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Top Territories */}
+                  <div>
+                    <h4 className="font-medium mb-3">Top Territories</h4>
+                    <div className="space-y-2">
+                      {data.appleMusicAnalytics.top_territories?.map((territory, i) => (
+                        <div key={territory.territory} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <span className="font-medium">{territory.territory}</span>
+                          <span className="text-gray-600">{territory.plays.toLocaleString()} plays</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Age Demographics */}
+                  <div>
+                    <h4 className="font-medium mb-3">Audience Age Groups</h4>
+                    <div className="space-y-2">
+                      {data.appleMusicAnalytics.audience_age_groups && Object.entries(data.appleMusicAnalytics.audience_age_groups).map(([age, percentage]) => (
+                        <div key={age} className="flex items-center justify-between">
+                          <span>{age} years</span>
+                          <div className="flex items-center gap-2 w-24">
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div 
+                                className="bg-gray-500 h-2 rounded-full" 
+                                style={{ width: `${percentage}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-sm font-medium">{percentage}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top Albums Performance */}
+                {data.appleMusicAnalytics.top_albums && (
+                  <div>
+                    <h4 className="font-medium mb-3">Top Performing Albums</h4>
+                    <div className="space-y-3">
+                      {data.appleMusicAnalytics.top_albums.map((album, i) => (
+                        <div key={album.name} className="flex items-center justify-between p-3 bg-white rounded border">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
+                              <span className="text-sm font-bold text-gray-600">#{i + 1}</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium">{album.name}</h5>
+                              <p className="text-sm text-muted-foreground">Album</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">{album.plays.toLocaleString()} plays</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Apple Music Profile Link */}
+                {data.appleMusicProfile?.data?.[0] && (
+                  <div className="mt-4 text-center">
+                    <Button variant="outline" size="sm">
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      View on Apple Music
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">Connect Your Apple Music Account</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Get detailed streaming analytics and insights from Apple Music Connect
+                </p>
+                <Button>
+                  <Music className="h-4 w-4 mr-2" />
+                  Connect Apple Music
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
