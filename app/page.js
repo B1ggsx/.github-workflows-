@@ -6295,8 +6295,10 @@ export default function StreetsOSApp() {
   };
 
   const TracksPage = () => {
-            <div className="space-y-6">
-              {data.creatorPipeline ? (
+    const [activeTracksTab, setActiveTracksTab] = useState('releases');
+    
+    return (
+      <div className="space-y-6">
                 <div className="space-y-6">
                   {/* Pipeline Stats Overview */}
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
