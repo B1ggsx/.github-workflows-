@@ -4676,6 +4676,248 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(demoAnalytics);
         }
 
+      // SoundCloud Integration Endpoints
+      case 'soundcloud/auth/login':
+        {
+          const authUrl = `https://api.soundcloud.com/connect?` +
+            `client_id=${process.env.SOUNDCLOUD_CLIENT_ID}&` +
+            `response_type=code&` +
+            `redirect_uri=${encodeURIComponent(process.env.SOUNDCLOUD_REDIRECT_URI)}&` +
+            `scope=non-expiring&` +
+            `state=soundcloud_auth`;
+
+          return NextResponse.json({ auth_url: authUrl });
+        }
+
+      case 'soundcloud/user/profile':
+        {
+          // Demo user profile - in production, call SoundCloud API with access token
+          const demoProfile = {
+            id: 'demo_soundcloud_123',
+            username: 'demo_artist_sc',
+            full_name: 'Demo Artist',
+            avatar_url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300',
+            followers_count: 2340,
+            followings_count: 456,
+            track_count: 25,
+            playlist_count: 8,
+            likes_count: 890,
+            reposts_count: 234,
+            description: 'Independent artist creating unique sounds and experiences.',
+            country: 'United States',
+            city: 'Los Angeles',
+            permalink_url: 'https://soundcloud.com/demo-artist'
+          };
+
+          return NextResponse.json(demoProfile);
+        }
+
+      case 'soundcloud/user/tracks':
+        {
+          // Demo user tracks - in production, call SoundCloud API
+          const demoTracks = [
+            {
+              id: 'demo_sc_track_1',
+              title: 'Fire Track (SoundCloud Version)',
+              description: 'The original version that started it all',
+              genre: 'Alternative Rock',
+              tag_list: 'indie alternative rock demo',
+              permalink_url: 'https://soundcloud.com/demo-artist/fire-track',
+              artwork_url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300',
+              waveform_url: 'https://waveforms.soundcloud.com/demo.png',
+              created_at: '2024-09-15T10:00:00Z',
+              duration: 185000,
+              playback_count: 5670,
+              likes_count: 234,
+              reposts_count: 45,
+              comment_count: 28,
+              download_count: 156,
+              sharing: 'public',
+              downloadable: true,
+              purchase_url: null
+            },
+            {
+              id: 'demo_sc_track_2',
+              title: 'Acoustic Sessions Vol. 1',
+              description: 'Stripped down acoustic versions of fan favorites',
+              genre: 'Acoustic',
+              tag_list: 'acoustic session indie folk',
+              permalink_url: 'https://soundcloud.com/demo-artist/acoustic-sessions',
+              artwork_url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300',
+              waveform_url: 'https://waveforms.soundcloud.com/demo2.png',
+              created_at: '2024-08-20T14:30:00Z',
+              duration: 280000,
+              playback_count: 3450,
+              likes_count: 189,
+              reposts_count: 32,
+              comment_count: 41,
+              download_count: 89,
+              sharing: 'public',
+              downloadable: false,
+              purchase_url: 'https://bandcamp.com/artist'
+            }
+          ];
+
+          return NextResponse.json(demoTracks);
+        }
+
+      case 'soundcloud/track/comments':
+        {
+          const trackId = request.url.split('track_id=')[1]?.split('&')[0] || '';
+          
+          // Demo track comments - in production, call SoundCloud API
+          const demoComments = [
+            {
+              id: 'comment_1',
+              body: 'This is absolutely incredible! The production quality is amazing 🔥',
+              timestamp: 85000,
+              user: {
+                id: 'user_1',
+                username: 'music_lover_2024',
+                avatar_url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100',
+                permalink_url: 'https://soundcloud.com/music-lover'
+              },
+              created_at: '2024-10-07T16:45:00Z'
+            },
+            {
+              id: 'comment_2',
+              body: 'Can\'t stop listening to this track. When is the full album coming out?',
+              timestamp: 125000,
+              user: {
+                id: 'user_2',
+                username: 'indie_fan',
+                avatar_url: 'https://images.unsplash.com/photo-1494790108755-2616b612e2a3?w=100',
+                permalink_url: 'https://soundcloud.com/indie-fan'
+              },
+              created_at: '2024-10-06T12:20:00Z'
+            }
+          ];
+
+          return NextResponse.json(demoComments);
+        }
+
+      case 'soundcloud/track/reposts':
+        {
+          const trackId = request.url.split('track_id=')[1]?.split('&')[0] || '';
+          
+          // Demo track reposts - in production, call SoundCloud API
+          const demoReposts = [
+            {
+              id: 'repost_1',
+              user: {
+                id: 'reposting_user_1',
+                username: 'dj_underground',
+                full_name: 'DJ Underground',
+                avatar_url: 'https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=100',
+                followers_count: 15600,
+                permalink_url: 'https://soundcloud.com/dj-underground'
+              },
+              created_at: '2024-10-08T09:30:00Z'
+            },
+            {
+              id: 'repost_2',
+              user: {
+                id: 'reposting_user_2',
+                username: 'indie_curator',
+                full_name: 'Indie Music Curator',
+                avatar_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
+                followers_count: 8920,
+                permalink_url: 'https://soundcloud.com/indie-curator'
+              },
+              created_at: '2024-10-07T20:15:00Z'
+            }
+          ];
+
+          return NextResponse.json(demoReposts);
+        }
+
+      case 'soundcloud/analytics':
+        {
+          // Demo SoundCloud analytics - in production, aggregate from SoundCloud API
+          const demoAnalytics = {
+            total_plays: 45230,
+            total_likes: 1890,
+            total_reposts: 345,
+            total_comments: 567,
+            total_downloads: 892,
+            followers_growth: {
+              last_7_days: 45,
+              last_30_days: 189,
+              total: 2340
+            },
+            top_tracks: [
+              { 
+                title: 'Fire Track (SoundCloud Version)', 
+                plays: 5670, 
+                engagement_rate: 8.5 
+              },
+              { 
+                title: 'Acoustic Sessions Vol. 1', 
+                plays: 3450, 
+                engagement_rate: 12.3 
+              }
+            ],
+            audience_locations: [
+              { country: 'United States', plays: 18500 },
+              { country: 'United Kingdom', plays: 7800 },
+              { country: 'Germany', plays: 5400 },
+              { country: 'Canada', plays: 4200 }
+            ],
+            listening_patterns: {
+              peak_hours: ['18:00-20:00', '21:00-23:00'],
+              most_active_day: 'Friday',
+              avg_listen_duration: '68%'
+            },
+            growth_metrics: {
+              plays_growth_7d: 15.4,
+              plays_growth_30d: 28.7,
+              engagement_growth_30d: 12.1
+            }
+          };
+
+          return NextResponse.json(demoAnalytics);
+        }
+
+      case 'soundcloud/track/analytics':
+        {
+          const trackId = request.url.split('track_id=')[1]?.split('&')[0] || '';
+          
+          // Demo individual track analytics
+          const demoTrackAnalytics = {
+            track_id: trackId,
+            plays_total: 5670,
+            plays_last_30_days: 890,
+            likes_total: 234,
+            reposts_total: 45,
+            comments_total: 28,
+            downloads_total: 156,
+            completion_rate: 72.5,
+            skip_rate: 18.3,
+            replay_rate: 24.7,
+            daily_stats: Array.from({ length: 30 }, (_, i) => ({
+              date: new Date(Date.now() - (29 - i) * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+              plays: Math.floor(Math.random() * 50) + 10,
+              likes: Math.floor(Math.random() * 8) + 1,
+              reposts: Math.floor(Math.random() * 3),
+              comments: Math.floor(Math.random() * 5)
+            })),
+            geographic_data: [
+              { country: 'US', plays: 2350 },
+              { country: 'GB', play: 890 },
+              { country: 'DE', plays: 670 },
+              { country: 'CA', plays: 560 }
+            ],
+            referral_sources: [
+              { source: 'Direct', percentage: 35 },
+              { source: 'Social Media', percentage: 28 },
+              { source: 'Playlists', percentage: 22 },
+              { source: 'Other', percentage: 15 }
+            ]
+          };
+
+          return NextResponse.json(demoTrackAnalytics);
+        }
+
       case 'system/send-queue':
         {
           try {
