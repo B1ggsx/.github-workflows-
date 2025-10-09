@@ -303,7 +303,10 @@ export default function StreetsOSApp() {
         appleMusicAnalytics,
         soundcloudProfile,
         soundcloudTracks,
-        soundcloudAnalytics
+        soundcloudAnalytics,
+        bandcampSales: apiCall('bandcamp/sales'),
+        bandcampFanFunding: apiCall('bandcamp/fan-funding'), 
+        bandcampAnalytics: apiCall('bandcamp/analytics')
       }));
 
       // Check for missing data and show warnings
