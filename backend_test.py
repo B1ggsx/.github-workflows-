@@ -1323,7 +1323,10 @@ class BackendTester:
         
         # Run all test suites
         self.test_core_endpoints()
-        self.test_music_analytics_enhancement_endpoints()  # NEW: Test the newly implemented analytics endpoints
+        self.test_music_management_endpoints()  # NEW: Test music management endpoints
+        self.test_advanced_analytics_endpoints()  # NEW: Test advanced analytics & BI endpoints  
+        self.test_system_management_endpoints()  # NEW: Test system management endpoints
+        self.test_music_analytics_enhancement_endpoints()  # Test the existing analytics endpoints
         self.test_ai_endpoints()
         self.test_fan_engagement_endpoints()
         self.test_revenue_calculator()
