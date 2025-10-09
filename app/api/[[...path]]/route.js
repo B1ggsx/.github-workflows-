@@ -4918,6 +4918,199 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(demoTrackAnalytics);
         }
 
+      // Bandcamp Integration Endpoints
+      case 'bandcamp/sales':
+        {
+          // Demo Bandcamp sales data - in production, call Bandcamp Sales Report API
+          const demoSales = [
+            {
+              sale_id: 'bc_sale_1',
+              sale_date: '2024-10-07T18:30:00Z',
+              item_name: 'Fire Track - Digital Album',
+              item_type: 'digital',
+              amount_paid: 15.00,
+              amount_fan_paid: 17.50, // Fan paid above minimum
+              buyer_name: 'Music Fan 2024',
+              buyer_country: 'United States',
+              currency: 'USD',
+              payment_method: 'PayPal',
+              net_amount: 13.65, // After fees
+              quantity: 1
+            },
+            {
+              sale_id: 'bc_sale_2',
+              sale_date: '2024-10-06T14:15:00Z',
+              item_name: 'Limited Edition Vinyl',
+              item_type: 'physical',
+              amount_paid: 35.00,
+              amount_fan_paid: 40.00,
+              buyer_name: 'Vinyl Collector',
+              buyer_country: 'United Kingdom',
+              currency: 'USD',
+              payment_method: 'Credit Card',
+              net_amount: 32.20,
+              quantity: 1
+            },
+            {
+              sale_id: 'bc_sale_3',
+              sale_date: '2024-10-05T20:45:00Z',
+              item_name: 'Acoustic Sessions EP',
+              item_type: 'digital',
+              amount_paid: 8.00,
+              amount_fan_paid: 12.00,
+              buyer_name: 'Anonymous',
+              buyer_country: 'Canada',
+              currency: 'USD',
+              payment_method: 'PayPal',
+              net_amount: 7.20,
+              quantity: 1
+            }
+          ];
+
+          return NextResponse.json({ 
+            total: demoSales.length,
+            sales: demoSales 
+          });
+        }
+
+      case 'bandcamp/fan-funding':
+        {
+          // Demo Bandcamp fan funding data
+          const demoFanFunding = [
+            {
+              funding_id: 'bc_fund_1',
+              sale_date: '2024-10-08T10:20:00Z',
+              amount_paid: 25.00,
+              buyer_name: 'Biggest Fan Ever',
+              buyer_country: 'United States',
+              message: 'Love your music! Keep creating amazing sounds! 🎵',
+              currency: 'USD',
+              payment_method: 'Credit Card'
+            },
+            {
+              funding_id: 'bc_fund_2', 
+              sale_date: '2024-10-06T16:30:00Z',
+              amount_paid: 50.00,
+              buyer_name: 'Anonymous Supporter',
+              buyer_country: 'Germany',
+              message: 'Your acoustic sessions touched my soul. Thank you.',
+              currency: 'USD',
+              payment_method: 'PayPal'
+            },
+            {
+              funding_id: 'bc_fund_3',
+              sale_date: '2024-10-04T12:00:00Z',
+              amount_paid: 15.00,
+              buyer_name: 'Music Lover 123',
+              buyer_country: 'Australia',
+              message: 'Can\'t wait for your next album!',
+              currency: 'USD',
+              payment_method: 'PayPal'
+            }
+          ];
+
+          return NextResponse.json({
+            total: demoFanFunding.length,
+            funding: demoFanFunding
+          });
+        }
+
+      case 'bandcamp/merchandise':
+        {
+          // Demo Bandcamp merchandise orders
+          const demoMerchandise = [
+            {
+              order_id: 'bc_merch_001',
+              order_date: '2024-10-07T15:45:00Z',
+              item_name: 'Band T-Shirt (Size M)',
+              item_type: 'merchandise',
+              quantity: 2,
+              amount_paid: 45.00,
+              buyer_name: 'Fashion Fan',
+              buyer_country: 'United States',
+              shipment_status: 'shipped',
+              tracking_number: 'BC1234567890',
+              shipped_date: '2024-10-08T09:00:00Z'
+            },
+            {
+              order_id: 'bc_merch_002',
+              order_date: '2024-10-06T11:30:00Z',
+              item_name: 'Logo Sticker Pack',
+              item_type: 'merchandise',
+              quantity: 5,
+              amount_paid: 12.00,
+              buyer_name: 'Sticker Collector',
+              buyer_country: 'Canada',
+              shipment_status: 'unshipped',
+              tracking_number: null,
+              shipped_date: null
+            },
+            {
+              order_id: 'bc_merch_003',
+              order_date: '2024-10-05T19:20:00Z',
+              item_name: 'Limited Edition Poster',
+              item_type: 'merchandise',
+              quantity: 1,
+              amount_paid: 25.00,
+              buyer_name: 'Art Enthusiast',
+              buyer_country: 'United Kingdom',
+              shipment_status: 'shipped',
+              tracking_number: 'BC0987654321',
+              shipped_date: '2024-10-06T14:00:00Z'
+            }
+          ];
+
+          return NextResponse.json({
+            total: demoMerchandise.length,
+            orders: demoMerchandise
+          });
+        }
+
+      case 'bandcamp/analytics':
+        {
+          // Demo Bandcamp analytics overview
+          const demoAnalytics = {
+            total_sales_revenue: 2847.50,
+            total_fan_funding: 435.00,
+            total_merchandise_revenue: 892.00,
+            sales_count: {
+              digital: 45,
+              physical: 12,
+              merchandise: 28
+            },
+            top_selling_items: [
+              { name: 'Fire Track - Digital Album', sales: 23, revenue: 345.00 },
+              { name: 'Limited Edition Vinyl', sales: 8, revenue: 280.00 },
+              { name: 'Band T-Shirt', sales: 15, revenue: 337.50 }
+            ],
+            geographic_breakdown: [
+              { country: 'United States', sales: 38, revenue: 1456.50 },
+              { country: 'United Kingdom', sales: 18, revenue: 678.00 },
+              { country: 'Canada', sales: 12, revenue: 389.00 },
+              { country: 'Germany', sales: 9, revenue: 324.00 }
+            ],
+            monthly_trends: Array.from({ length: 12 }, (_, i) => ({
+              month: new Date(2024, i, 1).toLocaleDateString('en-US', { month: 'short' }),
+              sales: Math.floor(Math.random() * 50) + 20,
+              revenue: (Math.random() * 500 + 200).toFixed(2)
+            })),
+            fan_funding_stats: {
+              total_contributors: 28,
+              average_contribution: 15.54,
+              highest_contribution: 50.00,
+              repeat_contributors: 8
+            },
+            merchandise_performance: {
+              best_seller: 'Band T-Shirt',
+              total_orders: 28,
+              fulfillment_rate: 89.3,
+              average_order_value: 31.86
+            }
+          };
+
+          return NextResponse.json(demoAnalytics);
+        }
+
       case 'system/send-queue':
         {
           try {
