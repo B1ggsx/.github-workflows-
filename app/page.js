@@ -2122,8 +2122,8 @@ export default function StreetsOSApp() {
     </div>
   );
 
-  // Rest of the components remain the same (TracksPage, InstagramMappingPage, WinsPage, SetupPage)
-  const TracksPage = () => {
+  // TracksPage definition moved to later in file to avoid duplication
+  // const TracksPage = () => {
     const [activeTab, setActiveTab] = useState('overview');
     const [newTrack, setNewTrack] = useState({
       title: '',
