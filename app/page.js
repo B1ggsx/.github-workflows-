@@ -6627,37 +6627,45 @@ In short: this is where you plug things in, tell the app who you are, choose you
             <div className="mobile-nav bg-background/95 backdrop-blur-md border-b">
               <TabsList className="flex min-w-[720px] sm:min-w-0 w-full gap-1 sm:gap-2 text-xs px-2 py-1 bg-transparent shadow-none border-0">
 
-            <TabsTrigger value="dashboard" className="flex items-center gap-2">
+            <TabsTrigger value="dashboard" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <BarChart3 className="h-4 w-4" />
-              Dashboard
+              <span className="hidden sm:inline">Dashboard</span>
+              <span className="sm:hidden">Home</span>
             </TabsTrigger>
-            <TabsTrigger value="ai-insights" className="flex items-center gap-2">
+            <TabsTrigger value="ai-insights" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Brain className="h-4 w-4" />
-              AI Insights
+              <span className="hidden sm:inline">AI Insights</span>
+              <span className="sm:hidden">AI</span>
             </TabsTrigger>
-            <TabsTrigger value="competitor-intel" className="flex items-center gap-2">
+            <TabsTrigger value="competitor-intel" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Eye className="h-4 w-4" />
-              Competitor Intel
+              <span className="hidden sm:inline">Competitor Intel</span>
+              <span className="sm:hidden">Intel</span>
             </TabsTrigger>
-            <TabsTrigger value="dj-discovery" className="flex items-center gap-2">
+            <TabsTrigger value="dj-discovery" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Radio className="h-4 w-4" />
-              DJ Discovery
+              <span className="hidden sm:inline">DJ Discovery</span>
+              <span className="sm:hidden">DJs</span>
             </TabsTrigger>
-            <TabsTrigger value="tracks" className="flex items-center gap-2">
+            <TabsTrigger value="tracks" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <PlayCircle className="h-4 w-4" />
-              Tracks
+              <span className="hidden sm:inline">Tracks</span>
+              <span className="sm:hidden">Tracks</span>
             </TabsTrigger>
-            <TabsTrigger value="instagram" className="flex items-center gap-2">
+            <TabsTrigger value="instagram" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Instagram className="h-4 w-4" />
-              Instagram Mapping
+              <span className="hidden sm:inline">Instagram Mapping</span>
+              <span className="sm:hidden">IG</span>
             </TabsTrigger>
-            <TabsTrigger value="wins" className="flex items-center gap-2">
+            <TabsTrigger value="wins" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Trophy className="h-4 w-4" />
-              People & Wins
+              <span className="hidden sm:inline">People & Wins</span>
+              <span className="sm:hidden">Wins</span>
             </TabsTrigger>
-            <TabsTrigger value="setup" className="flex items-center gap-2">
+            <TabsTrigger value="setup" className="mobile-touch-button flex items-center gap-1 sm:gap-2 whitespace-nowrap">
               <Settings className="h-4 w-4" />
-              Setup
+              <span className="hidden sm:inline">Setup</span>
+              <span className="sm:hidden">Setup</span>
             </TabsTrigger>
           </TabsList>
           </div>
