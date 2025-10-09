@@ -2223,9 +2223,8 @@ export default function StreetsOSApp() {
   };
 
   const TracksPageOldDisabledContent = () => {
-    return null; // Temporarily disabled
-    /*
-        <Card>
+    return null; // Temporarily disabled - content removed to avoid JSX comment conflicts
+  };
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Music className="h-6 w-6 text-primary" />
