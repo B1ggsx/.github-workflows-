@@ -2271,6 +2271,29 @@ export default function StreetsOSApp() {
     </div>
   );
 
+  const CompetitorIntelPage = () => (
+    <div className="space-y-6">
+      {/* Market Position Overview */}
+      <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Eye className="h-6 w-6 text-orange-600" />
+            Your Market Position
+          </CardTitle>
+          <CardDescription>Competitive intelligence and market analysis</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-6">
+            <h3 className="text-lg font-medium mb-2">Market Analysis Loading...</h3>
+            <p className="text-sm text-muted-foreground">
+              Competitive insights and benchmarking coming soon
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const SetupPage = () => {
     const [setupTab, setSetupTab] = useState('integrations');
     const [setupData, setSetupData] = useState({
