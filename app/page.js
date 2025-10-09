@@ -2225,7 +2225,8 @@ export default function StreetsOSApp() {
   const TracksPageOldDisabledContent = () => {
     return null; // Temporarily disabled - content removed to avoid JSX comment conflicts
   };
-          <CardHeader>
+
+  const TracksPage = () => {
             <CardTitle className="flex items-center gap-2">
               <Music className="h-6 w-6 text-primary" />
               🎵 Comprehensive Track Manager
