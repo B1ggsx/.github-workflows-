@@ -2215,9 +2215,9 @@ export default function StreetsOSApp() {
       return distributionPlatforms?.platforms?.find(p => p.id === platformId) || null;
     };
 
-    return (
-      <div className="space-y-6">
-        {/* Track Management Tabs */}
+    // return (
+      // <div className="space-y-6">
+        // {/* Track Management Tabs */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
