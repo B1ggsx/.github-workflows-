@@ -6285,8 +6285,6 @@ export default function StreetsOSApp() {
                       </ul>
                     </div>
                   </div>
-                </div>
-              </div>
                 ))}
               </div>
             </CardContent>
