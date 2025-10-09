@@ -198,7 +198,19 @@ export default function StreetsOSApp() {
         adSpendSummary,
         smartLinksData,
         chartsData,
-        platformsData
+        platformsData,
+        releasesData,
+        upcomingReleases,
+        labelsData,
+        pitchesData,
+        pitchSummary,
+        toursData,
+        upcomingTours,
+        luminateData,
+        kpisRolling28,
+        units28d,
+        unitsByRelease,
+        riaaCertifications
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
@@ -208,7 +220,19 @@ export default function StreetsOSApp() {
         apiCall('analytics/adspend/summary'),
         apiCall('analytics/smartlinks'),
         apiCall('analytics/charts'),
-        apiCall('analytics/platforms')
+        apiCall('analytics/platforms'),
+        apiCall('music-management/releases'),
+        apiCall('music-management/releases/upcoming'),
+        apiCall('music-management/labels'),
+        apiCall('music-management/pitches'),
+        apiCall('music-management/pitches/summary'),
+        apiCall('music-management/tours'),
+        apiCall('music-management/tours/upcoming'),
+        apiCall('music-management/luminate'),
+        apiCall('analytics/kpis-rolling-28'),
+        apiCall('analytics/units-28d'),
+        apiCall('analytics/units-by-release'),
+        apiCall('analytics/riaa-certifications')
       ]);
       
       setData(prev => ({
