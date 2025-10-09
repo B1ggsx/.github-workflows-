@@ -5833,9 +5833,11 @@ alter table public.ig_media_cache disable row level security;`.trim();
               units_to_gold: Math.max(0, 500000 - (Math.floor(2450000 / 150) + 15420)),
               units_to_platinum: Math.max(0, 1000000 - (Math.floor(2450000 / 150) + 15420)),
               daily_unit_velocity: 185,
-              luminate_registered: true,
+              luminate_registered: false,
               isrc_validated: true,
-              upc_validated: true
+              upc_validated: true,
+              is_demo_data: true,
+              data_source: 'Estimated calculation - Connect platforms for real tracking'
             },
             {
               id: 'release_002',
@@ -5857,9 +5859,11 @@ alter table public.ig_media_cache disable row level security;`.trim();
               units_to_gold: Math.max(0, 500000 - (Math.floor(8750000 / 1500) + 8945)),
               units_to_platinum: Math.max(0, 1000000 - (Math.floor(8750000 / 1500) + 8945)),
               daily_unit_velocity: 89,
-              luminate_registered: true,
+              luminate_registered: false,
               isrc_validated: true,
-              upc_validated: false
+              upc_validated: false,
+              is_demo_data: true,
+              data_source: 'Estimated calculation - Connect platforms for real tracking'
             }
           ];
 
