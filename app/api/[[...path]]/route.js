@@ -2055,6 +2055,364 @@ function generateFallbackRecommendations(data) {
   return recommendations;
 }
 
+// Demo Data Generation Functions for Analytics Endpoints
+
+// Generate demo stream data
+function generateDemoStreamData() {
+  const platforms = ['Spotify', 'Apple Music', 'YouTube Music', 'Amazon Music', 'Tidal'];
+  const data = [];
+  
+  for (let i = 0; i < 30; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    platforms.forEach(platform => {
+      data.push({
+        date: date.toISOString().split('T')[0],
+        platform_id: platform.toLowerCase().replace(' ', '_'),
+        platform_name: platform,
+        streams: Math.floor(Math.random() * 5000) + 1000,
+        revenue: (Math.random() * 50 + 10).toFixed(2),
+        listeners: Math.floor(Math.random() * 2000) + 500,
+        growth_rate: (Math.random() * 20 - 10).toFixed(1)
+      });
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// Generate demo stream summary
+function generateDemoStreamSummary() {
+  return {
+    total_streams: 125430,
+    total_revenue: 2847.50,
+    growth_rate: 15.3,
+    top_platform: 'Spotify',
+    platform_breakdown: [
+      { platform: 'Spotify', streams: 45230, percentage: 36.1, revenue: 1024.50 },
+      { platform: 'Apple Music', streams: 32100, percentage: 25.6, revenue: 856.30 },
+      { platform: 'YouTube Music', streams: 28450, percentage: 22.7, revenue: 512.40 },
+      { platform: 'Amazon Music', streams: 15200, percentage: 12.1, revenue: 342.80 },
+      { platform: 'Tidal', streams: 4450, percentage: 3.5, revenue: 111.50 }
+    ]
+  };
+}
+
+// Aggregate stream data by platform
+function aggregateStreamData(data) {
+  const platformTotals = {};
+  
+  data.forEach(record => {
+    const platform = record.platform_name || record.platforms?.name;
+    if (!platformTotals[platform]) {
+      platformTotals[platform] = {
+        platform,
+        total_streams: 0,
+        total_revenue: 0,
+        total_listeners: 0,
+        records: 0
+      };
+    }
+    
+    platformTotals[platform].total_streams += record.streams || 0;
+    platformTotals[platform].total_revenue += parseFloat(record.revenue || 0);
+    platformTotals[platform].total_listeners += record.listeners || 0;
+    platformTotals[platform].records += 1;
+  });
+  
+  const summary = Object.values(platformTotals).map(platform => ({
+    ...platform,
+    avg_streams: Math.round(platform.total_streams / platform.records),
+    avg_revenue: (platform.total_revenue / platform.records).toFixed(2),
+    percentage: ((platform.total_streams / Object.values(platformTotals).reduce((sum, p) => sum + p.total_streams, 0)) * 100).toFixed(1)
+  }));
+  
+  return {
+    summary,
+    totals: {
+      streams: summary.reduce((sum, p) => sum + p.total_streams, 0),
+      revenue: summary.reduce((sum, p) => sum + p.total_revenue, 0).toFixed(2),
+      listeners: summary.reduce((sum, p) => sum + p.total_listeners, 0)
+    }
+  };
+}
+
+// Generate demo sales data
+function generateDemoSalesData() {
+  const platforms = ['iTunes', 'Amazon', 'Bandcamp', 'Google Play', 'Physical'];
+  const data = [];
+  
+  for (let i = 0; i < 30; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    platforms.forEach(platform => {
+      data.push({
+        date: date.toISOString().split('T')[0],
+        platform_id: platform.toLowerCase().replace(' ', '_'),
+        platform_name: platform,
+        units_sold: Math.floor(Math.random() * 50) + 5,
+        revenue: (Math.random() * 100 + 20).toFixed(2),
+        avg_price: (Math.random() * 5 + 0.99).toFixed(2)
+      });
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// Generate demo sales summary
+function generateDemoSalesSummary() {
+  return {
+    total_units: 2340,
+    total_revenue: 4567.80,
+    avg_price: 1.95,
+    growth_rate: 8.7,
+    top_platform: 'iTunes',
+    platform_breakdown: [
+      { platform: 'iTunes', units: 890, percentage: 38.0, revenue: 1734.50 },
+      { platform: 'Amazon', units: 567, percentage: 24.2, revenue: 1105.60 },
+      { platform: 'Bandcamp', units: 445, percentage: 19.0, revenue: 1223.40 },
+      { platform: 'Google Play', units: 298, percentage: 12.7, revenue: 356.80 },
+      { platform: 'Physical', units: 140, percentage: 6.0, revenue: 147.50 }
+    ]
+  };
+}
+
+// Aggregate sales data by platform
+function aggregateSalesData(data) {
+  const platformTotals = {};
+  
+  data.forEach(record => {
+    const platform = record.platform_name || record.platforms?.name;
+    if (!platformTotals[platform]) {
+      platformTotals[platform] = {
+        platform,
+        total_units: 0,
+        total_revenue: 0,
+        records: 0
+      };
+    }
+    
+    platformTotals[platform].total_units += record.units_sold || 0;
+    platformTotals[platform].total_revenue += parseFloat(record.revenue || 0);
+    platformTotals[platform].records += 1;
+  });
+  
+  const summary = Object.values(platformTotals).map(platform => ({
+    ...platform,
+    avg_price: platform.total_units > 0 ? (platform.total_revenue / platform.total_units).toFixed(2) : '0.00',
+    percentage: ((platform.total_units / Object.values(platformTotals).reduce((sum, p) => sum + p.total_units, 0)) * 100).toFixed(1)
+  }));
+  
+  return {
+    summary,
+    totals: {
+      units: summary.reduce((sum, p) => sum + p.total_units, 0),
+      revenue: summary.reduce((sum, p) => sum + p.total_revenue, 0).toFixed(2)
+    }
+  };
+}
+
+// Generate demo ad spend data
+function generateDemoAdSpendData() {
+  const platforms = ['Facebook', 'Instagram', 'Google Ads', 'TikTok', 'YouTube'];
+  const data = [];
+  
+  for (let i = 0; i < 30; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    platforms.forEach(platform => {
+      data.push({
+        date: date.toISOString().split('T')[0],
+        platform_id: platform.toLowerCase().replace(' ', '_'),
+        platform_name: platform,
+        spend: (Math.random() * 200 + 50).toFixed(2),
+        impressions: Math.floor(Math.random() * 50000) + 10000,
+        clicks: Math.floor(Math.random() * 1000) + 100,
+        conversions: Math.floor(Math.random() * 50) + 5,
+        cpm: (Math.random() * 10 + 2).toFixed(2),
+        cpc: (Math.random() * 2 + 0.5).toFixed(2)
+      });
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// Generate demo ad spend summary
+function generateDemoAdSpendSummary() {
+  return {
+    total_spend: 8945.60,
+    total_impressions: 1250000,
+    total_clicks: 15670,
+    total_conversions: 890,
+    avg_cpm: 7.15,
+    avg_cpc: 0.57,
+    conversion_rate: 5.68,
+    roas: 2.34,
+    top_platform: 'Facebook',
+    platform_breakdown: [
+      { platform: 'Facebook', spend: 3245.80, impressions: 456000, clicks: 5670, conversions: 345 },
+      { platform: 'Instagram', spend: 2134.50, impressions: 298000, clicks: 3890, conversions: 234 },
+      { platform: 'Google Ads', spend: 1876.20, impressions: 234000, clicks: 2890, conversions: 178 },
+      { platform: 'TikTok', spend: 1023.40, impressions: 167000, clicks: 2340, conversions: 89 },
+      { platform: 'YouTube', spend: 665.70, impressions: 95000, clicks: 880, conversions: 44 }
+    ]
+  };
+}
+
+// Aggregate ad spend data
+function aggregateAdSpendData(data) {
+  const platformTotals = {};
+  
+  data.forEach(record => {
+    const platform = record.platform_name;
+    if (!platformTotals[platform]) {
+      platformTotals[platform] = {
+        platform,
+        total_spend: 0,
+        total_impressions: 0,
+        total_clicks: 0,
+        total_conversions: 0,
+        records: 0
+      };
+    }
+    
+    platformTotals[platform].total_spend += parseFloat(record.spend || 0);
+    platformTotals[platform].total_impressions += record.impressions || 0;
+    platformTotals[platform].total_clicks += record.clicks || 0;
+    platformTotals[platform].total_conversions += record.conversions || 0;
+    platformTotals[platform].records += 1;
+  });
+  
+  const summary = Object.values(platformTotals).map(platform => ({
+    ...platform,
+    cpm: platform.total_impressions > 0 ? ((platform.total_spend / platform.total_impressions) * 1000).toFixed(2) : '0.00',
+    cpc: platform.total_clicks > 0 ? (platform.total_spend / platform.total_clicks).toFixed(2) : '0.00',
+    conversion_rate: platform.total_clicks > 0 ? ((platform.total_conversions / platform.total_clicks) * 100).toFixed(2) : '0.00'
+  }));
+  
+  return {
+    summary,
+    totals: {
+      spend: summary.reduce((sum, p) => sum + p.total_spend, 0).toFixed(2),
+      impressions: summary.reduce((sum, p) => sum + p.total_impressions, 0),
+      clicks: summary.reduce((sum, p) => sum + p.total_clicks, 0),
+      conversions: summary.reduce((sum, p) => sum + p.total_conversions, 0)
+    }
+  };
+}
+
+// Generate demo smart links data
+function generateDemoSmartLinksData() {
+  return [
+    {
+      id: 1,
+      title: 'New Single - "Fire Track"',
+      url: 'https://smartlink.example.com/fire-track',
+      created_at: '2024-10-01T00:00:00Z',
+      total_clicks: 2340,
+      platforms: ['Spotify', 'Apple Music', 'YouTube'],
+      smartlink_clicks: [
+        { platform: 'Spotify', clicks: 1200 },
+        { platform: 'Apple Music', clicks: 780 },
+        { platform: 'YouTube', clicks: 360 }
+      ]
+    },
+    {
+      id: 2,
+      title: 'Album - "Greatest Hits"',
+      url: 'https://smartlink.example.com/greatest-hits',
+      created_at: '2024-09-15T00:00:00Z',
+      total_clicks: 5670,
+      platforms: ['Spotify', 'Apple Music', 'YouTube', 'Amazon'],
+      smartlink_clicks: [
+        { platform: 'Spotify', clicks: 2890 },
+        { platform: 'Apple Music', clicks: 1456 },
+        { platform: 'YouTube', clicks: 890 },
+        { platform: 'Amazon', clicks: 434 }
+      ]
+    }
+  ];
+}
+
+// Generate demo clicks data
+function generateDemoClicksData() {
+  const data = [];
+  const platforms = ['Spotify', 'Apple Music', 'YouTube', 'Amazon Music'];
+  
+  for (let i = 0; i < 30; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    
+    platforms.forEach(platform => {
+      const clicks = Math.floor(Math.random() * 200) + 50;
+      for (let j = 0; j < clicks; j++) {
+        data.push({
+          ts: new Date(date.getTime() + Math.random() * 24 * 60 * 60 * 1000).toISOString(),
+          platform,
+          country: ['US', 'UK', 'CA', 'AU', 'DE'][Math.floor(Math.random() * 5)],
+          device: ['mobile', 'desktop', 'tablet'][Math.floor(Math.random() * 3)]
+        });
+      }
+    });
+  }
+  
+  return data.sort((a, b) => new Date(b.ts) - new Date(a.ts));
+}
+
+// Generate demo chart data
+function generateDemoChartData() {
+  return [
+    {
+      id: 1,
+      track_title: 'Fire Track',
+      chart_name: 'Billboard Hot 100',
+      position: 45,
+      peak_position: 32,
+      weeks_on_chart: 8,
+      created_at: '2024-10-01T00:00:00Z'
+    },
+    {
+      id: 2,
+      track_title: 'Fire Track',
+      chart_name: 'Spotify Viral 50',
+      position: 12,
+      peak_position: 8,
+      weeks_on_chart: 4,
+      created_at: '2024-09-28T00:00:00Z'
+    },
+    {
+      id: 3,
+      track_title: 'Previous Hit',
+      chart_name: 'Apple Music Top 100',
+      position: 67,
+      peak_position: 23,
+      weeks_on_chart: 12,
+      created_at: '2024-08-15T00:00:00Z'
+    }
+  ];
+}
+
+// Generate demo platforms data
+function generateDemoPlatformsData() {
+  return [
+    { id: 1, name: 'Spotify', category: 'streaming', active: true },
+    { id: 2, name: 'Apple Music', category: 'streaming', active: true },
+    { id: 3, name: 'YouTube Music', category: 'streaming', active: true },
+    { id: 4, name: 'Amazon Music', category: 'streaming', active: true },
+    { id: 5, name: 'Tidal', category: 'streaming', active: true },
+    { id: 6, name: 'Facebook', category: 'advertising', active: true },
+    { id: 7, name: 'Instagram', category: 'advertising', active: true },
+    { id: 8, name: 'Google Ads', category: 'advertising', active: true },
+    { id: 9, name: 'TikTok', category: 'advertising', active: true },
+    { id: 10, name: 'YouTube', category: 'advertising', active: true }
+  ];
+}
+
 export async function GET(request, { params }) {
   try {
     const { path } = params;
