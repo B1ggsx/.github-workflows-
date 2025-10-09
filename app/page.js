@@ -1305,6 +1305,16 @@ export default function StreetsOSApp() {
             <p className="text-xs text-muted-foreground">
               {data.adSpendSummary?.conversion_rate ? `${data.adSpendSummary.conversion_rate}% conversion rate` : 'No data'}
             </p>
+            
+            {/* Trust Signal - Data Source Badge */}
+            <div className="flex items-center justify-between mt-3 pt-2 border-t">
+              <Badge variant="outline" className="text-xs">
+                Ad Platforms
+              </Badge>
+              <span className="text-xs text-muted-foreground">
+                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </span>
+            </div>
           </CardContent>
         </Card>
 
