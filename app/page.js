@@ -2248,6 +2248,29 @@ export default function StreetsOSApp() {
     );
   };
 
+  const AIInsightsPage = () => (
+    <div className="space-y-6">
+      {/* AI Performance Predictor */}
+      <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Brain className="h-6 w-6 text-purple-600" />
+            AI Performance Predictor
+          </CardTitle>
+          <CardDescription>Machine learning insights for your music career</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-6">
+            <h3 className="text-lg font-medium mb-2">AI Insights Loading...</h3>
+            <p className="text-sm text-muted-foreground">
+              Advanced analytics and predictions coming soon
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const SetupPage = () => {
     const [setupTab, setSetupTab] = useState('integrations');
     const [setupData, setSetupData] = useState({
