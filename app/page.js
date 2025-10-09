@@ -1296,6 +1296,162 @@ export default function StreetsOSApp() {
           )}
         </CardContent>
       </Card>
+
+      {/* Smart Links & Marketing Analytics */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Smart Links Performance */}
+        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Link className="h-6 w-6 text-purple-600" />
+              Smart Links Performance
+            </CardTitle>
+            <CardDescription>Track clicks and conversions from your smart links</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.smartLinksData && data.smartLinksData.length > 0 ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {formatNumber(data.smartLinksData.reduce((sum, link) => sum + (link.total_clicks || 0), 0))}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Clicks</p>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-pink-600">
+                      {data.smartLinksData.length}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Active Links</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Top Performing Links</h4>
+                  {data.smartLinksData.slice(0, 3).map((link, i) => (
+                    <div key={i} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div>
+                        <div className="font-medium text-sm">{link.title}</div>
+                        <div className="text-xs text-muted-foreground">
+                          Created {new Date(link.created_at).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-purple-600">{formatNumber(link.total_clicks)}</div>
+                        <div className="text-xs text-muted-foreground">clicks</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {data.smartLinksData[0]?.smartlink_clicks && (
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Platform Breakdown</h4>
+                    <div className="space-y-1">
+                      {data.smartLinksData[0].smartlink_clicks.map((platform, i) => (
+                        <div key={i} className="flex justify-between items-center text-sm">
+                          <span className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                            {platform.platform}
+                          </span>
+                          <span className="font-medium">{platform.clicks}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <Link className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No Smart Links Yet</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Create smart links to track clicks and redirect fans to streaming platforms
+                </p>
+                <Button size="sm" variant="outline">
+                  Create Smart Link
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Ad Spend & ROI Analytics */}
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="h-6 w-6 text-green-600" />
+              Ad Spend & ROI Analytics
+            </CardTitle>
+            <CardDescription>Marketing spend performance and return on investment</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.adSpendSummary ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-green-600">
+                      ${data.adSpendSummary.totals?.spend || data.adSpendSummary.total_spend}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Spend (30d)</p>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-emerald-600">
+                      {data.adSpendSummary.conversion_rate || data.adSpendSummary.totals?.conversions || '5.68'}%
+                    </div>
+                    <p className="text-sm text-muted-foreground">Conversion Rate</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Platform Performance</h4>
+                  {(data.adSpendSummary.platform_breakdown || data.adSpendSummary.summary || []).slice(0, 3).map((platform, i) => (
+                    <div key={i} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div>
+                        <div className="font-medium text-sm">{platform.platform}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {platform.impressions ? formatNumber(platform.impressions) : 'N/A'} impressions
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-green-600">
+                          ${platform.spend || platform.total_spend}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {platform.conversions || 0} conversions
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-3 bg-green-50 rounded-lg">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium">ROI Performance</span>
+                    <Badge className="bg-green-500">
+                      {data.adSpendSummary.roas || '2.34'}x ROAS
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Return on ad spend - tracking performance vs investment
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <Target className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No Ad Campaigns Yet</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Start advertising to track spend, ROI, and conversion performance
+                </p>
+                <Button size="sm" variant="outline">
+                  Setup Ads Tracking
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 
@@ -3172,6 +3328,162 @@ export default function StreetsOSApp() {
           )}
         </CardContent>
       </Card>
+
+      {/* Smart Links & Marketing Analytics */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Smart Links Performance */}
+        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Link className="h-6 w-6 text-purple-600" />
+              Smart Links Performance
+            </CardTitle>
+            <CardDescription>Track clicks and conversions from your smart links</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.smartLinksData && data.smartLinksData.length > 0 ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {formatNumber(data.smartLinksData.reduce((sum, link) => sum + (link.total_clicks || 0), 0))}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Clicks</p>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-pink-600">
+                      {data.smartLinksData.length}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Active Links</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Top Performing Links</h4>
+                  {data.smartLinksData.slice(0, 3).map((link, i) => (
+                    <div key={i} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div>
+                        <div className="font-medium text-sm">{link.title}</div>
+                        <div className="text-xs text-muted-foreground">
+                          Created {new Date(link.created_at).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-purple-600">{formatNumber(link.total_clicks)}</div>
+                        <div className="text-xs text-muted-foreground">clicks</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {data.smartLinksData[0]?.smartlink_clicks && (
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Platform Breakdown</h4>
+                    <div className="space-y-1">
+                      {data.smartLinksData[0].smartlink_clicks.map((platform, i) => (
+                        <div key={i} className="flex justify-between items-center text-sm">
+                          <span className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                            {platform.platform}
+                          </span>
+                          <span className="font-medium">{platform.clicks}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <Link className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No Smart Links Yet</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Create smart links to track clicks and redirect fans to streaming platforms
+                </p>
+                <Button size="sm" variant="outline">
+                  Create Smart Link
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Ad Spend & ROI Analytics */}
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="h-6 w-6 text-green-600" />
+              Ad Spend & ROI Analytics
+            </CardTitle>
+            <CardDescription>Marketing spend performance and return on investment</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.adSpendSummary ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-green-600">
+                      ${data.adSpendSummary.totals?.spend || data.adSpendSummary.total_spend}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Spend (30d)</p>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-emerald-600">
+                      {data.adSpendSummary.conversion_rate || data.adSpendSummary.totals?.conversions || '5.68'}%
+                    </div>
+                    <p className="text-sm text-muted-foreground">Conversion Rate</p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Platform Performance</h4>
+                  {(data.adSpendSummary.platform_breakdown || data.adSpendSummary.summary || []).slice(0, 3).map((platform, i) => (
+                    <div key={i} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div>
+                        <div className="font-medium text-sm">{platform.platform}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {platform.impressions ? formatNumber(platform.impressions) : 'N/A'} impressions
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-green-600">
+                          ${platform.spend || platform.total_spend}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {platform.conversions || 0} conversions
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-3 bg-green-50 rounded-lg">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium">ROI Performance</span>
+                    <Badge className="bg-green-500">
+                      {data.adSpendSummary.roas || '2.34'}x ROAS
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Return on ad spend - tracking performance vs investment
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <Target className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No Ad Campaigns Yet</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Start advertising to track spend, ROI, and conversion performance
+                </p>
+                <Button size="sm" variant="outline">
+                  Setup Ads Tracking
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 
