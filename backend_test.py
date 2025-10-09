@@ -178,22 +178,23 @@ def validate_bandcamp_data(endpoint, data):
         return {'valid': False, 'errors': [f'Unknown endpoint: {endpoint}']}
 
 def main():
-    """Run all endpoint tests"""
-    print("🎵 Music Management Endpoints Verification Test")
+    """Run Bandcamp endpoint tests"""
+    print("🎵 Bandcamp Integration Endpoints Test")
     print("=" * 60)
     print(f"Base URL: {BASE_URL}")
     print(f"Test Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print("Testing Bandcamp endpoints: sales, fan-funding, analytics")
     print("=" * 60)
     
     results = []
     
-    for endpoint in ENDPOINTS_TO_TEST:
-        result = test_endpoint(endpoint)
+    for endpoint in BANDCAMP_ENDPOINTS:
+        result = test_bandcamp_endpoint(endpoint)
         results.append(result)
     
     # Summary
     print("\n" + "=" * 60)
-    print("📊 TEST SUMMARY")
+    print("📊 BANDCAMP TEST SUMMARY")
     print("=" * 60)
     
     passed = [r for r in results if r['status'] == 'PASS']
@@ -206,8 +207,10 @@ def main():
         print(f"\n✅ WORKING ENDPOINTS:")
         for result in passed:
             response_time = result.get('response_time', 0)
-            data_count = result.get('data_count', 0)
-            print(f"   • {result['endpoint']} - {data_count} items - {response_time:.2f}s")
+            print(f"   • {result['endpoint']} - {response_time:.3f}s")
+            if 'validation' in result and result['validation']['details']:
+                for detail in result['validation']['details']:
+                    print(f"     - {detail}")
     
     if failed:
         print(f"\n❌ FAILED ENDPOINTS:")
@@ -215,16 +218,27 @@ def main():
             error = result.get('error', 'Unknown error')
             status_code = result.get('status_code', 'N/A')
             print(f"   • {result['endpoint']} - {error} (Status: {status_code})")
+            if 'validation_errors' in result:
+                for validation_error in result['validation_errors']:
+                    print(f"     - {validation_error}")
+    
+    # Performance analysis
+    if passed:
+        avg_response_time = sum(r.get('response_time', 0) for r in passed) / len(passed)
+        print(f"\n⏱️  PERFORMANCE:")
+        print(f"   • Average response time: {avg_response_time:.3f}s")
+        print(f"   • All responses under 2s: {'✅' if all(r.get('response_time', 0) < 2.0 for r in passed) else '❌'}")
     
     # Overall result
     success_rate = (len(passed) / len(results)) * 100
     print(f"\n🎯 SUCCESS RATE: {success_rate:.1f}%")
     
     if success_rate == 100:
-        print("🎉 ALL ENDPOINTS WORKING CORRECTLY!")
+        print("🎉 ALL BANDCAMP ENDPOINTS WORKING CORRECTLY!")
+        print("✅ Ready for frontend integration")
         return 0
-    elif success_rate >= 80:
-        print("⚠️  MOSTLY WORKING - Minor issues detected")
+    elif success_rate >= 66:  # 2/3 endpoints working
+        print("⚠️  MOSTLY WORKING - Some issues detected")
         return 1
     else:
         print("🚨 CRITICAL ISSUES - Multiple endpoints failing")
