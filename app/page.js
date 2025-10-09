@@ -691,6 +691,29 @@ export default function StreetsOSApp() {
 
   const DashboardPage = () => (
     <div className="space-y-6">
+      {/* Demo Data Notice */}
+      {data.riaaUnitsData?.summary?.is_demo_data && (
+        <Alert className="border-orange-200 bg-orange-50">
+          <AlertCircle className="h-4 w-4 text-orange-600" />
+          <AlertDescription>
+            <strong>📊 Demo Mode:</strong> {data.riaaUnitsData.summary.disclaimer}
+            {!onboardingComplete && (
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="ml-3"
+                onClick={() => {
+                  setShowWelcomeModal(true);
+                  setOnboardingStep(1);
+                }}
+              >
+                Connect Platforms →
+              </Button>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* From Data to Plaques Strip */}
       <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-l-4 border-amber-400 rounded-lg p-6">
         <div className="flex items-center justify-between mb-4">
@@ -701,7 +724,9 @@ export default function StreetsOSApp() {
               <p className="text-amber-700">Turn streaming analytics into RIAA Gold & Platinum certifications</p>
             </div>
           </div>
-          <Badge className="bg-amber-500 text-white">RIAA Certified Tracking</Badge>
+          <Badge className="bg-amber-500 text-white">
+            {data.riaaUnitsData?.summary?.is_demo_data ? 'Estimated Units' : 'RIAA Certified Tracking'}
+          </Badge>
         </div>
 
         {/* RIAA Units Counters */}
