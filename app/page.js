@@ -3213,7 +3213,7 @@ export default function StreetsOSApp() {
         </Card>
       </div>
     );
-  END OF COMMENTED OUT ORPHANED JSX */
+  };
 
   const InstagramMappingPage = () => {
     const [igPosts, setIgPosts] = useState([]); // daily metrics fallback
