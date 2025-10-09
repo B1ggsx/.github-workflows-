@@ -2124,7 +2124,7 @@ export default function StreetsOSApp() {
 
   // TracksPage definition moved to later in file to avoid duplication
   // const TracksPage = () => {
-    const [activeTab, setActiveTab] = useState('overview');
+    // const [activeTab, setActiveTab] = useState('overview');
     const [newTrack, setNewTrack] = useState({
       title: '',
       artist: '',
