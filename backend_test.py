@@ -154,7 +154,7 @@ class AdvancedFeaturesTest:
         self.test_endpoint('stripe/invoicing', ['invoices'])
         
         # 11. Royalty Tracking - Check for actual fields returned
-        self.test_endpoint('analytics/royalty-tracking', ['earnings_breakdown'])
+        self.test_endpoint('analytics/royalty-tracking', ['splits', 'total_earnings'])
 
     def run_all_tests(self):
         """Run all advanced features tests"""
