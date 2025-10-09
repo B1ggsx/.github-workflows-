@@ -270,7 +270,10 @@ export default function StreetsOSApp() {
         unitsByRelease,
         riaaCertifications,
         subscriptionPlans,
-        oneTimeProducts
+        oneTimeProducts,
+        spotifyProfile,
+        spotifyTopTracks,
+        spotifyAnalytics
       }));
 
       // Check for missing data and show warnings
