@@ -3840,7 +3840,31 @@ export default function StreetsOSApp() {
 
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Page Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-bold">People & Wins</h2>
+            <p className="text-muted-foreground">Manage contacts, track creator outreach, and log achievements</p>
+          </div>
+          <Button onClick={() => setShowAddContact(true)}>
+            <Users className="h-4 w-4 mr-2" />
+            Add Contact
+          </Button>
+        </div>
+
+        {/* Tabs for Contacts, Outreach, Wins */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+          <div className="w-full overflow-x-auto bg-background/70">
+            <TabsList className="flex min-w-[400px] sm:min-w-0 w-full gap-2">
+              <TabsTrigger value="contacts">Contacts & Wins</TabsTrigger>
+              <TabsTrigger value="outreach">Creator Outreach</TabsTrigger>
+            </TabsList>
+          </div>
+
+          {/* Contacts & Wins Tab */}
+          <TabsContent value="contacts">
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <CardHeader>
               <CardTitle>Add New Contact</CardTitle>
