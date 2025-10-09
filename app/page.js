@@ -216,7 +216,10 @@ export default function StreetsOSApp() {
         oneTimeProducts,
         spotifyProfile,
         spotifyTopTracks,
-        spotifyAnalytics
+        spotifyAnalytics,
+        automationWorkflows,
+        notifications,
+        predictiveAnalytics
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
