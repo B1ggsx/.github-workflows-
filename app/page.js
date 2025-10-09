@@ -683,6 +683,220 @@ export default function StreetsOSApp() {
 
   const DashboardPage = () => (
     <div className="space-y-6">
+      {/* From Data to Plaques Strip */}
+      <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-l-4 border-amber-400 rounded-lg p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <div className="text-3xl">🏆</div>
+            <div>
+              <h2 className="text-xl font-bold text-amber-900">From Data to Plaques</h2>
+              <p className="text-amber-700">Turn streaming analytics into RIAA Gold & Platinum certifications</p>
+            </div>
+          </div>
+          <Badge className="bg-amber-500 text-white">RIAA Certified Tracking</Badge>
+        </div>
+
+        {/* RIAA Units Counters */}
+        {data.riaaUnitsData && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {data.riaaUnitsData.releases?.map((release, i) => (
+              <div key={release.id} className="bg-white rounded-lg p-4 border border-amber-200">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-sm truncate">{release.title}</h4>
+                  <Badge variant="outline" className="text-xs">
+                    {release.type}
+                  </Badge>
+                </div>
+                
+                <div className="space-y-3">
+                  {/* Total Units */}
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-amber-700">
+                      {release.total_units?.toLocaleString()}
+                    </div>
+                    <p className="text-xs text-muted-foreground">Total RIAA Units</p>
+                  </div>
+
+                  {/* Progress Bars */}
+                  <div className="space-y-2">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Gold Progress</span>
+                        <span>{Math.round((release.total_units / release.gold_threshold) * 100)}%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-yellow-500 h-2 rounded-full" 
+                          style={{ width: `${Math.min((release.total_units / release.gold_threshold) * 100, 100)}%` }}
+                        ></div>
+                      </div>
+                      {release.units_to_gold > 0 && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {release.units_to_gold?.toLocaleString()} units to Gold
+                        </p>
+                      )}
+                    </div>
+                    
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Platinum Progress</span>
+                        <span>{Math.round((release.total_units / release.platinum_threshold) * 100)}%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-gray-400 h-2 rounded-full" 
+                          style={{ width: `${Math.min((release.total_units / release.platinum_threshold) * 100, 100)}%` }}
+                        ></div>
+                      </div>
+                      {release.units_to_platinum > 0 && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {release.units_to_platinum?.toLocaleString()} units to Platinum
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Velocity & Projections */}
+                  <div className="text-xs text-center">
+                    <div className="font-medium text-green-600">
+                      +{release.daily_unit_velocity} units/day
+                    </div>
+                    {release.projected_gold_date && release.units_to_gold > 0 && (
+                      <div className="text-muted-foreground">
+                        Gold: {new Date(release.projected_gold_date).toLocaleDateString()}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Validation Status */}
+                  <div className="flex justify-center gap-2">
+                    <div className={`w-2 h-2 rounded-full ${release.luminate_registered ? 'bg-green-500' : 'bg-red-500'}`} title="Luminate Registered"></div>
+                    <div className={`w-2 h-2 rounded-full ${release.isrc_validated ? 'bg-green-500' : 'bg-red-500'}`} title="ISRC Validated"></div>
+                    <div className={`w-2 h-2 rounded-full ${release.upc_validated ? 'bg-green-500' : 'bg-red-500'}`} title="UPC Validated"></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* RIAA Formula Info */}
+            <div className="bg-amber-100 rounded-lg p-4 border border-amber-200">
+              <div className="text-center">
+                <div className="text-lg font-bold text-amber-800 mb-2">RIAA Formula</div>
+                {data.riaaUnitsData.summary?.riaa_formula_explanation && (
+                  <div className="space-y-2 text-xs">
+                    <div>
+                      <strong>Singles:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.singles}
+                    </div>
+                    <div>
+                      <strong>Albums:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.albums}
+                    </div>
+                    <div>
+                      <strong>Sales:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.sales}
+                    </div>
+                  </div>
+                )}
+                <Button variant="outline" size="sm" className="mt-3 text-xs">
+                  Learn More
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Export RIAA Pack Button */}
+        <div className="mt-4 text-center">
+          <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+            <Download className="h-4 w-4 mr-2" />
+            Export RIAA Pack
+          </Button>
+          <p className="text-xs text-amber-700 mt-2">
+            Download complete certification package with streams, sales, and validation docs
+          </p>
+        </div>
+      </div>
+
+      {/* Action Panel - Top 3 Recommendations */}
+      {data.actionRecommendations && (
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="h-6 w-6 text-green-600" />
+              Priority Actions - Next 14 Days
+            </CardTitle>
+            <CardDescription>
+              Top recommendations with projected unit impact: +{data.actionRecommendations.summary?.total_projected_units?.toLocaleString()} units
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {data.actionRecommendations.recommendations?.slice(0, 3).map((action, i) => (
+                <div key={action.id} className="p-4 bg-white rounded-lg border border-green-200 cursor-pointer hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Badge className={`${
+                          action.priority === 'high' ? 'bg-red-500' : 
+                          action.priority === 'medium' ? 'bg-yellow-500' : 'bg-blue-500'
+                        } text-white text-xs`}>
+                          {action.priority}
+                        </Badge>
+                        <span className="text-sm font-medium">{action.title}</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-2">{action.description}</p>
+                      
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div>
+                          <div className="font-bold text-green-600">+{action.projected_units_delta?.toLocaleString()}</div>
+                          <div className="text-muted-foreground">Units</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-blue-600">${action.estimated_cost}</div>
+                          <div className="text-muted-foreground">Cost</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-purple-600">${action.cost_per_unit?.toFixed(3)}</div>
+                          <div className="text-muted-foreground">CPU</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-orange-600">{action.timeline}</div>
+                          <div className="text-muted-foreground">Timeline</div>
+                        </div>
+                      </div>
+                    </div>
+                    <Button variant="outline" size="sm" className="ml-4">
+                      Execute
+                    </Button>
+                  </div>
+                  
+                  <div className="border-t pt-2">
+                    <p className="text-xs font-medium mb-1">Action Steps:</p>
+                    <ul className="text-xs space-y-1">
+                      {action.action_steps?.slice(0, 2).map((step, j) => (
+                        <li key={j} className="flex items-start gap-1">
+                          <span className="text-green-500 mt-1">•</span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-4 p-3 bg-green-100 rounded-lg">
+              <div className="flex justify-between items-center text-sm">
+                <span>Total Investment:</span>
+                <span className="font-bold">${data.actionRecommendations.summary?.total_estimated_cost}</span>
+              </div>
+              <div className="flex justify-between items-center text-sm">
+                <span>Average CPU:</span>
+                <span className="font-bold">${data.actionRecommendations.summary?.average_cost_per_unit?.toFixed(3)}</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Alerts */}
       {alerts.map(alert => (
         <Alert key={alert.id} className={`${
