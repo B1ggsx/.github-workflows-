@@ -4020,7 +4020,8 @@ export default function StreetsOSApp() {
     );
   };
 
-  const AIInsightsPage = () => (
+  const AIInsightsPage = () => {
+    return (
     <div className="space-y-6">
       {/* AI Performance Predictor */}
       <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
