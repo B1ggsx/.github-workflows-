@@ -5827,6 +5827,7 @@ export default function StreetsOSApp() {
         </Card>
       </div>
     );
+  };
 
   const CompetitorIntelPage = () => {
     return (
