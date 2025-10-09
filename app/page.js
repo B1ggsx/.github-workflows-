@@ -245,7 +245,19 @@ export default function StreetsOSApp() {
         adSpendSummary,
         smartLinksData,
         chartsData,
-        platformsData
+        platformsData,
+        releasesData,
+        upcomingReleases,
+        labelsData,
+        pitchesData,
+        pitchSummary,
+        toursData,
+        upcomingTours,
+        luminateData,
+        kpisRolling28,
+        units28d,
+        unitsByRelease,
+        riaaCertifications
       }));
 
       // Check for missing data and show warnings
