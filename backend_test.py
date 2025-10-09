@@ -615,6 +615,344 @@ class BackendTester:
             else:
                 self.log_result(test_name, False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
+    def test_music_management_endpoints(self):
+        """Test newly implemented Music Management endpoints"""
+        print("\n🎵 Testing Music Management Endpoints...")
+        
+        # Release Management Endpoints
+        print("  📀 Testing Release Management...")
+        
+        # Test releases endpoint
+        response, response_time = self.make_request('GET', '/music-management/releases')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - All Releases",
+                    True,
+                    f"Releases data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - All Releases", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - All Releases", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test upcoming releases endpoint
+        response, response_time = self.make_request('GET', '/music-management/releases/upcoming')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Upcoming Releases",
+                    True,
+                    f"Upcoming releases retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Upcoming Releases", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Upcoming Releases", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Label Management Endpoints
+        print("  🏷️  Testing Label Management...")
+        
+        response, response_time = self.make_request('GET', '/music-management/labels')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Record Labels",
+                    True,
+                    f"Labels data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Record Labels", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Record Labels", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Pitch Tracking Endpoints
+        print("  🎯 Testing Pitch Tracking...")
+        
+        response, response_time = self.make_request('GET', '/music-management/pitches')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Pitch Tracking",
+                    True,
+                    f"Pitches data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Pitch Tracking", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Pitch Tracking", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        response, response_time = self.make_request('GET', '/music-management/pitches/summary')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_summary = isinstance(data, dict)
+                has_success_rate = 'success_rate' in data if has_summary else False
+                self.log_result(
+                    "Music Management - Pitch Summary",
+                    True,
+                    f"Pitch summary retrieved. Has summary: {has_summary}, Has success rate: {has_success_rate}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Pitch Summary", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Pitch Summary", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Tour Management Endpoints
+        print("  🎤 Testing Tour Management...")
+        
+        response, response_time = self.make_request('GET', '/music-management/tours')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Tour History",
+                    True,
+                    f"Tours data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Tour History", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Tour History", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        response, response_time = self.make_request('GET', '/music-management/tours/upcoming')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Upcoming Tours",
+                    True,
+                    f"Upcoming tours retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Upcoming Tours", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Upcoming Tours", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Luminate Registration Endpoint
+        print("  📊 Testing Luminate Registration...")
+        
+        response, response_time = self.make_request('GET', '/music-management/luminate')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Music Management - Luminate Registration",
+                    True,
+                    f"Luminate data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Music Management - Luminate Registration", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Music Management - Luminate Registration", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_advanced_analytics_endpoints(self):
+        """Test Advanced Analytics & Business Intelligence endpoints"""
+        print("\n📈 Testing Advanced Analytics & BI Endpoints...")
+        
+        # Rolling KPIs Endpoint
+        print("  📊 Testing Rolling KPIs...")
+        
+        response, response_time = self.make_request('GET', '/analytics/kpis-rolling-28')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Advanced Analytics - 28-day Rolling KPIs",
+                    True,
+                    f"KPIs data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Advanced Analytics - 28-day Rolling KPIs", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Advanced Analytics - 28-day Rolling KPIs", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Units Tracking Endpoints
+        print("  💿 Testing Units Tracking...")
+        
+        response, response_time = self.make_request('GET', '/analytics/units-28d')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Advanced Analytics - 28-day Unit Sales",
+                    True,
+                    f"Units data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Advanced Analytics - 28-day Unit Sales", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Advanced Analytics - 28-day Unit Sales", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        response, response_time = self.make_request('GET', '/analytics/units-by-release')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Advanced Analytics - Units by Release",
+                    True,
+                    f"Release units data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Advanced Analytics - Units by Release", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Advanced Analytics - Units by Release", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # RIAA Certifications Endpoint
+        print("  🏆 Testing RIAA Certifications...")
+        
+        response, response_time = self.make_request('GET', '/analytics/riaa-certifications')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Advanced Analytics - RIAA Certifications",
+                    True,
+                    f"RIAA data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Advanced Analytics - RIAA Certifications", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Advanced Analytics - RIAA Certifications", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+    def test_system_management_endpoints(self):
+        """Test System Management endpoints"""
+        print("\n⚙️  Testing System Management Endpoints...")
+        
+        # Email Verification Queue
+        print("  📧 Testing Email Verification...")
+        
+        response, response_time = self.make_request('GET', '/system/email-verification')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "System Management - Email Verification Queue",
+                    True,
+                    f"Email verification data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("System Management - Email Verification Queue", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("System Management - Email Verification Queue", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Send Queue
+        print("  📤 Testing Send Queue...")
+        
+        response, response_time = self.make_request('GET', '/system/send-queue')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "System Management - Email Send Queue",
+                    True,
+                    f"Send queue data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("System Management - Email Send Queue", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("System Management - Email Send Queue", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Webhook Deliveries
+        print("  🔗 Testing Webhook Deliveries...")
+        
+        response, response_time = self.make_request('GET', '/system/webhook-deliveries')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "System Management - Webhook Deliveries",
+                    True,
+                    f"Webhook deliveries retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("System Management - Webhook Deliveries", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("System Management - Webhook Deliveries", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Notes Documents
+        print("  📄 Testing Notes & Documents...")
+        
+        response, response_time = self.make_request('GET', '/system/notes-documents')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "System Management - Notes & Documents",
+                    True,
+                    f"Notes & documents retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("System Management - Notes & Documents", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("System Management - Notes & Documents", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
     def test_music_analytics_enhancement_endpoints(self):
         """Test newly implemented Music Analytics Enhancement endpoints"""
         print("\n🎵 Testing Music Analytics Enhancement Endpoints...")
