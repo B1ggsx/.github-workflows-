@@ -4485,6 +4485,84 @@ export default function StreetsOSApp() {
       }
     };
 
+    // Payment handling functions
+    const handleSubscriptionUpgrade = async (plan) => {
+      try {
+        setLoadingState(prev => ({ ...prev, subscription: true }));
+        setPaymentStatus(null);
+        
+        const origin = window.location.origin;
+        const successUrl = `${origin}?tab=setup&subtab=subscription&session_id={CHECKOUT_SESSION_ID}`;
+        const cancelUrl = `${origin}?tab=setup&subtab=subscription`;
+        
+        const response = await apiCall('payments/checkout/session', 'POST', {
+          stripe_price_id: plan.stripe_price_id,
+          success_url: successUrl,
+          cancel_url: cancelUrl,
+          metadata: {
+            plan_id: plan.id,
+            plan_name: plan.name,
+            source: 'subscription_upgrade'
+          }
+        });
+        
+        if (response.url) {
+          // Redirect to Stripe Checkout (in demo, show success)
+          setPaymentStatus({
+            success: true,
+            message: `Demo: ${plan.name} subscription initiated`,
+            details: `In production, you would be redirected to Stripe Checkout for ${plan.name} ($${(plan.price / 100).toFixed(2)}/month)`
+          });
+        }
+      } catch (error) {
+        setPaymentStatus({
+          success: false,
+          message: 'Failed to initiate subscription',
+          details: error.message
+        });
+      } finally {
+        setLoadingState(prev => ({ ...prev, subscription: false }));
+      }
+    };
+
+    const handleOneTimePurchase = async (product) => {
+      try {
+        setLoadingState(prev => ({ ...prev, purchase: true }));
+        setPaymentStatus(null);
+        
+        const origin = window.location.origin;
+        const successUrl = `${origin}?tab=setup&subtab=subscription&session_id={CHECKOUT_SESSION_ID}`;
+        const cancelUrl = `${origin}?tab=setup&subtab=subscription`;
+        
+        const response = await apiCall('payments/checkout/session', 'POST', {
+          stripe_price_id: product.stripe_price_id,
+          success_url: successUrl,
+          cancel_url: cancelUrl,
+          metadata: {
+            product_id: product.id,
+            product_name: product.name,
+            source: 'one_time_purchase'
+          }
+        });
+        
+        if (response.url) {
+          setPaymentStatus({
+            success: true,
+            message: `Demo: ${product.name} purchase initiated`,
+            details: `In production, you would be redirected to Stripe Checkout for ${product.name} ($${(product.price / 100).toFixed(2)})`
+          });
+        }
+      } catch (error) {
+        setPaymentStatus({
+          success: false,
+          message: 'Failed to initiate purchase',
+          details: error.message
+        });
+      } finally {
+        setLoadingState(prev => ({ ...prev, purchase: false }));
+      }
+    };
+
     const getDJTypeIcon = (type) => {
       switch (type) {
         case 'radio_dj':
