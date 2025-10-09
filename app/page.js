@@ -2228,7 +2228,7 @@ export default function StreetsOSApp() {
 
   // Removed malformed TracksPage function - using the proper one below
   // All orphaned JSX content removed to fix syntax errors
-              🎵 Comprehensive Track Manager
+  // (Large block of JSX removed - see proper TracksPage function below)
             </CardTitle>
             <CardDescription>
             <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
