@@ -4738,6 +4738,208 @@ export default function StreetsOSApp() {
           </CardContent>
         </Card>
 
+        {/* TikTok Analytics */}
+        <Card className="border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-pink-600" />
+              TikTok Analytics
+            </CardTitle>
+            <CardDescription>Your TikTok content performance and viral music insights</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.tiktokAnalytics ? (
+              <div className="space-y-6">
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-pink-600">
+                      {data.tiktokAnalytics.profile_overview?.total_followers?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Followers</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-rose-600">
+                      {data.tiktokAnalytics.profile_overview?.total_views?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">Total Views</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-purple-600">
+                      {data.tiktokAnalytics.profile_overview?.engagement_rate}%
+                    </div>
+                    <p className="text-sm text-muted-foreground">Engagement</p>
+                  </div>
+                  <div className="text-center p-4 bg-white rounded-lg border">
+                    <div className="text-2xl font-bold text-blue-600">
+                      +{data.tiktokAnalytics.profile_overview?.followers_growth_30d?.toLocaleString()}
+                    </div>
+                    <p className="text-sm text-muted-foreground">30d Growth</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Content Performance */}
+                  <div>
+                    <h4 className="font-medium mb-3">Content Performance</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-white rounded border">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium">Total Videos</span>
+                          <span className="font-bold text-pink-600">{data.tiktokAnalytics.content_performance?.total_videos}</span>
+                        </div>
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                          <span>Videos (30d): {data.tiktokAnalytics.content_performance?.videos_last_30d}</span>
+                          <span>Avg Views: {data.tiktokAnalytics.content_performance?.avg_views_per_video?.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      
+                      {data.tiktokAnalytics.content_performance?.top_performing_video && (
+                        <div className="p-3 bg-gradient-to-r from-pink-50 to-rose-50 rounded border">
+                          <h5 className="font-medium text-sm mb-1">Top Video</h5>
+                          <p className="text-xs text-muted-foreground mb-2">{data.tiktokAnalytics.content_performance.top_performing_video.title}</p>
+                          <div className="flex justify-between text-xs">
+                            <span>👀 {data.tiktokAnalytics.content_performance.top_performing_video.views?.toLocaleString()} views</span>
+                            <span>❤️ {data.tiktokAnalytics.content_performance.top_performing_video.likes?.toLocaleString()} likes</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Audience Demographics */}
+                  <div>
+                    <h4 className="font-medium mb-3">Audience Insights</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-white rounded border">
+                        <h5 className="font-medium text-sm mb-2">Top Territories</h5>
+                        <div className="space-y-1">
+                          {data.tiktokAnalytics.audience_insights?.top_territories?.slice(0, 3).map((territory, i) => (
+                            <div key={territory.territory} className="flex justify-between text-sm">
+                              <span>{territory.territory}</span>
+                              <span className="font-medium text-pink-600">{territory.percentage}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="p-3 bg-white rounded border">
+                        <h5 className="font-medium text-sm mb-2">Age Demographics</h5>
+                        <div className="space-y-1">
+                          {data.tiktokAnalytics.audience_insights?.age_demographics && Object.entries(data.tiktokAnalytics.audience_insights.age_demographics).slice(0, 3).map(([age, percentage]) => (
+                            <div key={age} className="flex justify-between text-sm">
+                              <span>{age} years</span>
+                              <span className="font-medium text-rose-600">{percentage}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Music Insights */}
+                {data.tiktokMusicInsights && (
+                  <div>
+                    <h4 className="font-medium mb-3">Music Promotion Impact</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-4 bg-white rounded-lg border">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium">Original Sounds Created</span>
+                          <Badge className="bg-pink-500">
+                            {data.tiktokMusicInsights.original_sounds?.total_sounds_created}
+                          </Badge>
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          Used by others: {data.tiktokMusicInsights.original_sounds?.total_usage_by_others?.toLocaleString()} times
+                        </div>
+                      </div>
+                      
+                      <div className="p-4 bg-white rounded-lg border">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-sm font-medium">Streaming Clicks</span>
+                          <Badge className="bg-rose-500">
+                            {data.tiktokMusicInsights.music_promotion_impact?.click_through_to_streaming?.toLocaleString()}
+                          </Badge>
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          From {data.tiktokMusicInsights.music_promotion_impact?.songs_promoted} promoted songs
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Recent Videos */}
+                {data.tiktokVideos?.videos && data.tiktokVideos.videos.length > 0 && (
+                  <div>
+                    <h4 className="font-medium mb-3">Recent Videos</h4>
+                    <div className="space-y-3">
+                      {data.tiktokVideos.videos.slice(0, 3).map((video, i) => (
+                        <div key={video.video_id} className="flex items-start gap-4 p-3 bg-white rounded border">
+                          <div className="w-12 h-12 bg-pink-100 rounded overflow-hidden">
+                            {video.cover_image_url && (
+                              <img 
+                                src={video.cover_image_url} 
+                                alt={video.title}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h5 className="font-medium text-sm truncate">{video.title}</h5>
+                            <p className="text-xs text-muted-foreground">{new Date(video.create_time).toLocaleDateString()}</p>
+                            <div className="flex gap-3 mt-2 text-xs">
+                              <span>👀 {video.view_count?.toLocaleString()}</span>
+                              <span>❤️ {video.like_count?.toLocaleString()}</span>
+                              <span>💬 {video.comment_count?.toLocaleString()}</span>
+                              <span>📤 {video.share_count?.toLocaleString()}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Trending Hashtags */}
+                {data.tiktokAnalytics.trending_content?.trending_hashtags && (
+                  <div>
+                    <h4 className="font-medium mb-3">Trending Hashtags</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {data.tiktokAnalytics.trending_content.trending_hashtags.slice(0, 6).map((tag, i) => (
+                        <Badge key={tag.hashtag} variant="outline" className="text-pink-600 border-pink-200">
+                          {tag.hashtag} ({tag.usage_count})
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* External Link */}
+                <div className="mt-4 text-center">
+                  <Button variant="outline" size="sm">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    View on TikTok
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">Connect Your TikTok Account</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Get detailed analytics from your TikTok content and music promotion performance
+                </p>
+                <Button>
+                  <Music className="h-4 w-4 mr-2" />
+                  Connect TikTok
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Units by Release Analytics */}
         <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
           <CardHeader>
