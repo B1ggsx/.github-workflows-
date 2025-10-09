@@ -59,7 +59,9 @@ import {
   User,
   Bell,
   Copy,
-  Lock
+  Lock,
+  ShoppingCart,
+  ExternalLink
 } from 'lucide-react';
 import {
   Chart as ChartJS,
