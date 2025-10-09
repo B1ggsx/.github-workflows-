@@ -277,7 +277,11 @@ export default function StreetsOSApp() {
         apiCall('tiktok/profile'),
         apiCall('tiktok/videos'),
         apiCall('tiktok/analytics'),
-        apiCall('tiktok/music-insights')
+        apiCall('tiktok/music-insights'),
+        apiCall('analytics/realtime'),
+        apiCall('analytics/forecasting'),
+        apiCall('analytics/cross-platform'),
+        apiCall('analytics/alerts')
       ]);
       
       setData(prev => ({
