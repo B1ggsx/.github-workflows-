@@ -3486,15 +3486,19 @@ In short: this is where you plug things in, tell the app who you are, choose you
         <div className="mobile-container mobile-py">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-yellow-500 via-yellow-400 to-orange-500 rounded-lg flex items-center justify-center">
-                <Crown className="h-5 w-5 text-white" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_artist-analytics-2/artifacts/xyvz6379_GO%20PLATINUM%20WITH%20ME%20Orange%20%20%284000%20x%204000%20px%29.png" 
+                  alt="Go Platinum With Me Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="hidden sm:block">
-                <h1 className="mobile-text-lg font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">Go Platinum With Me</h1>
-                <p className="mobile-text-xs text-muted-foreground">Music Career Acceleration Platform</p>
+                <h1 className="mobile-text-lg font-bold text-primary">Go Platinum With Me</h1>
+                <p className="mobile-text-xs text-muted-foreground">RIAA Certification Platform</p>
               </div>
               <div className="block sm:hidden">
-                <h1 className="text-lg font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">GPWM</h1>
+                <h1 className="text-lg font-bold text-primary">GPWM</h1>
               </div>
             </div>
             <div className="flex items-center gap-4">
