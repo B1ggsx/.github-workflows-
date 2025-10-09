@@ -4327,6 +4327,7 @@ export async function POST(request, { params }) {
           return NextResponse.json(result);
         }
 
+      // Music management endpoints removed - moved to GET handler
 
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
