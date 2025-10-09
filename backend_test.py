@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Music Management Endpoints Verification Test
-Testing the fixed endpoints after duplicate case statement resolution
+Bandcamp Integration Endpoints Test
+Testing the Bandcamp integration endpoints for sales, fan-funding, and analytics
 """
 
 import requests
@@ -12,13 +12,11 @@ from datetime import datetime
 # Configuration
 BASE_URL = "https://artist-analytics-2.preview.emergentagent.com/api"
 
-# Test endpoints as requested
-ENDPOINTS_TO_TEST = [
-    "music-management/releases",
-    "music-management/pitches", 
-    "analytics/riaa-certifications",
-    "analytics/kpis-rolling-28",
-    "system/notes-documents"
+# Bandcamp endpoints to test as requested
+BANDCAMP_ENDPOINTS = [
+    "bandcamp/sales",
+    "bandcamp/fan-funding", 
+    "bandcamp/analytics"
 ]
 
 def test_endpoint(endpoint):
