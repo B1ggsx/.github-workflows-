@@ -421,8 +421,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "Bandcamp Analytics Integration on AI Insights Page"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
