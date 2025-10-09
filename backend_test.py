@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Bandcamp Integration Endpoints Test
-Testing the Bandcamp integration endpoints for sales, fan-funding, and analytics
+Advanced Features Backend Testing Script
+Tests the 11 newly implemented advanced endpoints for TikTok Analytics, 
+Advanced Analytics, and Enhanced Monetization features.
 """
 
 import requests
@@ -11,13 +12,7 @@ from datetime import datetime
 
 # Configuration
 BASE_URL = "https://artist-analytics-2.preview.emergentagent.com/api"
-
-# Bandcamp endpoints to test as requested
-BANDCAMP_ENDPOINTS = [
-    "bandcamp/sales",
-    "bandcamp/fan-funding", 
-    "bandcamp/analytics"
-]
+TIMEOUT = 30
 
 def test_bandcamp_endpoint(endpoint):
     """Test a Bandcamp endpoint and validate specific data structure"""
