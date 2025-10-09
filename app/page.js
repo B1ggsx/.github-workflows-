@@ -828,6 +828,76 @@ export default function StreetsOSApp() {
         </Card>
       </div>
 
+      {/* Advanced Analytics Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Streaming Analytics Summary Card */}
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Streams (30d)</CardTitle>
+            <Music className="h-4 w-4 text-green-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {data.streamingSummary?.totals?.streams ? formatNumber(data.streamingSummary.totals.streams) : 'Loading...'}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {data.streamingSummary?.summary?.[0]?.platform && 
+                `${data.streamingSummary.summary[0].platform} leading platform`
+              }
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Sales Analytics Summary Card */}
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Sales Revenue (30d)</CardTitle>
+            <DollarSign className="h-4 w-4 text-blue-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {data.salesSummary?.totals?.revenue ? `$${data.salesSummary.totals.revenue}` : 'Loading...'}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {data.salesSummary?.totals?.units ? `${data.salesSummary.totals.units} units sold` : 'No data'}
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Ad Spend Analytics Summary Card */}
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Ad Spend (30d)</CardTitle>
+            <Target className="h-4 w-4 text-orange-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {data.adSpendSummary?.totals?.spend ? `$${data.adSpendSummary.totals.spend}` : 'Loading...'}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {data.adSpendSummary?.conversion_rate ? `${data.adSpendSummary.conversion_rate}% conversion rate` : 'No data'}
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Smart Links Analytics Summary Card */}
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Smart Link Clicks</CardTitle>
+            <Link className="h-4 w-4 text-purple-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {data.smartLinksData && data.smartLinksData.length > 0 ? 
+                formatNumber(data.smartLinksData.reduce((sum, link) => sum + (link.total_clicks || 0), 0)) : 'Loading...'}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {data.smartLinksData ? `${data.smartLinksData.length} active links` : 'No data'}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
