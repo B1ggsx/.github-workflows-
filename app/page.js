@@ -8028,7 +8028,6 @@ In short: this is where you plug things in, tell the app who you are, choose you
             <SetupPage />
           </TabsContent>
         </Tabs>
-      </div>
     </div>
   );
 }
