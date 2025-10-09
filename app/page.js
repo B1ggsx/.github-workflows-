@@ -331,7 +331,11 @@ export default function StreetsOSApp() {
         tiktokProfile,
         tiktokVideos,
         tiktokAnalytics,
-        tiktokMusicInsights
+        tiktokMusicInsights,
+        realtimeAnalytics,
+        forecastingData,
+        crossPlatformData,
+        alertsData
       }));
 
       // Check for missing data and show warnings
