@@ -5587,6 +5587,227 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(alertsData);
         }
 
+      // Enhanced Monetization Features
+      case 'stripe/advanced-plans':
+        {
+          // Enhanced subscription plans with advanced features
+          const advancedPlans = [
+            {
+              id: 'starter_v2',
+              name: 'Starter Pro',
+              price: 29,
+              interval: 'month',
+              popular: false,
+              features: [
+                'Real-time analytics dashboard',
+                'Basic AI insights & recommendations', 
+                '3 platform integrations',
+                'Monthly performance reports',
+                'Email support',
+                'Mobile app access'
+              ],
+              analytics_features: ['Basic streaming metrics', 'Simple audience insights'],
+              integrations: ['Spotify', 'Apple Music', 'YouTube Music'],
+              support_level: 'Email',
+              api_calls: 1000,
+              reports: 'Monthly'
+            },
+            {
+              id: 'professional_v2',
+              name: 'Professional',
+              price: 79,
+              interval: 'month', 
+              popular: true,
+              features: [
+                'Advanced real-time analytics',
+                'AI-powered revenue forecasting',
+                '10 platform integrations',
+                'Weekly AI insights reports',
+                'Cross-platform performance analysis',
+                'Priority support',
+                'Custom dashboard widgets',
+                'Automated alert system'
+              ],
+              analytics_features: [
+                'Advanced streaming analytics',
+                'Revenue forecasting',
+                'Cross-platform comparison',
+                'Audience demographic analysis',
+                'Competitor benchmarking'
+              ],
+              integrations: ['All streaming platforms', 'Social media', 'Radio analytics', 'TikTok insights'],
+              support_level: 'Priority Email + Chat',
+              api_calls: 10000,
+              reports: 'Weekly + Monthly'
+            },
+            {
+              id: 'enterprise_v2',
+              name: 'Enterprise',
+              price: 199,
+              interval: 'month',
+              popular: false,
+              features: [
+                'Complete analytics suite',
+                'AI music trend predictions',
+                'Unlimited platform integrations',
+                'Daily AI insights & alerts',
+                'Custom API access',
+                'Dedicated account manager',
+                'White-label options',
+                'Advanced team collaboration',
+                'Custom reporting & exports'
+              ],
+              analytics_features: [
+                'Complete analytics suite',
+                'Predictive AI modeling',
+                'Custom data exports',
+                'API access for integrations',
+                'Advanced competitor intelligence',
+                'Market trend analysis',
+                'Revenue optimization suggestions'
+              ],
+              integrations: ['Everything + Custom APIs', 'Label portal', 'Radio networks', 'PR tracking'],
+              support_level: 'Dedicated Account Manager',
+              api_calls: 'Unlimited',
+              reports: 'Daily + Weekly + Monthly + Custom'
+            }
+          ];
+
+          return NextResponse.json({ plans: advancedPlans });
+        }
+
+      case 'stripe/invoicing':
+        {
+          // Demo invoicing system for music services
+          const invoices = [
+            {
+              id: 'inv_001',
+              client_name: 'Atlantic Records',
+              service_type: 'Music Distribution Setup',
+              amount: 2500.00,
+              status: 'paid',
+              issued_date: '2024-09-15',
+              due_date: '2024-10-15',
+              paid_date: '2024-09-20',
+              items: [
+                { description: 'Spotify playlist campaign setup', quantity: 1, rate: 1500.00, amount: 1500.00 },
+                { description: 'Cross-platform optimization', quantity: 1, rate: 750.00, amount: 750.00 },
+                { description: 'Analytics dashboard setup', quantity: 1, rate: 250.00, amount: 250.00 }
+              ]
+            },
+            {
+              id: 'inv_002', 
+              client_name: 'Indie Artist Management',
+              service_type: 'Social Media Strategy',
+              amount: 1200.00,
+              status: 'pending',
+              issued_date: '2024-10-01',
+              due_date: '2024-10-31',
+              paid_date: null,
+              items: [
+                { description: 'TikTok campaign strategy', quantity: 1, rate: 800.00, amount: 800.00 },
+                { description: 'Content calendar planning', quantity: 1, rate: 400.00, amount: 400.00 }
+              ]
+            },
+            {
+              id: 'inv_003',
+              client_name: 'Rising Star Music',
+              service_type: 'Radio Promotion',
+              amount: 5000.00,
+              status: 'overdue',
+              issued_date: '2024-08-15',
+              due_date: '2024-09-15',
+              paid_date: null,
+              items: [
+                { description: 'National radio campaign', quantity: 1, rate: 3500.00, amount: 3500.00 },
+                { description: 'PR package preparation', quantity: 1, rate: 1000.00, amount: 1000.00 },
+                { description: 'Follow-up and reporting', quantity: 1, rate: 500.00, amount: 500.00 }
+              ]
+            }
+          ];
+
+          const summary = {
+            total_outstanding: invoices.filter(i => i.status !== 'paid').reduce((sum, i) => sum + i.amount, 0),
+            total_paid_this_month: invoices.filter(i => i.status === 'paid' && new Date(i.paid_date) >= new Date(Date.now() - 30*24*60*60*1000)).reduce((sum, i) => sum + i.amount, 0),
+            overdue_count: invoices.filter(i => i.status === 'overdue').length,
+            pending_count: invoices.filter(i => i.status === 'pending').length
+          };
+
+          return NextResponse.json({ invoices, summary });
+        }
+
+      case 'analytics/royalty-tracking':
+        {
+          // Demo royalty tracking and splits
+          const royaltyData = {
+            total_earnings: 24567.89,
+            pending_royalties: 3456.78,
+            splits: [
+              {
+                collaborator: 'Producer Mike Johnson',
+                role: 'Producer',
+                percentage: 20,
+                earnings_this_month: 1234.56,
+                total_earnings: 4913.58,
+                payment_method: 'Bank Transfer',
+                next_payment_date: '2024-11-01'
+              },
+              {
+                collaborator: 'Songwriter Sarah Davis',
+                role: 'Songwriter', 
+                percentage: 15,
+                earnings_this_month: 925.92,
+                total_earnings: 3687.18,
+                payment_method: 'PayPal',
+                next_payment_date: '2024-11-01'
+              },
+              {
+                collaborator: 'Vocalist Alex Rivera',
+                role: 'Featured Artist',
+                percentage: 10,
+                earnings_this_month: 617.28,
+                total_earnings: 2456.79,
+                payment_method: 'Direct Deposit',
+                next_payment_date: '2024-11-01'
+              }
+            ],
+            release_breakdown: [
+              {
+                release_title: 'Fire Track',
+                total_earnings: 12890.45,
+                artist_share: 70,
+                collaborator_shares: 30,
+                platforms: {
+                  spotify: { earnings: 5867.20, percentage: 45.5 },
+                  apple_music: { earnings: 3912.14, percentage: 30.3 },
+                  youtube_music: { earnings: 2135.67, percentage: 16.6 },
+                  other: { earnings: 975.44, percentage: 7.6 }
+                }
+              },
+              {
+                release_title: 'Acoustic Sessions EP',
+                total_earnings: 8734.22,
+                artist_share: 80,
+                collaborator_shares: 20,
+                platforms: {
+                  spotify: { earnings: 3929.40, percentage: 45.0 },
+                  apple_music: { earnings: 2620.27, percentage: 30.0 },
+                  tidal: { earnings: 1397.48, percentage: 16.0 },
+                  other: { earnings: 787.07, percentage: 9.0 }
+                }
+              }
+            ],
+            payment_schedule: {
+              frequency: 'monthly',
+              next_payment_date: '2024-11-01',
+              minimum_threshold: 100.00,
+              processing_fee: 2.5
+            }
+          };
+
+          return NextResponse.json(royaltyData);
+        }
+
       case 'system/send-queue':
         {
           try {
