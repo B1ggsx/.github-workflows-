@@ -4150,6 +4150,162 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(demoStatus);
         }
 
+      // Spotify Integration Endpoints
+      case 'spotify/auth/login':
+        {
+          const scopes = [
+            'user-read-playback-state',
+            'user-modify-playback-state', 
+            'user-read-private',
+            'streaming',
+            'user-read-email',
+            'user-top-read',
+            'user-read-recently-played'
+          ];
+
+          const authUrl = `https://accounts.spotify.com/authorize?` +
+            `client_id=${process.env.SPOTIFY_CLIENT_ID}&` +
+            `response_type=code&` +
+            `redirect_uri=${encodeURIComponent(process.env.SPOTIFY_REDIRECT_URI)}&` +
+            `scope=${encodeURIComponent(scopes.join(' '))}`;
+
+          return NextResponse.json({ auth_url: authUrl });
+        }
+
+      case 'spotify/user/profile':
+        {
+          // Demo user profile - in production, call Spotify API with access token
+          const demoProfile = {
+            id: 'demo_user_123',
+            display_name: 'Demo Artist',
+            email: 'demo@artist.com',
+            product: 'premium', // or 'free'
+            is_premium: true,
+            followers: { total: 1250 },
+            images: [{
+              url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+            }],
+            country: 'US'
+          };
+
+          return NextResponse.json(demoProfile);
+        }
+
+      case 'spotify/user/top-tracks':
+        {
+          // Demo top tracks - in production, call sp.current_user_top_tracks()
+          const demoTopTracks = {
+            items: [
+              {
+                id: 'demo_track_1',
+                name: 'Fire Track',
+                artists: [{ name: 'Demo Artist', id: 'demo_artist_1' }],
+                album: { 
+                  name: 'Demo Album',
+                  images: [{ url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300' }]
+                },
+                popularity: 85,
+                duration_ms: 180000,
+                external_urls: { spotify: 'https://open.spotify.com/track/demo' }
+              },
+              {
+                id: 'demo_track_2', 
+                name: 'Chart Climber',
+                artists: [{ name: 'Demo Artist', id: 'demo_artist_1' }],
+                album: {
+                  name: 'Greatest Hits',
+                  images: [{ url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300' }]
+                },
+                popularity: 92,
+                duration_ms: 210000,
+                external_urls: { spotify: 'https://open.spotify.com/track/demo2' }
+              }
+            ],
+            total: 2,
+            limit: 20,
+            offset: 0
+          };
+
+          return NextResponse.json(demoTopTracks);
+        }
+
+      case 'spotify/user/recent-tracks':
+        {
+          // Demo recently played - in production, call sp.current_user_recently_played()
+          const demoRecentTracks = {
+            items: [
+              {
+                track: {
+                  id: 'recent_1',
+                  name: 'Latest Hit',
+                  artists: [{ name: 'Trending Artist' }],
+                  album: {
+                    name: 'New Release',
+                    images: [{ url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300' }]
+                  }
+                },
+                played_at: new Date(Date.now() - 3600000).toISOString() // 1 hour ago
+              }
+            ]
+          };
+
+          return NextResponse.json(demoRecentTracks);
+        }
+
+      case 'spotify/search':
+        {
+          const query = request.url.split('q=')[1]?.split('&')[0] || '';
+          
+          // Demo search results - in production, call Spotify Search API
+          const demoResults = {
+            tracks: {
+              items: [
+                {
+                  id: 'search_1',
+                  name: `Search Result for "${decodeURIComponent(query)}"`,
+                  artists: [{ name: 'Search Artist', id: 'search_artist_1' }],
+                  album: {
+                    name: 'Search Album',
+                    images: [{ url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300' }]
+                  },
+                  duration_ms: 195000,
+                  popularity: 78,
+                  uri: 'spotify:track:demo_search_1'
+                }
+              ]
+            }
+          };
+
+          return NextResponse.json(demoResults);
+        }
+
+      case 'spotify/analytics':
+        {
+          // Demo Spotify analytics - in production, aggregate from Spotify for Artists API
+          const demoAnalytics = {
+            monthly_listeners: 15420,
+            total_streams: 284730,
+            top_countries: [
+              { country: 'US', listeners: 8250 },
+              { country: 'UK', listeners: 2130 },
+              { country: 'CA', listeners: 1890 }
+            ],
+            audience_age: {
+              '18-24': 35,
+              '25-34': 28,
+              '35-44': 22,
+              '45-54': 12,
+              '55+': 3
+            },
+            streaming_growth: {
+              last_28_days: 12.5,
+              last_7_days: 8.2
+            }
+          };
+
+          return NextResponse.json(demoAnalytics);
+        }
+
       case 'system/send-queue':
         {
           try {
