@@ -4306,6 +4306,170 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(demoAnalytics);
         }
 
+      // AI Automation & Workflows  
+      case 'automation/workflows':
+        {
+          const workflows = [
+            {
+              id: 'auto_pitch_generation',
+              name: 'AI Pitch Generation',
+              description: 'Automatically generate personalized pitches for radio stations and playlists',
+              status: 'active',
+              triggers: ['new_release', 'track_milestone'],
+              actions: ['generate_pitch_email', 'send_to_contacts'],
+              last_run: '2024-10-08T10:00:00Z',
+              success_rate: 78
+            },
+            {
+              id: 'social_media_automation',
+              name: 'Social Media Updates',  
+              description: 'Auto-post streaming milestones and new releases to social platforms',
+              status: 'active',
+              triggers: ['streaming_milestone', 'new_release', 'chart_update'],
+              actions: ['post_to_instagram', 'post_to_twitter', 'update_bio'],
+              last_run: '2024-10-08T08:30:00Z',
+              success_rate: 92
+            },
+            {
+              id: 'release_planning',
+              name: 'Smart Release Planning',
+              description: 'AI-powered release schedule optimization based on audience data',
+              status: 'active', 
+              triggers: ['monthly_analysis'],
+              actions: ['analyze_optimal_dates', 'suggest_marketing_budget', 'recommend_platforms'],
+              last_run: '2024-10-01T00:00:00Z',
+              success_rate: 85
+            }
+          ];
+
+          return NextResponse.json(workflows);
+        }
+
+      case 'automation/notifications':
+        {
+          const notifications = [
+            {
+              id: 'notif_1',
+              type: 'milestone_alert',
+              title: 'Streaming Milestone Reached!',
+              message: 'Your track "Fire Track" just hit 100K streams on Spotify',
+              timestamp: '2024-10-08T14:30:00Z',
+              priority: 'high',
+              read: false,
+              actions: ['share_milestone', 'create_post']
+            },
+            {
+              id: 'notif_2', 
+              type: 'pitch_response',
+              title: 'Playlist Placement Accepted',
+              message: 'Your pitch to "Indie Rock Hits" playlist was accepted for "Fire Track"',
+              timestamp: '2024-10-08T12:15:00Z',
+              priority: 'high',
+              read: false,
+              actions: ['view_playlist', 'thank_curator']
+            },
+            {
+              id: 'notif_3',
+              type: 'ai_insight',
+              title: 'AI Recommendation: Optimal Release Time',
+              message: 'Based on your audience data, Friday 3PM EST is optimal for your next release',
+              timestamp: '2024-10-08T09:00:00Z', 
+              priority: 'medium',
+              read: true,
+              actions: ['schedule_release', 'view_analysis']
+            }
+          ];
+
+          return NextResponse.json(notifications);
+        }
+
+      case 'automation/predictive-analytics':
+        {
+          const predictions = {
+            next_month_streams: {
+              predicted: 45780,
+              confidence: 85,
+              trend: 'increasing',
+              factors: [
+                'Recent playlist additions (+12%)',
+                'Social media engagement up (+8%)',
+                'Seasonal trends favorable (+5%)'
+              ]
+            },
+            optimal_release_window: {
+              start_date: '2024-11-15',
+              end_date: '2024-11-22', 
+              confidence: 78,
+              reasoning: 'High audience activity, low competition, pre-holiday boost'
+            },
+            revenue_forecast: {
+              next_quarter: 2850,
+              growth_rate: 15.2,
+              confidence: 72
+            },
+            audience_growth: {
+              predicted_new_followers: 890,
+              retention_rate: 78,
+              engagement_forecast: 'stable'
+            }
+          };
+
+          return NextResponse.json(predictions);
+        }
+
+      // Community & Networking Features
+      case 'community/artist-directory':
+        {
+          const artists = [
+            {
+              id: 'artist_1',
+              stage_name: 'Echo Valley',
+              genre: ['Indie Rock', 'Alternative'],
+              location: 'Los Angeles, CA',
+              monthly_listeners: 23400,
+              collaboration_status: 'open',
+              verified: true,
+              tags: ['guitarist', 'songwriter', 'producer'],
+              contact_preference: 'platform_message'
+            },
+            {
+              id: 'artist_2', 
+              stage_name: 'Digital Dreams',
+              genre: ['Electronic', 'Synthwave'],
+              location: 'New York, NY',
+              monthly_listeners: 18700,
+              collaboration_status: 'selective',
+              verified: false,
+              tags: ['producer', 'mixing', 'mastering'],
+              contact_preference: 'email'
+            }
+          ];
+
+          return NextResponse.json(artists);
+        }
+
+      case 'community/collaboration-requests':
+        {
+          const requests = [
+            {
+              id: 'collab_1',
+              from_artist: 'Echo Valley',
+              to_artist: 'Your Artist Profile',
+              type: 'feature_request',
+              message: 'Love your sound! Would love to collaborate on a track.',
+              status: 'pending',
+              created_at: '2024-10-07T16:00:00Z',
+              project_details: {
+                genre: 'Indie Rock',
+                timeline: '2-3 weeks',
+                split_percentage: '50/50'
+              }
+            }
+          ];
+
+          return NextResponse.json(requests);
+        }
+
       case 'system/send-queue':
         {
           try {
