@@ -249,7 +249,10 @@ export default function StreetsOSApp() {
         apiCall('spotify/analytics'),
         apiCall('automation/workflows'),
         apiCall('automation/notifications'),
-        apiCall('automation/predictive-analytics')
+        apiCall('automation/predictive-analytics'),
+        apiCall('apple-music/artist/profile'),
+        apiCall('apple-music/charts'),
+        apiCall('apple-music/analytics')
       ]);
       
       setData(prev => ({
