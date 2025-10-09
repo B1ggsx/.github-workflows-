@@ -1158,6 +1158,16 @@ export default function StreetsOSApp() {
                 </>
               )}
             </div>
+            
+            {/* Trust Signal - Data Source Badge */}
+            <div className="flex items-center justify-between mt-3 pt-2 border-t">
+              <Badge variant="outline" className="text-xs">
+                Instagram API
+              </Badge>
+              <span className="text-xs text-muted-foreground">
+                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </span>
+            </div>
           </CardContent>
         </Card>
 
