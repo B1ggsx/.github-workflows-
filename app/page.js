@@ -2227,7 +2227,9 @@ export default function StreetsOSApp() {
   };
 
   // Removed malformed TracksPage function - using the proper one below
-              Quick start: 1) Add a track, 2) Fill in distribution links, 3) Click “View Analytics” on Overview, 4) Use Release Tools to plan your launch.
+  
+  /* COMMENTED OUT ORPHANED JSX FROM MALFORMED TRACKSPAGE:
+              Quick start: 1) Add a track, 2) Fill in distribution links, 3) Click "View Analytics" on Overview, 4) Use Release Tools to plan your launch.
             </div>
 
               Professional release and distribution management for independent artists
