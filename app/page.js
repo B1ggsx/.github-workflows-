@@ -3840,14 +3840,6 @@ export default function StreetsOSApp() {
 
     return (
       <div>WinsPage - Temporarily Simplified</div>
-          <Button onClick={() => setShowAddContact(true)}>
-            <Users className="h-4 w-4 mr-2" />
-            Add Contact
-          </Button>
-        </div>
-
-        {/* Tabs for Contacts, Outreach, Wins */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <div className="w-full overflow-x-auto bg-background/70">
             <TabsList className="flex min-w-[400px] sm:min-w-0 w-full gap-2">
               <TabsTrigger value="contacts">Contacts & Wins</TabsTrigger>
