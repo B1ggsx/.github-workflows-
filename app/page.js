@@ -6054,10 +6054,27 @@ In short: this is where you plug things in, tell the app who you are, choose you
               </div>
               <Badge variant="secondary" className="bg-gradient-to-r from-yellow-100 to-orange-100 text-yellow-800 border-yellow-300">Music Career Acceleration Platform</Badge>
             </div>
-            <Button variant="ghost" size="sm" onClick={loadDashboardData}>
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh
-            </Button>
+            <div className="flex items-center gap-4">
+              {/* Notifications */}
+              <div className="relative">
+                <Button variant="ghost" size="sm">
+                  <Bell className="h-4 w-4" />
+                  {data.notifications && data.notifications.filter(n => !n.read).length > 0 && (
+                    <div className="absolute -top-1 -right-1 h-4 w-4 bg-red-500 rounded-full flex items-center justify-center">
+                      <span className="text-xs text-white font-medium">
+                        {data.notifications.filter(n => !n.read).length}
+                      </span>
+                    </div>
+                  )}
+                </Button>
+              </div>
+              
+              {/* Refresh */}
+              <Button variant="ghost" size="sm" onClick={loadDashboardData}>
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Refresh
+              </Button>
+            </div>
           </div>
         </div>
       </header>
