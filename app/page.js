@@ -5827,7 +5827,7 @@ export default function StreetsOSApp() {
       </div>
     );
 
-  const CompetitorIntelPage = () => {
+  // const CompetitorIntelPage = () => {
     return (
       <div className="space-y-6">
       {/* Market Position Overview */}
