@@ -5524,102 +5524,170 @@ In short: this is where you plug things in, tell the app who you are, choose you
 
               {/* Subscription Tab */}
               <TabsContent value="subscription" className="space-y-4">
-                {setupData.subscription && (
-                  <div className="space-y-4">
-                    {/* Current Plan */}
-                    <Card className="border-green-200 bg-green-50">
-                      <CardHeader>
-                        <CardTitle className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <Crown className="h-5 w-5 text-green-600" />
-                            Current Plan: {setupData.subscription.subscription.plan}
-                          </div>
-                          <Badge className="bg-green-500">{setupData.subscription.subscription.status}</Badge>
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="text-center">
-                            <div className="text-2xl font-bold">${setupData.subscription.subscription.amount}</div>
-                            <p className="text-sm text-muted-foreground">per {setupData.subscription.subscription.billing_cycle}</p>
-                          </div>
-                          <div className="text-center">
-                            <div className="text-lg font-semibold">{setupData.subscription.subscription.next_billing_date}</div>
-                            <p className="text-sm text-muted-foreground">Next billing</p>
-                          </div>
-                          <div className="text-center">
-                            <Button variant="outline" className="w-full">
-                              <CreditCard className="h-4 w-4 mr-2" />
-                              Manage Billing
+                {/* Current Plan Status */}
+                <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Crown className="h-5 w-5 text-blue-600" />
+                        Current Plan: Free Tier
+                      </div>
+                      <Badge variant="outline">Active</Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="text-center p-3 bg-white rounded-lg">
+                        <div className="text-2xl font-bold text-blue-600">$0</div>
+                        <p className="text-sm text-muted-foreground">per month</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg">
+                        <div className="text-lg font-semibold">No limits</div>
+                        <p className="text-sm text-muted-foreground">Demo access</p>
+                      </div>
+                      <div className="text-center">
+                        <Button variant="outline" className="w-full">
+                          <CreditCard className="h-4 w-4 mr-2" />
+                          Upgrade Plan
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Subscription Plans */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 text-purple-500" />
+                      Choose Your Plan
+                    </CardTitle>
+                    <CardDescription>Unlock advanced features and grow your music career</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {data.subscriptionPlans && data.subscriptionPlans.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {data.subscriptionPlans.map((plan) => (
+                          <div key={plan.id} className={`relative p-6 border-2 rounded-xl transition-all ${
+                            plan.popular ? 'border-purple-500 bg-purple-50' : 'border-gray-200 hover:border-gray-300'
+                          }`}>
+                            {plan.popular && (
+                              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                                <Badge className="bg-purple-500">Most Popular</Badge>
+                              </div>
+                            )}
+                            
+                            <div className="text-center mb-6">
+                              <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
+                              <div className="text-3xl font-bold">
+                                ${(plan.price / 100).toFixed(0)}
+                                <span className="text-base font-normal text-muted-foreground">/{plan.interval}</span>
+                              </div>
+                            </div>
+
+                            <ul className="space-y-3 mb-6">
+                              {plan.features.map((feature, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                  <span className="text-sm">{feature}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            <Button 
+                              className="w-full" 
+                              variant={plan.popular ? "default" : "outline"}
+                              onClick={() => handleSubscriptionUpgrade(plan)}
+                              disabled={loadingState.subscription}
+                            >
+                              {loadingState.subscription ? 'Processing...' : 'Choose Plan'}
                             </Button>
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-8">
+                        <Crown className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                        <h3 className="font-medium mb-2">Loading subscription plans...</h3>
+                        <p className="text-sm text-muted-foreground">Please wait while we fetch available plans</p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
 
-                    {/* Usage Stats */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>Usage This Month</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          {Object.entries(setupData.subscription.usage).map(([key, usage]) => (
-                            <div key={key}>
-                              <div className="flex justify-between text-sm mb-2">
-                                <span className="capitalize">{key.replace('_', ' ')}</span>
-                                <span>{usage.used} / {usage.limit}</span>
+                {/* One-Time Purchases */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <ShoppingCart className="h-5 w-5 text-green-500" />
+                      One-Time Services
+                    </CardTitle>
+                    <CardDescription>Professional services to boost your music career</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {data.oneTimeProducts && data.oneTimeProducts.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {data.oneTimeProducts.map((product) => (
+                          <div key={product.id} className="p-6 border rounded-lg hover:shadow-md transition-shadow">
+                            <div className="mb-4">
+                              <h3 className="text-lg font-semibold mb-2">{product.name}</h3>
+                              <div className="text-2xl font-bold text-green-600 mb-2">
+                                ${(product.price / 100).toFixed(0)}
                               </div>
-                              <div className="w-full bg-gray-200 rounded-full h-2">
-                                <div 
-                                  className={`h-2 rounded-full ${
-                                    (usage.used / usage.limit) > 0.8 ? 'bg-red-500' : 
-                                    (usage.used / usage.limit) > 0.6 ? 'bg-yellow-500' : 'bg-green-500'
-                                  }`}
-                                  style={{ width: `${(usage.used / usage.limit) * 100}%` }}
-                                ></div>
-                              </div>
+                              <p className="text-sm text-muted-foreground">{product.description}</p>
                             </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
 
-                    {/* Available Plans */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>Available Plans</CardTitle>
-                        <CardDescription>Upgrade or downgrade your plan anytime</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                          {setupData.subscription.available_plans.map((plan) => (
-                            <div key={plan.name} className={`p-4 border rounded-lg ${plan.current ? 'border-primary bg-primary/5' : ''}`}>
-                              <div className="text-center">
-                                <h3 className="font-bold">{plan.name}</h3>
-                                <div className="text-2xl font-bold text-primary">${plan.price}<span className="text-sm font-normal">/mo</span></div>
-                              </div>
-                              <ul className="text-sm space-y-1 mt-3">
-                                {plan.features.map((feature, i) => (
-                                  <li key={i} className="flex items-center gap-2">
-                                    <CheckCircle className="h-3 w-3 text-green-500" />
-                                    {feature}
-                                  </li>
-                                ))}
-                              </ul>
-                              <Button 
-                                className="w-full mt-4" 
-                                variant={plan.current ? "secondary" : "outline"}
-                                disabled={plan.current}
-                              >
-                                {plan.current ? 'Current Plan' : 'Select Plan'}
-                              </Button>
-                            </div>
-                          ))}
+                            <ul className="space-y-2 mb-6">
+                              {product.features.map((feature, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <CheckCircle className="h-3 w-3 text-green-500 mt-1 flex-shrink-0" />
+                                  <span className="text-sm">{feature}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            <Button 
+                              className="w-full" 
+                              variant="outline"
+                              onClick={() => handleOneTimePurchase(product)}
+                              disabled={loadingState.purchase}
+                            >
+                              {loadingState.purchase ? 'Processing...' : 'Buy Now'}
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-8">
+                        <ShoppingCart className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                        <h3 className="font-medium mb-2">Loading services...</h3>
+                        <p className="text-sm text-muted-foreground">Please wait while we fetch available services</p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Payment Status Alert */}
+                {paymentStatus && (
+                  <Card className={`border-2 ${
+                    paymentStatus.success ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
+                  }`}>
+                    <CardContent className="pt-6">
+                      <div className="flex items-center gap-3">
+                        {paymentStatus.success ? (
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                        ) : (
+                          <AlertCircle className="h-5 w-5 text-red-600" />
+                        )}
+                        <div>
+                          <p className="font-medium">{paymentStatus.message}</p>
+                          {paymentStatus.details && (
+                            <p className="text-sm text-muted-foreground">{paymentStatus.details}</p>
+                          )}
                         </div>
-                      </CardContent>
-                    </Card>
-                  </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 )}
               </TabsContent>
 
