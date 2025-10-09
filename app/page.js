@@ -2294,6 +2294,72 @@ export default function StreetsOSApp() {
     </div>
   );
 
+  const DJDiscoveryPage = () => (
+    <div className="space-y-6">
+      <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Radio className="h-6 w-6 text-blue-600" />
+            DJ & Radio Discovery Engine
+          </CardTitle>
+          <CardDescription>Find and connect with DJs and radio stations</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-6">
+            <h3 className="text-lg font-medium mb-2">DJ Discovery Loading...</h3>
+            <p className="text-sm text-muted-foreground">
+              Radio promotion and DJ outreach tools coming soon
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const InstagramMappingPage = () => (
+    <div className="space-y-6">
+      <Card className="border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Instagram className="h-6 w-6 text-pink-600" />
+            Instagram Mapping
+          </CardTitle>
+          <CardDescription>Connect and analyze your Instagram posts</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-6">
+            <h3 className="text-lg font-medium mb-2">Instagram Integration Loading...</h3>
+            <p className="text-sm text-muted-foreground">
+              Social media analytics and post mapping coming soon
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  const WinsPage = () => (
+    <div className="space-y-6">
+      <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Trophy className="h-6 w-6 text-green-600" />
+            People & Wins
+          </CardTitle>
+          <CardDescription>Manage contacts and track achievements</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-6">
+            <h3 className="text-lg font-medium mb-2">Contacts & Achievements Loading...</h3>
+            <p className="text-sm text-muted-foreground">
+              CRM and success tracking coming soon
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
   const SetupPage = () => {
     const [setupTab, setSetupTab] = useState('integrations');
     const [setupData, setSetupData] = useState({
