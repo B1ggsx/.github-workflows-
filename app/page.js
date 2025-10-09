@@ -6374,9 +6374,9 @@ In short: this is where you plug things in, tell the app who you are, choose you
                               className="w-full" 
                               variant={plan.popular ? "default" : "outline"}
                               onClick={() => handleSubscriptionUpgrade(plan)}
-                              disabled={loadingState.subscription}
+                              disabled={loading.subscription}
                             >
-                              {loadingState.subscription ? 'Processing...' : 'Choose Plan'}
+                              {loading.subscription ? 'Processing...' : 'Choose Plan'}
                             </Button>
                           </div>
                         ))}
