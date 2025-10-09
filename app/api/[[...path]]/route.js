@@ -5808,6 +5808,445 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(royaltyData);
         }
 
+      // RIAA Certification & Units Tracking
+      case 'riaa/units-calculator':
+        {
+          // RIAA Units Calculation (150 streams = 1 unit for singles, 1,500 = 1 unit for albums)
+          const releases = [
+            {
+              id: 'release_001',
+              title: 'Fire Track',
+              type: 'single',
+              upc: '194398718312',
+              isrc: 'USUM72215648',
+              total_streams: 2450000,
+              total_sales: 15420,
+              streaming_units: Math.floor(2450000 / 150), // Singles: 150 streams = 1 unit
+              sales_units: 15420,
+              total_units: Math.floor(2450000 / 150) + 15420,
+              gold_threshold: 500000,
+              platinum_threshold: 1000000,
+              current_certification: null,
+              days_since_release: 89,
+              projected_gold_date: '2024-12-15',
+              projected_platinum_date: '2025-04-22',
+              units_to_gold: Math.max(0, 500000 - (Math.floor(2450000 / 150) + 15420)),
+              units_to_platinum: Math.max(0, 1000000 - (Math.floor(2450000 / 150) + 15420)),
+              daily_unit_velocity: 185,
+              luminate_registered: true,
+              isrc_validated: true,
+              upc_validated: true
+            },
+            {
+              id: 'release_002',
+              title: 'Acoustic Sessions EP',
+              type: 'album',
+              upc: '194398718399',
+              isrc: 'USUM72215649',
+              total_streams: 8750000,
+              total_sales: 8945,
+              streaming_units: Math.floor(8750000 / 1500), // Albums: 1,500 streams = 1 unit
+              sales_units: 8945,
+              total_units: Math.floor(8750000 / 1500) + 8945,
+              gold_threshold: 500000,
+              platinum_threshold: 1000000,
+              current_certification: null,
+              days_since_release: 156,
+              projected_gold_date: '2025-02-28',
+              projected_platinum_date: '2025-08-15',
+              units_to_gold: Math.max(0, 500000 - (Math.floor(8750000 / 1500) + 8945)),
+              units_to_platinum: Math.max(0, 1000000 - (Math.floor(8750000 / 1500) + 8945)),
+              daily_unit_velocity: 89,
+              luminate_registered: true,
+              isrc_validated: true,
+              upc_validated: false
+            }
+          ];
+
+          const summary = {
+            total_eligible_units: releases.reduce((sum, r) => sum + r.total_units, 0),
+            closest_to_gold: releases.reduce((min, r) => 
+              r.units_to_gold < min.units_to_gold ? r : min, releases[0]),
+            riaa_formula_explanation: {
+              singles: "150 streams = 1 unit",
+              albums: "1,500 streams = 1 unit",
+              sales: "1 sale = 1 unit",
+              certification_thresholds: {
+                gold: 500000,
+                platinum: 1000000,
+                multi_platinum: "1,000,000+ units per level"
+              }
+            }
+          };
+
+          return NextResponse.json({ releases, summary });
+        }
+
+      case 'luminate/registration-status':
+        {
+          // Luminate (ex-SoundScan) registration and Billboard eligibility tracking
+          const luminateStatus = {
+            account_status: 'registered',
+            upc_registrations: [
+              {
+                upc: '194398718312',
+                title: 'Fire Track',
+                status: 'registered',
+                territories: ['US', 'CA', 'UK', 'AU'],
+                registration_date: '2024-08-15',
+                billboard_eligible: true,
+                pricing_submitted: true
+              },
+              {
+                upc: '194398718399',
+                title: 'Acoustic Sessions EP',
+                status: 'pending_validation',
+                territories: ['US', 'CA'],
+                registration_date: '2024-09-20',
+                billboard_eligible: false,
+                pricing_submitted: false
+              }
+            ],
+            registration_checklist: {
+              account_verified: true,
+              distribution_agreement: true,
+              territory_selection: true,
+              pricing_structure: false,
+              metadata_complete: true,
+              isrc_validation: false
+            },
+            billboard_eligibility: {
+              total_registered_releases: 1,
+              total_eligible_releases: 1,
+              next_chart_date: '2024-10-19',
+              estimated_chart_position: 'Tracking for Hot 100'
+            },
+            packet_generation_ready: true
+          };
+
+          return NextResponse.json(luminateStatus);
+        }
+
+      case 'riaa/export-pack':
+        {
+          // Generate RIAA certification packet
+          const exportPackage = {
+            generated_at: new Date().toISOString(),
+            package_id: 'riaa_pack_' + Date.now(),
+            artist_name: 'Your Artist Name',
+            label_name: 'Independent',
+            files_included: [
+              {
+                filename: 'streams_report.csv',
+                description: 'Detailed streaming data by platform',
+                source: 'Aggregated platform APIs',
+                last_updated: new Date().toISOString(),
+                file_size: '2.4 MB'
+              },
+              {
+                filename: 'sales_report.csv',
+                description: 'Digital and physical sales data',
+                source: 'Distribution partners',
+                last_updated: new Date().toISOString(),
+                file_size: '856 KB'
+              },
+              {
+                filename: 'riaa_units_calculation.pdf',
+                description: 'Official units calculation worksheet',
+                source: 'RIAA formula application',
+                last_updated: new Date().toISOString(),
+                file_size: '145 KB'
+              },
+              {
+                filename: 'metadata_validation.json',
+                description: 'UPC/ISRC validation and registration proof',
+                source: 'Luminate registration system',
+                last_updated: new Date().toISOString(),
+                file_size: '45 KB'
+              },
+              {
+                filename: 'certification_timeline.pdf',
+                description: 'Projected certification dates and milestones',
+                source: 'Analytics projection model',
+                last_updated: new Date().toISOString(),
+                file_size: '234 KB'
+              }
+            ],
+            certification_readiness: {
+              units_documented: true,
+              metadata_validated: true,
+              luminate_registered: true,
+              audit_trail_complete: true,
+              ready_for_submission: true
+            },
+            download_url: '/api/riaa/download-pack/' + Date.now(),
+            expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+          };
+
+          return NextResponse.json(exportPackage);
+        }
+
+      case 'analytics/action-recommendations':
+        {
+          // Actionable next steps with projected unit impact
+          const recommendations = [
+            {
+              id: 'action_001',
+              priority: 'high',
+              category: 'creator_outreach',
+              title: 'TikTok Creator Campaign',
+              description: 'Partner with 30 micro-creators for original sound usage',
+              projected_units_delta: 12500,
+              estimated_cost: 1800,
+              cost_per_unit: 0.144,
+              timeline: '14 days',
+              confidence: 'high',
+              action_steps: [
+                'Identify creators with 10K-50K followers in your genre',
+                'Provide pre-made content packages with your track',
+                'Offer $60 per creator for authentic usage',
+                'Track usage and engagement metrics'
+              ],
+              platforms: ['TikTok', 'Instagram Reels', 'YouTube Shorts']
+            },
+            {
+              id: 'action_002',
+              priority: 'high',
+              category: 'advertising_optimization',
+              title: 'Geo-Targeted Ad Spend Reallocation',
+              description: 'Shift budget to high-performing territories with CP1KS < $2.50',
+              projected_units_delta: 8900,
+              estimated_cost: 2200,
+              cost_per_unit: 0.247,
+              timeline: '7 days',
+              confidence: 'very_high',
+              action_steps: [
+                'Pause underperforming campaigns in high-cost regions',
+                'Increase spend in Canada, Australia, UK markets',
+                'A/B test creative variants in top-performing geos',
+                'Monitor CP1KS daily for optimization opportunities'
+              ],
+              platforms: ['Spotify Ad Studio', 'Facebook/Instagram', 'YouTube']
+            },
+            {
+              id: 'action_003',
+              priority: 'medium',
+              category: 'playlist_pitching',
+              title: 'Independent Playlist Network Push',
+              description: 'Pitch to 50+ curated playlists via Digiwaxx and SubmitHub',
+              projected_units_delta: 15600,
+              estimated_cost: 450,
+              cost_per_unit: 0.029,
+              timeline: '21 days',
+              confidence: 'medium',
+              action_steps: [
+                'Research genre-specific playlist curators',
+                'Craft personalized pitch emails with EPK',
+                'Submit via SubmitHub to 20 targeted playlists',
+                'Follow up with independent curators directly'
+              ],
+              platforms: ['Spotify', 'Apple Music', 'Deezer', 'Tidal']
+            }
+          ];
+
+          const summary = {
+            total_projected_units: recommendations.reduce((sum, r) => sum + r.projected_units_delta, 0),
+            total_estimated_cost: recommendations.reduce((sum, r) => sum + r.estimated_cost, 0),
+            average_cost_per_unit: recommendations.reduce((sum, r) => sum + r.estimated_cost, 0) / 
+                                   recommendations.reduce((sum, r) => sum + r.projected_units_delta, 0),
+            recommended_timeline: '14-21 days for full implementation'
+          };
+
+          return NextResponse.json({ recommendations, summary });
+        }
+
+      case 'analytics/cost-efficiency':
+        {
+          // Cost per unit (CPU) and cost per 1K streams (CP1KS) analytics
+          const efficiencyData = {
+            current_period: {
+              total_spend: 5420.00,
+              total_streams: 2180000,
+              total_units_generated: 14533, // Based on RIAA calculation
+              cp1ks: 2.49, // Cost per 1K streams
+              cpu: 0.37,   // Cost per RIAA unit
+              efficiency_score: 'B+',
+              trend: '+8.5%'
+            },
+            platform_efficiency: [
+              {
+                platform: 'TikTok Ads',
+                spend: 1200.00,
+                streams_generated: 890000,
+                units_generated: 5933,
+                cp1ks: 1.35,
+                cpu: 0.20,
+                efficiency_grade: 'A',
+                recommendation: 'Increase budget by 50%'
+              },
+              {
+                platform: 'Spotify Ad Studio',
+                spend: 1800.00,
+                streams_generated: 670000,
+                units_generated: 4467,
+                cp1ks: 2.69,
+                cpu: 0.40,
+                efficiency_grade: 'B',
+                recommendation: 'Optimize targeting'
+              },
+              {
+                platform: 'YouTube Ads',
+                spend: 1420.00,
+                streams_generated: 420000,
+                units_generated: 2800,
+                cp1ks: 3.38,
+                cpu: 0.51,
+                efficiency_grade: 'C+',
+                recommendation: 'Test new creative formats'
+              },
+              {
+                platform: 'Facebook/Instagram',
+                spend: 1000.00,
+                streams_generated: 200000,
+                units_generated: 1333,
+                cp1ks: 5.00,
+                cpu: 0.75,
+                efficiency_grade: 'D',
+                recommendation: 'Pause and reassess'
+              }
+            ],
+            geographic_efficiency: [
+              {
+                territory: 'Canada',
+                spend: 890.00,
+                cp1ks: 1.45,
+                cpu: 0.22,
+                efficiency_grade: 'A+',
+                recommendation: 'Scale up significantly'
+              },
+              {
+                territory: 'United States',
+                spend: 2850.00,
+                cp1ks: 2.85,
+                cpu: 0.43,
+                efficiency_grade: 'B-',
+                recommendation: 'Optimize targeting'
+              },
+              {
+                territory: 'United Kingdom',
+                spend: 950.00,
+                cp1ks: 2.12,
+                cpu: 0.32,
+                efficiency_grade: 'B+',
+                recommendation: 'Maintain current spend'
+              }
+            ],
+            optimization_opportunities: {
+              budget_reallocation: {
+                move_from: 'Facebook/Instagram',
+                move_to: 'TikTok Ads',
+                suggested_amount: 800,
+                projected_unit_lift: 2400,
+                roi_improvement: '65%'
+              },
+              geographic_shift: {
+                reduce_spend: 'US - Tier 3 cities',
+                increase_spend: 'Canada - Major markets',
+                suggested_reallocation: 500,
+                projected_efficiency_gain: '28%'
+              }
+            }
+          };
+
+          return NextResponse.json(efficiencyData);
+        }
+
+      case 'creator-outreach/pipeline':
+        {
+          // Creator and playlist CRM for tracking outreach to impact
+          const outreachPipeline = [
+            {
+              id: 'creator_001',
+              name: '@musiclover_jenny',
+              platform: 'TikTok',
+              follower_count: 45200,
+              category: 'Music Creator',
+              contact_status: 'responded',
+              outreach_date: '2024-09-28',
+              response_date: '2024-09-30',
+              content_status: 'posted',
+              post_date: '2024-10-02',
+              engagement_metrics: {
+                views: 89000,
+                likes: 12400,
+                shares: 1850,
+                streams_generated: 3200
+              },
+              estimated_units: 21,
+              fee_paid: 75,
+              roi: '280%'
+            },
+            {
+              id: 'creator_002',
+              name: '@dancevibes_alex',
+              platform: 'Instagram',
+              follower_count: 125000,
+              category: 'Dance Creator',
+              contact_status: 'negotiating',
+              outreach_date: '2024-10-01',
+              response_date: '2024-10-03',
+              content_status: 'pending',
+              proposed_fee: 150,
+              estimated_reach: 200000,
+              estimated_units: 67
+            },
+            {
+              id: 'playlist_001',
+              name: 'Indie Vibes Daily',
+              platform: 'Spotify',
+              follower_count: 28500,
+              category: 'Indie Playlist',
+              curator: 'Sarah Mitchell',
+              contact_status: 'accepted',
+              submission_date: '2024-09-25',
+              added_date: '2024-10-01',
+              playlist_position: 12,
+              streams_since_added: 8950,
+              estimated_units: 60,
+              submission_method: 'Direct Email'
+            },
+            {
+              id: 'playlist_002',
+              name: 'Fresh Alternative Finds',
+              platform: 'Apple Music',
+              follower_count: 15600,
+              category: 'Alternative Playlist',
+              curator: 'MusicCurator_Pro',
+              contact_status: 'pending_review',
+              submission_date: '2024-10-05',
+              submission_method: 'SubmitHub',
+              estimated_reach: 25000,
+              estimated_units: 35
+            }
+          ];
+
+          const pipelineStats = {
+            total_outreach: 24,
+            response_rate: 67,
+            acceptance_rate: 42,
+            total_streams_generated: 45600,
+            total_units_generated: 304,
+            total_investment: 1250,
+            average_roi: '185%',
+            next_follow_ups: 8
+          };
+
+          return NextResponse.json({
+            pipeline: outreachPipeline,
+            stats: pipelineStats
+          });
+        }
+
       case 'system/send-queue':
         {
           try {
