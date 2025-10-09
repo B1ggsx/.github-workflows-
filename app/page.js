@@ -2113,6 +2113,375 @@ export default function StreetsOSApp() {
                 )}
               </TabsContent>
 
+              {/* Releases Management Tab */}
+              <TabsContent value="releases" className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Upcoming Releases */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Calendar className="h-5 w-5 text-blue-500" />
+                        Upcoming Releases
+                      </CardTitle>
+                      <CardDescription>Scheduled releases and launch dates</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {data.upcomingReleases && data.upcomingReleases.length > 0 ? (
+                        <div className="space-y-3">
+                          {data.upcomingReleases.map((release, i) => (
+                            <div key={i} className="p-3 border rounded-lg">
+                              <div className="flex justify-between items-start mb-2">
+                                <div>
+                                  <h4 className="font-medium">{release.title}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    {release.artists?.stage_name} • {release.release_type}
+                                  </p>
+                                </div>
+                                <Badge variant={release.status === 'scheduled' ? 'default' : 'secondary'}>
+                                  {release.status}
+                                </Badge>
+                              </div>
+                              <div className="text-sm">
+                                <p><span className="text-muted-foreground">Release Date:</span> {new Date(release.release_date).toLocaleDateString()}</p>
+                                {release.labels?.name && (
+                                  <p><span className="text-muted-foreground">Label:</span> {release.labels.name}</p>
+                                )}
+                                {release.pre_save_count && (
+                                  <p><span className="text-muted-foreground">Pre-saves:</span> {release.pre_save_count.toLocaleString()}</p>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <Calendar className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h3 className="font-medium mb-2">No Upcoming Releases</h3>
+                          <p className="text-sm text-muted-foreground">Schedule your next release to see it here</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Recent Releases */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Music className="h-5 w-5 text-green-500" />
+                        Recent Releases
+                      </CardTitle>
+                      <CardDescription>Performance of recent releases</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {data.releasesData && data.releasesData.length > 0 ? (
+                        <div className="space-y-3">
+                          {data.releasesData.slice(0, 5).map((release, i) => (
+                            <div key={i} className="p-3 border rounded-lg">
+                              <div className="flex justify-between items-start mb-2">
+                                <div>
+                                  <h4 className="font-medium">{release.title}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    {release.artists?.stage_name} • {release.release_type}
+                                  </p>
+                                </div>
+                                <Badge variant="outline">{release.status}</Badge>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 text-sm">
+                                <div>
+                                  <span className="text-muted-foreground">Streams:</span>
+                                  <span className="ml-1 font-medium">{release.total_streams?.toLocaleString() || 'N/A'}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Sales:</span>
+                                  <span className="ml-1 font-medium">{release.total_sales?.toLocaleString() || 'N/A'}</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <Music className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h3 className="font-medium mb-2">No Recent Releases</h3>
+                          <p className="text-sm text-muted-foreground">Your released tracks will appear here</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              {/* Labels Management Tab */}
+              <TabsContent value="labels" className="space-y-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Building className="h-5 w-5 text-purple-500" />
+                      Record Labels & Partners
+                    </CardTitle>
+                    <CardDescription>Manage relationships with record labels and distribution partners</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {data.labelsData && data.labelsData.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {data.labelsData.map((label, i) => (
+                          <div key={i} className="p-4 border rounded-lg">
+                            <div className="flex justify-between items-start mb-3">
+                              <div>
+                                <h4 className="font-medium">{label.name}</h4>
+                                <p className="text-sm text-muted-foreground capitalize">{label.type} Label</p>
+                              </div>
+                              <Badge variant={label.active ? 'default' : 'secondary'}>
+                                {label.active ? 'Active' : 'Inactive'}
+                              </Badge>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div>
+                                <span className="text-muted-foreground">Contact:</span>
+                                <span className="ml-1">{label.contact_person}</span>
+                              </div>
+                              <div>
+                                <span className="text-muted-foreground">Email:</span>
+                                <span className="ml-1">{label.contact_email}</span>
+                              </div>
+                              <div>
+                                <span className="text-muted-foreground">Releases:</span>
+                                <span className="ml-1 font-medium">{label.releases?.count || 0}</span>
+                              </div>
+                            </div>
+                            <div className="flex gap-2 mt-3">
+                              <Button size="sm" variant="outline">Contact</Button>
+                              <Button size="sm" variant="ghost">Details</Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-8">
+                        <Building className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                        <h3 className="font-medium mb-2">No Labels Connected</h3>
+                        <p className="text-sm text-muted-foreground mb-4">Connect with record labels to manage your releases</p>
+                        <Button>Add Label</Button>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Pitches Management Tab */}
+              <TabsContent value="pitches" className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Pitch Summary */}
+                  <Card className="lg:col-span-1">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Target className="h-5 w-5 text-orange-500" />
+                        Pitch Summary
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {data.pitchSummary ? (
+                        <div className="space-y-4">
+                          <div className="text-center p-3 bg-orange-50 rounded-lg">
+                            <div className="text-2xl font-bold text-orange-600">{data.pitchSummary.success_rate}%</div>
+                            <p className="text-sm text-muted-foreground">Success Rate</p>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2 text-center">
+                            <div className="p-2 bg-green-50 rounded">
+                              <div className="font-bold text-green-600">{data.pitchSummary.accepted}</div>
+                              <div className="text-xs">Accepted</div>
+                            </div>
+                            <div className="p-2 bg-yellow-50 rounded">
+                              <div className="font-bold text-yellow-600">{data.pitchSummary.pending}</div>
+                              <div className="text-xs">Pending</div>
+                            </div>
+                            <div className="p-2 bg-red-50 rounded">
+                              <div className="font-bold text-red-600">{data.pitchSummary.rejected}</div>
+                              <div className="text-xs">Rejected</div>
+                            </div>
+                          </div>
+                          <div className="text-sm">
+                            <p><span className="text-muted-foreground">Total Pitches:</span> {data.pitchSummary.total_pitches}</p>
+                            <p><span className="text-muted-foreground">Avg Response:</span> {data.pitchSummary.response_time_avg}</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <Target className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                          <p className="text-sm text-muted-foreground">No pitch data available</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Recent Pitches */}
+                  <Card className="lg:col-span-2">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Mail className="h-5 w-5 text-blue-500" />
+                        Recent Pitches
+                      </CardTitle>
+                      <CardDescription>Track your outreach efforts and responses</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {data.pitchesData && data.pitchesData.length > 0 ? (
+                        <div className="space-y-3">
+                          {data.pitchesData.slice(0, 6).map((pitch, i) => (
+                            <div key={i} className="p-3 border rounded-lg">
+                              <div className="flex justify-between items-start mb-2">
+                                <div>
+                                  <h4 className="font-medium">{pitch.release_title}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    To: {pitch.contact_name} at {pitch.organization}
+                                  </p>
+                                </div>
+                                <div className="text-right">
+                                  <Badge variant={
+                                    pitch.status === 'accepted' ? 'default' :
+                                    pitch.status === 'pending' ? 'secondary' : 'destructive'
+                                  }>
+                                    {pitch.status}
+                                  </Badge>
+                                  <p className="text-xs text-muted-foreground mt-1 capitalize">
+                                    {pitch.pitch_type.replace('_', ' ')}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className="text-sm">
+                                <p><span className="text-muted-foreground">Sent:</span> {new Date(pitch.sent_date).toLocaleDateString()}</p>
+                                {pitch.response_date && (
+                                  <p><span className="text-muted-foreground">Response:</span> {new Date(pitch.response_date).toLocaleDateString()}</p>
+                                )}
+                                {pitch.notes && (
+                                  <p className="mt-1 text-muted-foreground italic">"{pitch.notes}"</p>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <Mail className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h3 className="font-medium mb-2">No Pitches Yet</h3>
+                          <p className="text-sm text-muted-foreground mb-4">Start pitching your music to radio, playlists, and press</p>
+                          <Button>Create Pitch</Button>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              {/* Tours Management Tab */}
+              <TabsContent value="tours" className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Upcoming Tours */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <MapPin className="h-5 w-5 text-red-500" />
+                        Upcoming Tours & Shows
+                      </CardTitle>
+                      <CardDescription>Scheduled performances and tour dates</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {data.upcomingTours && data.upcomingTours.length > 0 ? (
+                        <div className="space-y-3">
+                          {data.upcomingTours.map((tour, i) => (
+                            <div key={i} className="p-4 border rounded-lg">
+                              <div className="flex justify-between items-start mb-2">
+                                <div>
+                                  <h4 className="font-medium">{tour.tour_name}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    {new Date(tour.start_date).toLocaleDateString()} - {new Date(tour.end_date).toLocaleDateString()}
+                                  </p>
+                                </div>
+                                <Badge variant="outline">{tour.status}</Badge>
+                              </div>
+                              <div className="text-sm">
+                                <p><span className="text-muted-foreground">Shows:</span> {tour.total_shows}</p>
+                                <p><span className="text-muted-foreground">Cities:</span> {tour.cities?.join(', ')}</p>
+                                {tour.venue_type && (
+                                  <p><span className="text-muted-foreground">Venue Type:</span> {tour.venue_type}</p>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <MapPin className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h3 className="font-medium mb-2">No Upcoming Tours</h3>
+                          <p className="text-sm text-muted-foreground">Schedule tour dates to see them here</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Tour History */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Trophy className="h-5 w-5 text-yellow-500" />
+                        Tour History & Performance
+                      </CardTitle>
+                      <CardDescription>Past tour results and statistics</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {data.toursData && data.toursData.length > 0 ? (
+                        <div className="space-y-3">
+                          {data.toursData.map((tour, i) => (
+                            <div key={i} className="p-4 border rounded-lg">
+                              <div className="flex justify-between items-start mb-2">
+                                <div>
+                                  <h4 className="font-medium">{tour.tour_name}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    {new Date(tour.start_date).toLocaleDateString()} - {new Date(tour.end_date).toLocaleDateString()}
+                                  </p>
+                                </div>
+                                <Badge variant={tour.status === 'completed' ? 'default' : 'secondary'}>
+                                  {tour.status}
+                                </Badge>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2 text-sm">
+                                <div>
+                                  <span className="text-muted-foreground">Shows:</span>
+                                  <span className="ml-1 font-medium">{tour.total_shows}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Capacity:</span>
+                                  <span className="ml-1 font-medium">{tour.total_capacity?.toLocaleString()}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Sold:</span>
+                                  <span className="ml-1 font-medium">{tour.tickets_sold?.toLocaleString()}</span>
+                                </div>
+                                <div>
+                                  <span className="text-muted-foreground">Revenue:</span>
+                                  <span className="ml-1 font-medium">${(tour.revenue_actual || tour.revenue_projected)?.toLocaleString()}</span>
+                                </div>
+                              </div>
+                              {tour.cities && (
+                                <p className="text-sm mt-2">
+                                  <span className="text-muted-foreground">Cities:</span> {tour.cities.join(', ')}
+                                </p>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-6">
+                          <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h3 className="font-medium mb-2">No Tour History</h3>
+                          <p className="text-sm text-muted-foreground mb-4">Your completed tours will appear here</p>
+                          <Button>Plan Tour</Button>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
               {/* Release Tools Tab */}
               <TabsContent value="release-tools" className="space-y-4">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
