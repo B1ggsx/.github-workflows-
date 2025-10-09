@@ -4470,6 +4470,212 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(requests);
         }
 
+      // Apple Music Connect Integration Endpoints
+      case 'apple-music/token':
+        {
+          // Demo token generation - in production, use actual JWT signing
+          const demoToken = {
+            token: `demo_apple_music_token_${Date.now()}`,
+            expires_in: 900, // 15 minutes
+            token_type: 'Bearer'
+          };
+
+          return NextResponse.json(demoToken);
+        }
+
+      case 'apple-music/artist/profile':
+        {
+          // Demo artist profile - in production, call Apple Music API
+          const demoProfile = {
+            data: [{
+              id: 'demo_artist_apple_1',
+              type: 'artists',
+              attributes: {
+                name: 'Demo Artist',
+                genreNames: ['Alternative', 'Indie Rock'],
+                artwork: {
+                  url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+                },
+                editorialNotes: {
+                  standard: 'Rising indie artist with a unique sound that blends alternative rock with electronic elements.',
+                  short: 'Rising indie artist with unique alternative rock sound.'
+                },
+                url: 'https://music.apple.com/artist/demo-artist/123456789'
+              }
+            }]
+          };
+
+          return NextResponse.json(demoProfile);
+        }
+
+      case 'apple-music/artist/albums':
+        {
+          // Demo artist albums - in production, call Apple Music API
+          const demoAlbums = {
+            data: [
+              {
+                id: 'demo_album_1',
+                type: 'albums',
+                attributes: {
+                  name: 'Fire Tracks Collection',
+                  artistName: 'Demo Artist',
+                  releaseDate: '2024-09-15',
+                  trackCount: 10,
+                  artwork: {
+                    url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+                  },
+                  genreNames: ['Alternative', 'Indie Rock'],
+                  url: 'https://music.apple.com/album/fire-tracks/123456'
+                }
+              },
+              {
+                id: 'demo_album_2',
+                type: 'albums', 
+                attributes: {
+                  name: 'Greatest Hits Remastered',
+                  artistName: 'Demo Artist',
+                  releaseDate: '2024-06-01',
+                  trackCount: 15,
+                  artwork: {
+                    url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300'
+                  },
+                  genreNames: ['Alternative', 'Rock'],
+                  url: 'https://music.apple.com/album/greatest-hits/123457'
+                }
+              }
+            ]
+          };
+
+          return NextResponse.json(demoAlbums);
+        }
+
+      case 'apple-music/search':
+        {
+          const searchTerm = request.url.split('term=')[1]?.split('&')[0] || '';
+          
+          // Demo search results - in production, call Apple Music Search API
+          const demoResults = {
+            results: {
+              artists: {
+                data: [
+                  {
+                    id: 'search_apple_1',
+                    type: 'artists',
+                    attributes: {
+                      name: `Search Result: ${decodeURIComponent(searchTerm)}`,
+                      genreNames: ['Pop', 'Alternative'],
+                      artwork: {
+                        url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+                      }
+                    }
+                  },
+                  {
+                    id: 'search_apple_2',
+                    type: 'artists',
+                    attributes: {
+                      name: 'Related Artist',
+                      genreNames: ['Indie', 'Rock'],
+                      artwork: {
+                        url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300'
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          };
+
+          return NextResponse.json(demoResults);
+        }
+
+      case 'apple-music/charts':
+        {
+          // Demo Apple Music charts - in production, call Apple Music Charts API
+          const demoCharts = {
+            results: {
+              albums: {
+                data: [
+                  {
+                    id: 'chart_album_1',
+                    type: 'albums',
+                    attributes: {
+                      name: 'Chart Topper Album',
+                      artistName: 'Popular Artist',
+                      artwork: {
+                        url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+                      },
+                      genreNames: ['Pop']
+                    }
+                  },
+                  {
+                    id: 'chart_album_2', 
+                    type: 'albums',
+                    attributes: {
+                      name: 'Rising Hit Collection',
+                      artistName: 'Trending Artist',
+                      artwork: {
+                        url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300'
+                      },
+                      genreNames: ['Alternative']
+                    }
+                  }
+                ]
+              },
+              songs: {
+                data: [
+                  {
+                    id: 'chart_song_1',
+                    type: 'songs',
+                    attributes: {
+                      name: 'Number One Hit',
+                      artistName: 'Chart Artist',
+                      durationInMillis: 195000,
+                      artwork: {
+                        url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300'
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          };
+
+          return NextResponse.json(demoCharts);
+        }
+
+      case 'apple-music/analytics':
+        {
+          // Demo Apple Music analytics - in production, aggregate from Apple Music for Artists
+          const demoAnalytics = {
+            streams_total: 567890,
+            plays_last_30_days: 45230,
+            listeners_monthly: 23456,
+            top_territories: [
+              { territory: 'United States', plays: 18920 },
+              { territory: 'United Kingdom', plays: 8340 },
+              { territory: 'Canada', plays: 6789 }
+            ],
+            audience_age_groups: {
+              '16-24': 28,
+              '25-34': 35,
+              '35-44': 22,
+              '45-54': 12,
+              '55+': 3
+            },
+            top_albums: [
+              { name: 'Fire Tracks Collection', plays: 234567 },
+              { name: 'Greatest Hits Remastered', plays: 123456 }
+            ],
+            growth_metrics: {
+              plays_growth_7d: 8.5,
+              plays_growth_30d: 15.2,
+              listeners_growth_30d: 12.8
+            }
+          };
+
+          return NextResponse.json(demoAnalytics);
+        }
+
       case 'system/send-queue':
         {
           try {
