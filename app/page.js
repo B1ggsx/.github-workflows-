@@ -246,7 +246,10 @@ export default function StreetsOSApp() {
         apiCall('payments/one-time-products'),
         apiCall('spotify/user/profile'),
         apiCall('spotify/user/top-tracks'),
-        apiCall('spotify/analytics')
+        apiCall('spotify/analytics'),
+        apiCall('automation/workflows'),
+        apiCall('automation/notifications'),
+        apiCall('automation/predictive-analytics')
       ]);
       
       setData(prev => ({
