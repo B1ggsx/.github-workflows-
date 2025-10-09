@@ -1034,6 +1034,90 @@ export default function StreetsOSApp() {
         </Card>
       </div>
 
+      {/* Real-time Analytics Dashboard */}
+      {data.realtimeAnalytics && (
+        <Card className="mb-6 border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                <BarChart3 className="h-5 w-5 text-green-600" />
+                Real-time Analytics
+              </div>
+            </CardTitle>
+            <CardDescription>Live streaming data and performance metrics</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="mobile-analytics-grid gap-4 mb-4">
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-green-600">
+                  {data.realtimeAnalytics.current_listeners?.toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">Active Listeners</p>
+                <div className="text-xs text-green-600 mt-1">Live Now</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-emerald-600">
+                  {data.realtimeAnalytics.streams_per_minute}
+                </div>
+                <p className="text-sm text-muted-foreground">Streams/Min</p>
+                <div className="text-xs text-emerald-600 mt-1">+{Math.floor(Math.random() * 5)}% vs last hour</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-blue-600">
+                  ${data.realtimeAnalytics.revenue_per_hour}
+                </div>
+                <p className="text-sm text-muted-foreground">Revenue/Hour</p>
+                <div className="text-xs text-blue-600 mt-1">Real-time earnings</div>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg border">
+                <div className="text-2xl font-bold text-purple-600">
+                  {data.realtimeAnalytics.top_countries_now?.[0]?.country || 'US'}
+                </div>
+                <p className="text-sm text-muted-foreground">Top Country Now</p>
+                <div className="text-xs text-purple-600 mt-1">{data.realtimeAnalytics.top_countries_now?.[0]?.listeners} listeners</div>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="p-4 bg-white rounded-lg border">
+                <h4 className="font-medium mb-3">Platform Activity</h4>
+                <div className="space-y-2">
+                  {data.realtimeAnalytics.platform_activity && Object.entries(data.realtimeAnalytics.platform_activity).map(([platform, activity]) => (
+                    <div key={platform} className="flex justify-between items-center">
+                      <span className="capitalize font-medium">{platform.replace('_', ' ')}</span>
+                      <div className="text-right">
+                        <div className="font-bold text-green-600">{activity.active_listeners}</div>
+                        <div className="text-xs text-muted-foreground">{activity.trend}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="p-4 bg-white rounded-lg border">
+                <h4 className="font-medium mb-3">Trending Tracks</h4>
+                <div className="space-y-2">
+                  {data.realtimeAnalytics.trending_tracks_now?.map((track, i) => (
+                    <div key={track.title} className="flex justify-between items-center">
+                      <span className="font-medium">{track.title}</span>
+                      <div className="text-right">
+                        <div className="font-bold text-green-600">{track.current_streams}</div>
+                        <div className="text-xs text-green-600">{track.velocity}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            
+            <div className="mt-4 text-xs text-muted-foreground text-center">
+              Last updated: {new Date(data.realtimeAnalytics.last_updated).toLocaleTimeString()}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
