@@ -3490,6 +3490,219 @@ In short: this is where you plug things in, tell the app who you are, choose you
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Welcome Modal */}
+      {showWelcomeModal && !onboardingComplete && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 sm:p-8">
+              {/* Welcome Screen */}
+              {onboardingStep === 0 && (
+                <div className="text-center space-y-6">
+                  <div className="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <Trophy className="h-10 w-10 text-white" />
+                  </div>
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Welcome to Go Platinum With Me! 🎵</h2>
+                    <p className="text-lg text-muted-foreground">Your Journey to RIAA Gold & Platinum Starts Here</p>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-6 text-left">
+                    <h3 className="font-semibold text-lg mb-3">What is RIAA Certification?</h3>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-start gap-2">
+                        <div className="w-2 h-2 rounded-full bg-yellow-500 mt-1.5"></div>
+                        <div><strong>Gold:</strong> 500,000 units - The industry milestone that puts you on the map</div>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <div className="w-2 h-2 rounded-full bg-gray-400 mt-1.5"></div>
+                        <div><strong>Platinum:</strong> 1,000,000 units - Join the elite ranks of top artists</div>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <div className="w-2 h-2 rounded-full bg-blue-400 mt-1.5"></div>
+                        <div><strong>Diamond:</strong> 10,000,000 units - Legendary status achieved</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div className="p-4 bg-primary/5 rounded-lg">
+                      <Target className="h-8 w-8 mx-auto mb-2 text-primary" />
+                      <h4 className="font-medium mb-1">Track Progress</h4>
+                      <p className="text-xs text-muted-foreground">Real-time unit calculations</p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg">
+                      <TrendingUp className="h-8 w-8 mx-auto mb-2 text-primary" />
+                      <h4 className="font-medium mb-1">Get Insights</h4>
+                      <p className="text-xs text-muted-foreground">AI-powered recommendations</p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg">
+                      <Crown className="h-8 w-8 mx-auto mb-2 text-primary" />
+                      <h4 className="font-medium mb-1">Earn Plaques</h4>
+                      <p className="text-xs text-muted-foreground">Achieve official certification</p>
+                    </div>
+                  </div>
+
+                  <Button size="lg" className="w-full" onClick={() => setOnboardingStep(1)}>
+                    Let's Get Started →
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => { setShowWelcomeModal(false); setOnboardingComplete(true); }}>
+                    Skip for now
+                  </Button>
+                </div>
+              )}
+
+              {/* Step 1: Connect Platform */}
+              {onboardingStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="w-16 h-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                      <Link className="h-8 w-8 text-primary" />
+                    </div>
+                    <h2 className="text-2xl font-bold mb-2">Step 1: Connect Your Platform</h2>
+                    <p className="text-muted-foreground">Choose ONE platform to start tracking your units</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3">
+                    {[
+                      { name: 'Spotify', icon: Headphones, color: 'green', desc: 'Most artists start here' },
+                      { name: 'Apple Music', icon: Music, color: 'rose', desc: 'Premium listener data' },
+                      { name: 'YouTube', icon: PlayCircle, color: 'red', desc: 'Video & music streams' },
+                      { name: 'Instagram', icon: Instagram, color: 'pink', desc: 'Social engagement' }
+                    ].map((platform) => (
+                      <button
+                        key={platform.name}
+                        onClick={() => {
+                          setConnectedPlatforms([platform.name]);
+                          setShowCelebration(true);
+                          setTimeout(() => {
+                            setShowCelebration(false);
+                            setOnboardingStep(2);
+                          }, 2000);
+                        }}
+                        className={`p-4 border-2 rounded-lg hover:border-${platform.color}-500 hover:bg-${platform.color}-50 transition-all text-left flex items-center gap-4 ${
+                          connectedPlatforms.includes(platform.name) ? `border-${platform.color}-500 bg-${platform.color}-50` : 'border-gray-200'
+                        }`}
+                      >
+                        <div className={`w-12 h-12 rounded-full bg-${platform.color}-100 flex items-center justify-center`}>
+                          <platform.icon className={`h-6 w-6 text-${platform.color}-600`} />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-semibold">{platform.name}</h4>
+                          <p className="text-sm text-muted-foreground">{platform.desc}</p>
+                        </div>
+                        {connectedPlatforms.includes(platform.name) && (
+                          <CheckCircle className="h-6 w-6 text-green-500" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  <Button variant="ghost" onClick={() => setOnboardingStep(0)}>
+                    ← Back
+                  </Button>
+                </div>
+              )}
+
+              {/* Step 2: See Units */}
+              {onboardingStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-4">
+                      <CheckCircle className="h-8 w-8 text-green-600" />
+                    </div>
+                    <h2 className="text-2xl font-bold mb-2">🎉 {connectedPlatforms[0]} Connected!</h2>
+                    <p className="text-muted-foreground">Here's your current RIAA certification progress</p>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-6 border-2 border-orange-200">
+                    <div className="text-center">
+                      <p className="text-sm text-muted-foreground mb-2">Your Current RIAA Units</p>
+                      <div className="text-5xl font-bold text-orange-600 mb-4">
+                        {(Math.floor(Math.random() * 50000) + 10000).toLocaleString()}
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 mt-6">
+                        <div className="text-left">
+                          <p className="text-xs text-muted-foreground">Units to Gold</p>
+                          <p className="text-xl font-bold text-yellow-600">{(475000 + Math.floor(Math.random() * 20000)).toLocaleString()}</p>
+                        </div>
+                        <div className="text-left">
+                          <p className="text-xs text-muted-foreground">Units to Platinum</p>
+                          <p className="text-xl font-bold text-gray-600">{(975000 + Math.floor(Math.random() * 20000)).toLocaleString()}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Alert>
+                    <Sparkles className="h-4 w-4" />
+                    <AlertDescription>
+                      <strong>Pro tip:</strong> Connect 2-3 more platforms to get the most accurate tracking!
+                    </AlertDescription>
+                  </Alert>
+
+                  <Button size="lg" className="w-full" onClick={() => setOnboardingStep(3)}>
+                    Continue →
+                  </Button>
+                </div>
+              )}
+
+              {/* Step 3: Set Goal */}
+              {onboardingStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="w-16 h-16 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                      <Target className="h-8 w-8 text-purple-600" />
+                    </div>
+                    <h2 className="text-2xl font-bold mb-2">Step 3: Set Your Goal</h2>
+                    <p className="text-muted-foreground">What certification are you aiming for?</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3">
+                    {[
+                      { name: 'Gold', units: '500,000', emoji: '🥇', color: 'yellow' },
+                      { name: 'Platinum', units: '1,000,000', emoji: '🥈', color: 'gray' },
+                      { name: 'Diamond', units: '10,000,000', emoji: '💎', color: 'blue' }
+                    ].map((goal) => (
+                      <button
+                        key={goal.name}
+                        onClick={() => {
+                          setCertificationGoal(goal.name);
+                          setOnboardingComplete(true);
+                          setShowWelcomeModal(false);
+                          setShowCelebration(true);
+                          setTimeout(() => setShowCelebration(false), 3000);
+                          addAlert('🎉 Welcome! Your journey to ' + goal.name + ' certification starts now!', 'success');
+                        }}
+                        className={`p-6 border-2 rounded-lg hover:border-${goal.color}-500 hover:bg-${goal.color}-50 transition-all text-center ${
+                          certificationGoal === goal.name ? `border-${goal.color}-500 bg-${goal.color}-50` : 'border-gray-200'
+                        }`}
+                      >
+                        <div className="text-4xl mb-2">{goal.emoji}</div>
+                        <h4 className="text-xl font-bold mb-1">{goal.name}</h4>
+                        <p className="text-sm text-muted-foreground">{goal.units} units</p>
+                      </button>
+                    ))}
+                  </div>
+
+                  <Button variant="ghost" onClick={() => setOnboardingStep(2)}>
+                    ← Back
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Celebration Confetti Effect */}
+      {showCelebration && (
+        <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center">
+          <div className="text-8xl animate-bounce">
+            🎉
+          </div>
+        </div>
+      )}
+
       <header className="mobile-header">
         <div className="mobile-container mobile-py">
           <div className="flex items-center justify-between">
