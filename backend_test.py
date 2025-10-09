@@ -615,6 +615,316 @@ class BackendTester:
             else:
                 self.log_result(test_name, False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
 
+    def test_music_analytics_enhancement_endpoints(self):
+        """Test newly implemented Music Analytics Enhancement endpoints"""
+        print("\n🎵 Testing Music Analytics Enhancement Endpoints...")
+        
+        # Stream Analytics Endpoints
+        print("  📊 Testing Stream Analytics...")
+        
+        # Test streams endpoint (30-day data)
+        response, response_time = self.make_request('GET', '/analytics/streams')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Stream Analytics - 30-day data",
+                    True,
+                    f"Stream data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Stream Analytics - 30-day data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Stream Analytics - 30-day data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test streams daily endpoint
+        response, response_time = self.make_request('GET', '/analytics/streams/daily')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Stream Analytics - Daily data",
+                    True,
+                    f"Daily stream data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Stream Analytics - Daily data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Stream Analytics - Daily data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test streams summary endpoint
+        response, response_time = self.make_request('GET', '/analytics/streams/summary')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_summary = 'summary' in data
+                has_totals = 'totals' in data
+                summary_count = len(data.get('summary', [])) if has_summary else 0
+                self.log_result(
+                    "Stream Analytics - Summary",
+                    True,
+                    f"Stream summary retrieved. Has summary: {has_summary}, Has totals: {has_totals}, Summary items: {summary_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Stream Analytics - Summary", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Stream Analytics - Summary", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Sales Analytics Endpoints
+        print("  💰 Testing Sales Analytics...")
+        
+        # Test sales endpoint (30-day data)
+        response, response_time = self.make_request('GET', '/analytics/sales')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Sales Analytics - 30-day data",
+                    True,
+                    f"Sales data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Sales Analytics - 30-day data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Sales Analytics - 30-day data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test sales daily endpoint
+        response, response_time = self.make_request('GET', '/analytics/sales/daily')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Sales Analytics - Daily data",
+                    True,
+                    f"Daily sales data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Sales Analytics - Daily data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Sales Analytics - Daily data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test sales summary endpoint
+        response, response_time = self.make_request('GET', '/analytics/sales/summary')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_summary = 'summary' in data
+                has_totals = 'totals' in data
+                summary_count = len(data.get('summary', [])) if has_summary else 0
+                self.log_result(
+                    "Sales Analytics - Summary",
+                    True,
+                    f"Sales summary retrieved. Has summary: {has_summary}, Has totals: {has_totals}, Summary items: {summary_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Sales Analytics - Summary", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Sales Analytics - Summary", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Ad Spend Analytics Endpoints
+        print("  📊 Testing Ad Spend Analytics...")
+        
+        # Test adspend endpoint (30-day data)
+        response, response_time = self.make_request('GET', '/analytics/adspend')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Ad Spend Analytics - 30-day data",
+                    True,
+                    f"Ad spend data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Ad Spend Analytics - 30-day data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Ad Spend Analytics - 30-day data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test adspend daily endpoint
+        response, response_time = self.make_request('GET', '/analytics/adspend/daily')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Ad Spend Analytics - Daily data",
+                    True,
+                    f"Daily ad spend data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Ad Spend Analytics - Daily data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Ad Spend Analytics - Daily data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test adspend summary endpoint
+        response, response_time = self.make_request('GET', '/analytics/adspend/summary')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                has_summary = 'summary' in data
+                has_totals = 'totals' in data
+                summary_count = len(data.get('summary', [])) if has_summary else 0
+                self.log_result(
+                    "Ad Spend Analytics - Summary",
+                    True,
+                    f"Ad spend summary retrieved. Has summary: {has_summary}, Has totals: {has_totals}, Summary items: {summary_count}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Ad Spend Analytics - Summary", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Ad Spend Analytics - Summary", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Smart Links Analytics Endpoints
+        print("  🔗 Testing Smart Links Analytics...")
+        
+        # Test smartlinks endpoint
+        response, response_time = self.make_request('GET', '/analytics/smartlinks')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Smart Links - Links with click data",
+                    True,
+                    f"Smart links data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Smart Links - Links with click data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Smart Links - Links with click data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test smartlinks clicks endpoint
+        response, response_time = self.make_request('GET', '/analytics/smartlinks/clicks')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Smart Links - 30-day click data",
+                    True,
+                    f"Smart links clicks retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Smart Links - 30-day click data", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Smart Links - 30-day click data", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Chart Performance Endpoint
+        print("  📈 Testing Chart Performance...")
+        
+        response, response_time = self.make_request('GET', '/analytics/charts')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                self.log_result(
+                    "Chart Performance - Chart positions",
+                    True,
+                    f"Chart performance data retrieved. Records: {record_count}, Is array: {is_array}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Chart Performance - Chart positions", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Chart Performance - Chart positions", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Platform Management Endpoint
+        print("  🏢 Testing Platform Management...")
+        
+        response, response_time = self.make_request('GET', '/analytics/platforms')
+        if response and response.status_code == 200:
+            try:
+                data = response.json()
+                is_array = isinstance(data, list)
+                record_count = len(data) if is_array else 0
+                # Check for expected platform structure
+                has_valid_structure = False
+                if is_array and record_count > 0:
+                    first_platform = data[0]
+                    required_fields = ['id', 'name', 'category', 'active']
+                    has_valid_structure = all(field in first_platform for field in required_fields)
+                
+                self.log_result(
+                    "Platform Management - Available platforms",
+                    True,
+                    f"Platforms data retrieved. Records: {record_count}, Is array: {is_array}, Valid structure: {has_valid_structure}",
+                    response_time,
+                    response.status_code
+                )
+            except json.JSONDecodeError:
+                self.log_result("Platform Management - Available platforms", False, "Invalid JSON response", response_time, response.status_code)
+        else:
+            self.log_result("Platform Management - Available platforms", False, f"Request failed: {response.status_code if response else 'No response'}", response_time)
+
+        # Test response times for performance
+        print("  ⚡ Testing Analytics Endpoints Performance...")
+        
+        analytics_endpoints = [
+            '/analytics/streams/summary',
+            '/analytics/sales/summary',
+            '/analytics/adspend/summary',
+            '/analytics/smartlinks',
+            '/analytics/charts',
+            '/analytics/platforms'
+        ]
+        
+        total_time = 0
+        fast_endpoints = 0
+        
+        for endpoint in analytics_endpoints:
+            response, response_time = self.make_request('GET', endpoint)
+            total_time += response_time
+            
+            if response and response.status_code == 200 and response_time < 500:
+                fast_endpoints += 1
+        
+        avg_time = (total_time / len(analytics_endpoints)) * 1000  # Convert to ms
+        performance_score = (fast_endpoints / len(analytics_endpoints)) * 100
+        
+        self.log_result(
+            "Analytics Endpoints Performance",
+            performance_score >= 80,  # 80% of endpoints should be fast
+            f"Avg response time: {avg_time:.1f}ms, Fast endpoints: {fast_endpoints}/{len(analytics_endpoints)} ({performance_score:.1f}%)",
+            avg_time / 1000,
+            200
+        )
+
     def test_error_handling_security(self):
         """Test error handling and security measures"""
         print("\n🔒 Testing Error Handling & Security...")
