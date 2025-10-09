@@ -5346,6 +5346,247 @@ alter table public.ig_media_cache disable row level security;`.trim();
           return NextResponse.json(musicInsights);
         }
 
+      // Real-time Analytics and Advanced Features
+      case 'analytics/realtime':
+        {
+          // Demo real-time streaming data
+          const realtimeData = {
+            current_listeners: Math.floor(Math.random() * 2000) + 500,
+            streams_per_minute: Math.floor(Math.random() * 50) + 10,
+            revenue_per_hour: (Math.random() * 15 + 5).toFixed(2),
+            top_countries_now: [
+              { country: 'United States', listeners: Math.floor(Math.random() * 300) + 100 },
+              { country: 'United Kingdom', listeners: Math.floor(Math.random() * 150) + 50 },
+              { country: 'Canada', listeners: Math.floor(Math.random() * 100) + 30 },
+              { country: 'Australia', listeners: Math.floor(Math.random() * 80) + 20 }
+            ],
+            platform_activity: {
+              spotify: { active_listeners: Math.floor(Math.random() * 800) + 200, trend: '+5.2%' },
+              apple_music: { active_listeners: Math.floor(Math.random() * 400) + 100, trend: '+2.8%' },
+              youtube_music: { active_listeners: Math.floor(Math.random() * 300) + 75, trend: '+8.1%' },
+              tidal: { active_listeners: Math.floor(Math.random() * 150) + 25, trend: '+1.4%' }
+            },
+            trending_tracks_now: [
+              { title: 'Fire Track', current_streams: Math.floor(Math.random() * 500) + 100, velocity: '+12%' },
+              { title: 'Acoustic Sessions', current_streams: Math.floor(Math.random() * 300) + 50, velocity: '+8%' },
+              { title: 'Studio Beat', current_streams: Math.floor(Math.random() * 200) + 30, velocity: '+15%' }
+            ],
+            last_updated: new Date().toISOString()
+          };
+
+          return NextResponse.json(realtimeData);
+        }
+
+      case 'analytics/forecasting':
+        {
+          // Demo revenue forecasting and projections
+          const forecastData = {
+            revenue_forecast: {
+              next_30_days: {
+                projected_revenue: (Math.random() * 5000 + 2000).toFixed(2),
+                confidence_interval: '85%',
+                growth_rate: '+' + (Math.random() * 15 + 5).toFixed(1) + '%'
+              },
+              next_90_days: {
+                projected_revenue: (Math.random() * 18000 + 8000).toFixed(2),
+                confidence_interval: '78%',
+                growth_rate: '+' + (Math.random() * 25 + 10).toFixed(1) + '%'
+              },
+              next_year: {
+                projected_revenue: (Math.random() * 75000 + 35000).toFixed(2),
+                confidence_interval: '65%',
+                growth_rate: '+' + (Math.random() * 40 + 20).toFixed(1) + '%'
+              }
+            },
+            streaming_projections: {
+              monthly_streams_forecast: Array.from({ length: 12 }, (_, i) => ({
+                month: new Date(Date.now() + i * 30 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+                projected_streams: Math.floor(Math.random() * 500000 + 100000),
+                lower_bound: Math.floor(Math.random() * 400000 + 80000),
+                upper_bound: Math.floor(Math.random() * 600000 + 120000)
+              }))
+            },
+            growth_factors: {
+              playlist_additions: { impact: '+25%', confidence: 'High' },
+              social_media_viral: { impact: '+45%', confidence: 'Medium' },
+              radio_play: { impact: '+35%', confidence: 'High' },
+              collaborations: { impact: '+20%', confidence: 'Medium' },
+              seasonal_trends: { impact: '+15%', confidence: 'High' }
+            },
+            risk_analysis: {
+              market_saturation: { level: 'Low', impact: '-5%' },
+              competition: { level: 'Medium', impact: '-12%' },
+              algorithm_changes: { level: 'Medium', impact: '-8%' },
+              economic_factors: { level: 'Low', impact: '-3%' }
+            }
+          };
+
+          return NextResponse.json(forecastData);
+        }
+
+      case 'analytics/cross-platform':
+        {
+          // Demo cross-platform performance comparison
+          const crossPlatformData = {
+            platform_comparison: [
+              {
+                platform: 'Spotify',
+                monthly_streams: 2450000,
+                revenue: 9800.50,
+                growth_rate: '+15.2%',
+                market_share: 45.8,
+                avg_completion_rate: 78.5,
+                top_demographics: 'US (35%), UK (18%), CA (12%)',
+                engagement_score: 8.7
+              },
+              {
+                platform: 'Apple Music',
+                monthly_streams: 1680000,
+                revenue: 8920.30,
+                growth_rate: '+12.8%',
+                market_share: 31.4,
+                avg_completion_rate: 82.1,
+                top_demographics: 'US (42%), UK (15%), AU (10%)',
+                engagement_score: 9.1
+              },
+              {
+                platform: 'YouTube Music',
+                monthly_streams: 890000,
+                revenue: 3450.75,
+                growth_rate: '+22.5%',
+                market_share: 16.6,
+                avg_completion_rate: 65.3,
+                top_demographics: 'US (28%), IN (20%), BR (12%)',
+                engagement_score: 7.4
+              },
+              {
+                platform: 'Tidal',
+                monthly_streams: 320000,
+                revenue: 2100.40,
+                growth_rate: '+8.9%',
+                market_share: 6.0,
+                avg_completion_rate: 89.2,
+                top_demographics: 'US (55%), UK (20%), DE (8%)',
+                engagement_score: 9.4
+              },
+              {
+                platform: 'TikTok',
+                monthly_views: 15600000,
+                revenue: 0, // No direct revenue
+                growth_rate: '+45.8%',
+                market_share: 'N/A',
+                avg_completion_rate: 85.6,
+                top_demographics: 'US (45%), UK (13%), CA (9%)',
+                engagement_score: 8.9,
+                promotional_value: 'Very High'
+              }
+            ],
+            performance_insights: {
+              best_performing_platform: {
+                name: 'Apple Music',
+                metric: 'Revenue per Stream',
+                value: '$0.0053',
+                reason: 'Higher payout rates and engaged audience'
+              },
+              fastest_growing_platform: {
+                name: 'TikTok',
+                metric: 'Growth Rate',
+                value: '+45.8%',
+                reason: 'Viral content and music discovery trends'
+              },
+              highest_engagement: {
+                name: 'Tidal',
+                metric: 'Completion Rate',
+                value: '89.2%',
+                reason: 'Audiophile audience and high-quality audio'
+              }
+            },
+            optimization_recommendations: [
+              {
+                platform: 'Spotify',
+                recommendation: 'Focus on playlist placements and algorithm optimization',
+                potential_impact: '+20% streams'
+              },
+              {
+                platform: 'TikTok',
+                recommendation: 'Create more original sounds and trending content',
+                potential_impact: '+35% exposure'
+              },
+              {
+                platform: 'Apple Music',
+                recommendation: 'Leverage Connect features and exclusive content',
+                potential_impact: '+15% revenue'
+              }
+            ]
+          };
+
+          return NextResponse.json(crossPlatformData);
+        }
+
+      case 'analytics/alerts':
+        {
+          // Demo automated reporting and alerts
+          const alertsData = {
+            active_alerts: [
+              {
+                id: 'alert_001',
+                type: 'performance_spike',
+                priority: 'high',
+                title: 'Viral Growth Detected',
+                message: 'Your track "Fire Track" is experiencing 300% above normal streaming velocity',
+                platform: 'TikTok',
+                triggered_at: '2024-10-07T14:30:00Z',
+                action_required: true,
+                suggested_actions: [
+                  'Capitalize on momentum with social media posts',
+                  'Consider paid promotion to amplify reach',
+                  'Prepare follow-up content'
+                ]
+              },
+              {
+                id: 'alert_002',
+                type: 'revenue_milestone',
+                priority: 'medium',
+                title: 'Revenue Milestone Reached',
+                message: 'Monthly revenue has exceeded $10,000 for the first time',
+                platform: 'All Platforms',
+                triggered_at: '2024-10-07T09:15:00Z',
+                action_required: false,
+                celebration: true
+              },
+              {
+                id: 'alert_003',
+                type: 'performance_drop',
+                priority: 'medium',
+                title: 'Stream Velocity Decrease',
+                message: 'Spotify streams down 15% week-over-week, investigate potential causes',
+                platform: 'Spotify',
+                triggered_at: '2024-10-06T16:45:00Z',
+                action_required: true,
+                suggested_actions: [
+                  'Check for playlist removals',
+                  'Review recent algorithm changes',
+                  'Consider new promotion strategy'
+                ]
+              }
+            ],
+            report_schedule: {
+              daily_summary: { enabled: true, time: '09:00', recipients: ['artist@email.com'] },
+              weekly_insights: { enabled: true, day: 'Monday', time: '08:00', recipients: ['artist@email.com', 'manager@email.com'] },
+              monthly_deep_dive: { enabled: true, date: 1, time: '10:00', recipients: ['artist@email.com', 'manager@email.com', 'label@email.com'] }
+            },
+            notification_preferences: {
+              performance_spikes: { threshold: '200%', enabled: true },
+              revenue_milestones: { enabled: true },
+              playlist_additions: { enabled: true },
+              social_mentions: { threshold: '50+ mentions', enabled: true },
+              competition_analysis: { enabled: false }
+            }
+          };
+
+          return NextResponse.json(alertsData);
+        }
+
       case 'system/send-queue':
         {
           try {
