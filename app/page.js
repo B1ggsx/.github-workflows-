@@ -297,7 +297,10 @@ export default function StreetsOSApp() {
         predictiveAnalytics,
         appleMusicProfile,
         appleMusicCharts,
-        appleMusicAnalytics
+        appleMusicAnalytics,
+        soundcloudProfile,
+        soundcloudTracks,
+        soundcloudAnalytics
       }));
 
       // Check for missing data and show warnings
