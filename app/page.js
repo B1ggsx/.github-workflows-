@@ -262,7 +262,9 @@ export default function StreetsOSApp() {
         kpisRolling28,
         units28d,
         unitsByRelease,
-        riaaCertifications
+        riaaCertifications,
+        subscriptionPlans,
+        oneTimeProducts
       }));
 
       // Check for missing data and show warnings
