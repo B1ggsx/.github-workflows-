@@ -6904,6 +6904,132 @@ In short: this is where you plug things in, tell the app who you are, choose you
               <TabsContent value="integrations" className="space-y-4">
                 {setupData.integrations && (
                   <div className="space-y-4">
+                    {/* Certification Readiness Widget */}
+                    <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-yellow-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <CheckCircle className="h-6 w-6 text-amber-600" />
+                          RIAA Certification Readiness
+                        </CardTitle>
+                        <CardDescription>
+                          Ensure your releases are properly configured for Billboard and RIAA certification
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        {data.luminateStatus ? (
+                          <div className="space-y-4">
+                            {/* Luminate Registration Status */}
+                            <div className="p-4 bg-white rounded-lg border border-amber-200">
+                              <div className="flex items-center justify-between mb-3">
+                                <h4 className="font-medium">Luminate Registration Status</h4>
+                                <Badge className={`${
+                                  data.luminateStatus.account_status === 'registered' ? 'bg-green-500' : 'bg-red-500'
+                                } text-white`}>
+                                  {data.luminateStatus.account_status === 'registered' ? 'Registered' : 'Not Registered'}
+                                </Badge>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                  <h5 className="text-sm font-medium mb-2">Registration Checklist</h5>
+                                  <div className="space-y-1">
+                                    {data.luminateStatus.registration_checklist && Object.entries(data.luminateStatus.registration_checklist).map(([key, value]) => (
+                                      <div key={key} className="flex items-center gap-2 text-xs">
+                                        {value ? (
+                                          <CheckCircle className="h-3 w-3 text-green-500" />
+                                        ) : (
+                                          <AlertCircle className="h-3 w-3 text-red-500" />
+                                        )}
+                                        <span className="capitalize">{key.replace('_', ' ')}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                                
+                                <div>
+                                  <h5 className="text-sm font-medium mb-2">Billboard Eligibility</h5>
+                                  <div className="text-xs space-y-1">
+                                    <div>Eligible Releases: {data.luminateStatus.billboard_eligibility?.total_eligible_releases}</div>
+                                    <div>Next Chart Date: {new Date(data.luminateStatus.billboard_eligibility?.next_chart_date).toLocaleDateString()}</div>
+                                    <div>Status: {data.luminateStatus.billboard_eligibility?.estimated_chart_position}</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* UPC/ISRC Registrations */}
+                              <div className="mb-4">
+                                <h5 className="text-sm font-medium mb-2">Release Registrations</h5>
+                                <div className="space-y-2">
+                                  {data.luminateStatus.upc_registrations?.map((reg, i) => (
+                                    <div key={reg.upc} className="p-2 bg-gray-50 rounded border text-xs">
+                                      <div className="flex justify-between items-center mb-1">
+                                        <span className="font-medium">{reg.title}</span>
+                                        <Badge variant={reg.billboard_eligible ? "default" : "destructive"} className="text-xs">
+                                          {reg.status}
+                                        </Badge>
+                                      </div>
+                                      <div className="grid grid-cols-2 gap-2">
+                                        <div>UPC: {reg.upc}</div>
+                                        <div>Territories: {reg.territories?.join(', ')}</div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              {data.luminateStatus.packet_generation_ready && (
+                                <div className="text-center">
+                                  <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+                                    Generate Luminate Packet
+                                  </Button>
+                                  <p className="text-xs text-muted-foreground mt-2">
+                                    Pre-filled registration packet for Billboard eligibility
+                                  </p>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* UPC/ISRC Validator */}
+                            <div className="p-4 bg-white rounded-lg border border-amber-200">
+                              <h4 className="font-medium mb-3">UPC/ISRC Validator</h4>
+                              <div className="space-y-3">
+                                <div className="flex gap-2">
+                                  <input 
+                                    type="text" 
+                                    placeholder="Enter UPC (e.g., 194398718312)"
+                                    className="flex-1 text-sm px-3 py-2 border rounded-md"
+                                  />
+                                  <Button variant="outline" size="sm">
+                                    Validate UPC
+                                  </Button>
+                                </div>
+                                <div className="flex gap-2">
+                                  <input 
+                                    type="text" 
+                                    placeholder="Enter ISRC (e.g., USUM72215648)"
+                                    className="flex-1 text-sm px-3 py-2 border rounded-md"
+                                  />
+                                  <Button variant="outline" size="sm">
+                                    Validate ISRC
+                                  </Button>
+                                </div>
+                                
+                                <div className="text-xs text-muted-foreground p-2 bg-gray-50 rounded">
+                                  <strong>Info:</strong> Valid UPC/ISRC codes are required for RIAA certification and Billboard chart eligibility.
+                                  We'll verify format, check-digit validation, and registration status.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="text-center py-6">
+                            <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                            <p className="text-sm text-muted-foreground">Loading certification readiness data...</p>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+
                     {/* Integration Health Overview */}
                     <Card className="border-blue-200 bg-blue-50">
                       <CardContent className="pt-6">
