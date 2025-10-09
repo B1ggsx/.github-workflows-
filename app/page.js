@@ -269,7 +269,11 @@ export default function StreetsOSApp() {
         apiCall('soundcloud/analytics'),
         apiCall('bandcamp/sales'),
         apiCall('bandcamp/fan-funding'),
-        apiCall('bandcamp/analytics')
+        apiCall('bandcamp/analytics'),
+        apiCall('tiktok/profile'),
+        apiCall('tiktok/videos'),
+        apiCall('tiktok/analytics'),
+        apiCall('tiktok/music-insights')
       ]);
       
       setData(prev => ({
@@ -311,7 +315,11 @@ export default function StreetsOSApp() {
         soundcloudAnalytics,
         bandcampSales,
         bandcampFanFunding,
-        bandcampAnalytics
+        bandcampAnalytics,
+        tiktokProfile,
+        tiktokVideos,
+        tiktokAnalytics,
+        tiktokMusicInsights
       }));
 
       // Check for missing data and show warnings
