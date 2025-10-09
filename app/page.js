@@ -3892,6 +3892,210 @@ export default function StreetsOSApp() {
             )}
           </CardContent>
         </Card>
+
+        {/* RIAA Certifications & Advanced Analytics */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* RIAA Certifications */}
+          <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-yellow-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Trophy className="h-6 w-6 text-amber-600" />
+                RIAA Certifications Progress
+              </CardTitle>
+              <CardDescription>Track your progress towards industry certifications</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.riaaCertifications && data.riaaCertifications.length > 0 ? (
+                <div className="space-y-4">
+                  {data.riaaCertifications.map((cert, i) => (
+                    <div key={i} className="p-4 bg-white rounded-lg border">
+                      <div className="flex justify-between items-center mb-3">
+                        <div>
+                          <h4 className="font-medium text-amber-600">{cert.certification_level}</h4>
+                          <p className="text-sm text-muted-foreground">{cert.description}</p>
+                        </div>
+                        <Badge className={cert.percentage_complete === 100 ? 'bg-green-500' : 'bg-amber-500'}>
+                          {cert.percentage_complete}%
+                        </Badge>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span>Progress: {cert.current_progress?.toLocaleString()} / {cert.threshold?.toLocaleString()}</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className={`h-2 rounded-full ${cert.percentage_complete === 100 ? 'bg-green-500' : 'bg-amber-500'}`}
+                            style={{ width: `${cert.percentage_complete}%` }}
+                          ></div>
+                        </div>
+                        {cert.estimated_completion && (
+                          <p className="text-xs text-muted-foreground">
+                            Estimated completion: {new Date(cert.estimated_completion).toLocaleDateString()}
+                          </p>
+                        )}
+                        {cert.achieved_date && (
+                          <p className="text-xs text-green-600 font-medium">
+                            ✅ Achieved on {new Date(cert.achieved_date).toLocaleDateString()}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                  <h3 className="font-medium mb-2">No Certification Data</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Keep building your sales and streams to track certification progress
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Advanced KPI Rolling Analytics */}
+          <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="h-6 w-6 text-blue-600" />
+                Advanced KPI Analytics (28d Rolling)
+              </CardTitle>
+              <CardDescription>Rolling 28-day key performance indicators</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {data.kpisRolling28 && data.kpisRolling28.length > 0 ? (
+                <div className="space-y-4">
+                  {/* Latest KPI Snapshot */}
+                  {data.kpisRolling28[0] && (
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="text-lg font-bold text-blue-600">
+                          {data.kpisRolling28[0].total_streams?.toLocaleString()}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Total Streams</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="text-lg font-bold text-green-600">
+                          ${data.kpisRolling28[0].total_revenue}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Total Revenue</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="text-lg font-bold text-purple-600">
+                          {data.kpisRolling28[0].fan_growth}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Fan Growth</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="text-lg font-bold text-orange-600">
+                          {data.kpisRolling28[0].engagement_rate}%
+                        </div>
+                        <p className="text-xs text-muted-foreground">Engagement Rate</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-3 bg-white rounded-lg border">
+                    <h4 className="font-medium mb-2 text-sm">Performance Indicators</h4>
+                    {data.kpisRolling28[0] && (
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                          <span className="text-muted-foreground">Conversion Rate:</span>
+                          <span className="ml-1 font-medium">{data.kpisRolling28[0].conversion_rate}%</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Market Share:</span>
+                          <span className="ml-1 font-medium">{data.kpisRolling28[0].market_share}%</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <BarChart3 className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                  <h3 className="font-medium mb-2">No KPI Data Available</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Advanced analytics will appear here as data becomes available
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Units by Release Analytics */}
+        <Card className="border-emerald-200 bg-gradient-to-r from-emerald-50 to-green-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LineChart className="h-6 w-6 text-emerald-600" />
+              Release Performance Analytics
+            </CardTitle>
+            <CardDescription>Sales and streaming units breakdown by release</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.unitsByRelease && data.unitsByRelease.length > 0 ? (
+              <div className="space-y-4">
+                {data.unitsByRelease.map((release, i) => (
+                  <div key={i} className="p-4 bg-white rounded-lg border">
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <h4 className="font-medium">{release.release_title}</h4>
+                        <p className="text-sm text-muted-foreground">
+                          Released {new Date(release.release_date).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-emerald-600">
+                          {release.total_units?.toLocaleString()}
+                        </div>
+                        <p className="text-xs text-muted-foreground">Total Units</p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-3 gap-4 text-sm">
+                      <div className="text-center p-2 bg-blue-50 rounded">
+                        <div className="font-medium">{release.digital_sales?.toLocaleString()}</div>
+                        <div className="text-xs text-muted-foreground">Digital Sales</div>
+                      </div>
+                      <div className="text-center p-2 bg-purple-50 rounded">
+                        <div className="font-medium">{release.physical_sales?.toLocaleString()}</div>
+                        <div className="text-xs text-muted-foreground">Physical Sales</div>
+                      </div>
+                      <div className="text-center p-2 bg-green-50 rounded">
+                        <div className="font-medium">{release.streaming_units?.toLocaleString()}</div>
+                        <div className="text-xs text-muted-foreground">Streaming Units</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between items-center mt-3 pt-3 border-t">
+                      <div>
+                        <span className="text-sm text-muted-foreground">Revenue:</span>
+                        <span className="ml-1 font-medium">${release.revenue?.toLocaleString()}</span>
+                      </div>
+                      {release.charts_peak && (
+                        <div>
+                          <span className="text-sm text-muted-foreground">Peak Chart:</span>
+                          <span className="ml-1 font-medium">#{release.charts_peak}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <LineChart className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="font-medium mb-2">No Release Analytics Available</h3>
+                <p className="text-sm text-muted-foreground">
+                  Detailed release performance data will appear here as your music gains traction
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
