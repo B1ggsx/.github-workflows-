@@ -149,19 +149,7 @@ def main():
 
 if __name__ == "__main__":
     exit_code = main()
-            elif method.upper() == 'PUT':
-                response = self.session.put(url, json=data, params=params)
-            elif method.upper() == 'DELETE':
-                response = self.session.delete(url, params=params)
-            else:
-                raise ValueError(f"Unsupported method: {method}")
-                
-            response_time = time.time() - start_time
-            return response, response_time
-            
-        except requests.exceptions.RequestException as e:
-            response_time = time.time() - start_time
-            return None, response_time
+    exit(exit_code)
 
     def test_core_endpoints(self):
         """Test core API endpoints for stability"""
