@@ -2226,8 +2226,7 @@ export default function StreetsOSApp() {
     return null; // Temporarily disabled - content removed to avoid JSX comment conflicts
   };
 
-  const TracksPage = () => {
-            <CardTitle className="flex items-center gap-2">
+  // Removed malformed TracksPage function - using the proper one below
               <Music className="h-6 w-6 text-primary" />
               🎵 Comprehensive Track Manager
             </CardTitle>
