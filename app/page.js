@@ -1132,7 +1132,7 @@ export default function StreetsOSApp() {
                 YouTube API
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1165,7 +1165,7 @@ export default function StreetsOSApp() {
                 Instagram API
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1197,7 +1197,7 @@ export default function StreetsOSApp() {
                 YouTube Analytics
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1229,7 +1229,7 @@ export default function StreetsOSApp() {
                 Instagram Insights
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1260,7 +1260,7 @@ export default function StreetsOSApp() {
                 Multi-platform
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1286,7 +1286,7 @@ export default function StreetsOSApp() {
                 Sales Analytics
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1312,7 +1312,7 @@ export default function StreetsOSApp() {
                 Ad Platforms
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
@@ -1339,7 +1339,7 @@ export default function StreetsOSApp() {
                 Link Analytics
               </Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                Just updated
               </span>
             </div>
           </CardContent>
