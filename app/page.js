@@ -6609,6 +6609,179 @@ export default function StreetsOSApp() {
             </CardContent>
           </Card>
         )}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Creator Outreach Tab */}
+          <TabsContent value="outreach">
+            <div className="space-y-6">
+              {data.creatorPipeline ? (
+                <div className="space-y-6">
+                  {/* Pipeline Stats Overview */}
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-2xl font-bold text-blue-600">
+                        {data.creatorPipeline.stats?.total_outreach}
+                      </div>
+                      <p className="text-sm text-muted-foreground">Total Outreach</p>
+                    </div>
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-2xl font-bold text-green-600">
+                        {data.creatorPipeline.stats?.response_rate}%
+                      </div>
+                      <p className="text-sm text-muted-foreground">Response Rate</p>
+                    </div>
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-2xl font-bold text-purple-600">
+                        {data.creatorPipeline.stats?.total_units_generated}
+                      </div>
+                      <p className="text-sm text-muted-foreground">Units Generated</p>
+                    </div>
+                    <div className="text-center p-4 bg-white rounded-lg border">
+                      <div className="text-2xl font-bold text-orange-600">
+                        {data.creatorPipeline.stats?.average_roi}
+                      </div>
+                      <p className="text-sm text-muted-foreground">Average ROI</p>
+                    </div>
+                  </div>
+
+                  {/* Active Outreach Pipeline */}
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <Users className="h-5 w-5" />
+                        Creator & Playlist Outreach Pipeline
+                      </CardTitle>
+                      <CardDescription>
+                        Track outreach → status → impact for creators and playlist curators
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {data.creatorPipeline.pipeline?.map((contact, i) => (
+                          <div key={contact.id} className="p-4 border rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-medium">
+                                  {contact.name?.charAt(0) || '?'}
+                                </div>
+                                <div>
+                                  <h4 className="font-medium">{contact.name}</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    {contact.platform} • {contact.follower_count?.toLocaleString()} followers
+                                  </p>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-center gap-2">
+                                <Badge className={`${
+                                  contact.contact_status === 'accepted' ? 'bg-green-500' :
+                                  contact.contact_status === 'responded' ? 'bg-blue-500' :
+                                  contact.contact_status === 'negotiating' ? 'bg-yellow-500' :
+                                  contact.contact_status === 'pending_review' ? 'bg-orange-500' :
+                                  'bg-gray-500'
+                                } text-white text-xs`}>
+                                  {contact.contact_status?.replace('_', ' ')}
+                                </Badge>
+                                
+                                {contact.content_status && (
+                                  <Badge variant="outline" className="text-xs">
+                                    {contact.content_status}
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
+                              <div>
+                                <div className="font-medium text-green-600">
+                                  {contact.estimated_units || contact.estimated_units === 0 ? contact.estimated_units : 'Est.'} units
+                                </div>
+                                <div className="text-muted-foreground">Impact</div>
+                              </div>
+                              
+                              {contact.engagement_metrics && (
+                                <>
+                                  <div>
+                                    <div className="font-medium">{contact.engagement_metrics.views?.toLocaleString()}</div>
+                                    <div className="text-muted-foreground">Views</div>
+                                  </div>
+                                  <div>
+                                    <div className="font-medium">{contact.engagement_metrics.streams_generated?.toLocaleString()}</div>
+                                    <div className="text-muted-foreground">Streams</div>
+                                  </div>
+                                </>
+                              )}
+                              
+                              <div>
+                                <div className="font-medium">
+                                  ${contact.fee_paid || contact.proposed_fee || 0}
+                                </div>
+                                <div className="text-muted-foreground">Fee</div>
+                              </div>
+                              
+                              {contact.roi && (
+                                <div>
+                                  <div className="font-medium text-green-600">{contact.roi}</div>
+                                  <div className="text-muted-foreground">ROI</div>
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="flex justify-between items-center mt-3 pt-3 border-t text-xs text-muted-foreground">
+                              <span>
+                                Outreach: {new Date(contact.outreach_date).toLocaleDateString()}
+                                {contact.response_date && ` • Response: ${new Date(contact.response_date).toLocaleDateString()}`}
+                              </span>
+                              
+                              <div className="flex gap-2">
+                                <Button variant="outline" size="sm">
+                                  Follow Up
+                                </Button>
+                                {contact.contact_status === 'negotiating' && (
+                                  <Button size="sm">
+                                    Close Deal
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Add New Outreach */}
+                      <div className="mt-6 p-4 border-2 border-dashed border-gray-200 rounded-lg">
+                        <div className="text-center">
+                          <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                          <h4 className="font-medium mb-2">Add New Outreach</h4>
+                          <p className="text-sm text-muted-foreground mb-4">
+                            Track new creator partnerships and playlist submissions
+                          </p>
+                          <Button>
+                            <Users className="h-4 w-4 mr-2" />
+                            Add Creator/Playlist
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <Users className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+                  <h3 className="text-lg font-medium mb-2">Creator Outreach Pipeline</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Track your outreach to creators, influencers, and playlist curators
+                  </p>
+                  <Button>
+                    Start Tracking Outreach
+                  </Button>
+                </div>
+              )}
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
     );
   };
