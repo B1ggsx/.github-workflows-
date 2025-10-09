@@ -419,9 +419,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Bandcamp Sales Endpoint"
-    - "Bandcamp Fan Funding Endpoint"
-    - "Bandcamp Analytics Endpoint"
+    - "Bandcamp Analytics Integration on AI Insights Page"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
