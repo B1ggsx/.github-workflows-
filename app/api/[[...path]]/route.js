@@ -2,9 +2,53 @@ import { NextResponse } from 'next/server';
 import Sentiment from 'sentiment';
 import axios from 'axios';
 import OpenAI from 'openai';
+import SpotifyWebApi from 'spotify-web-api-node';
 
 // Initialize sentiment analyzer
 const sentiment = new Sentiment();
+
+// Initialize Spotify API
+const spotifyApi = new SpotifyWebApi({
+  clientId: process.env.SPOTIFY_CLIENT_ID,
+  clientSecret: process.env.SPOTIFY_CLIENT_SECRET,
+  redirectUri: process.env.SPOTIFY_REDIRECT_URI
+});
+
+// Helper function to get Spotify access token
+async function getSpotifyAccessToken() {
+  try {
+    const data = await spotifyApi.clientCredentialsGrant();
+    spotifyApi.setAccessToken(data.body['access_token']);
+    return data.body['access_token'];
+  } catch (error) {
+    console.error('Error getting Spotify access token:', error);
+    return null;
+  }
+}
+
+// Helper function to estimate streams from popularity
+function estimateStreamsFromPopularity(popularity, followers = 0) {
+  // This is an estimation algorithm based on Spotify popularity score
+  // Real streams would come from Spotify for Artists API
+  let baseStreams = 0;
+  
+  if (popularity >= 80) {
+    baseStreams = 5000000 + (popularity - 80) * 250000; // 5M-10M+
+  } else if (popularity >= 60) {
+    baseStreams = 750000 + (popularity - 60) * 50000; // 750K-1.75M
+  } else if (popularity >= 40) {
+    baseStreams = 200000 + (popularity - 40) * 25000; // 200K-700K
+  } else if (popularity >= 20) {
+    baseStreams = 25000 + (popularity - 20) * 8750; // 25K-200K
+  } else {
+    baseStreams = 1000 + popularity * 1200; // <25K
+  }
+  
+  // Adjust for follower count
+  const followerBonus = Math.min(followers * 0.5, baseStreams * 0.3);
+  
+  return Math.floor(baseStreams + followerBonus);
+}
 
 // Initialize OpenAI client using Emergent LLM key from environment
 const EMERGENT_LLM_KEY = process.env.EMERGENT_LLM_KEY;
