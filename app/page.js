@@ -61,8 +61,7 @@ import {
   Copy,
   Lock,
   ShoppingCart,
-  ExternalLink,
-  TrendingUp
+  ExternalLink
 } from 'lucide-react';
 import {
   Chart as ChartJS,
