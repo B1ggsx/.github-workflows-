@@ -279,7 +279,10 @@ export default function StreetsOSApp() {
         oneTimeProducts,
         spotifyProfile,
         spotifyTopTracks,
-        spotifyAnalytics
+        spotifyAnalytics,
+        automationWorkflows,
+        notifications,
+        predictiveAnalytics
       }));
 
       // Check for missing data and show warnings
