@@ -819,23 +819,31 @@ export default function StreetsOSApp() {
             {/* RIAA Formula Info */}
             <div className="bg-amber-100 rounded-lg p-4 border border-amber-200">
               <div className="text-center">
-                <div className="text-lg font-bold text-amber-800 mb-2">RIAA Formula</div>
+                <div className="text-lg font-bold text-amber-800 mb-2 flex items-center justify-center gap-2">
+                  RIAA Formula
+                  <span className="text-xs font-normal text-muted-foreground" title="Official Recording Industry Association of America certification standards">ℹ️</span>
+                </div>
                 {data.riaaUnitsData.summary?.riaa_formula_explanation && (
                   <div className="space-y-2 text-xs">
-                    <div>
+                    <div className="bg-white/50 rounded p-2">
                       <strong>Singles:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.singles}
+                      <div className="text-muted-foreground">Example: 75K streams = 500 units</div>
                     </div>
-                    <div>
+                    <div className="bg-white/50 rounded p-2">
                       <strong>Albums:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.albums}
+                      <div className="text-muted-foreground">Example: 75K streams = 50 units</div>
                     </div>
-                    <div>
+                    <div className="bg-white/50 rounded p-2">
                       <strong>Sales:</strong> {data.riaaUnitsData.summary.riaa_formula_explanation.sales}
+                      <div className="text-muted-foreground">Direct sales count 1:1</div>
                     </div>
                   </div>
                 )}
-                <Button variant="outline" size="sm" className="mt-3 text-xs">
-                  Learn More
-                </Button>
+                {data.riaaUnitsData?.summary?.improve_accuracy_tip && (
+                  <div className="mt-3 text-xs text-left bg-blue-50 border border-blue-200 rounded p-2">
+                    💡 <strong>Tip:</strong> {data.riaaUnitsData.summary.improve_accuracy_tip}
+                  </div>
+                )}
               </div>
             </div>
           </div>
