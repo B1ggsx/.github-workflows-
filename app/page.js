@@ -234,7 +234,11 @@ export default function StreetsOSApp() {
         tiktokProfile,
         tiktokVideos,
         tiktokAnalytics,
-        tiktokMusicInsights
+        tiktokMusicInsights,
+        realtimeAnalytics,
+        forecastingData,
+        crossPlatformData,
+        alertsData
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
