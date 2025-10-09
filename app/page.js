@@ -238,7 +238,13 @@ export default function StreetsOSApp() {
         realtimeAnalytics,
         forecastingData,
         crossPlatformData,
-        alertsData
+        alertsData,
+        riaaUnitsData,
+        luminateStatus,
+        riaaExportPack,
+        actionRecommendations,
+        costEfficiency,
+        creatorPipeline
       ] = await Promise.all([
         apiCall('today'),
         apiCall('totals'),
