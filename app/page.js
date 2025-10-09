@@ -3840,24 +3840,6 @@ export default function StreetsOSApp() {
 
     return (
       <div>WinsPage - Temporarily Simplified</div>
-          <div className="w-full overflow-x-auto bg-background/70">
-            <TabsList className="flex min-w-[400px] sm:min-w-0 w-full gap-2">
-              <TabsTrigger value="contacts">Contacts & Wins</TabsTrigger>
-              <TabsTrigger value="outreach">Creator Outreach</TabsTrigger>
-            </TabsList>
-          </div>
-
-          {/* Contacts & Wins Tab */}
-          <TabsContent value="contacts">
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Add New Contact</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <Label>Name</Label>
                 <Input
                   value={newContact.name}
                   onChange={(e) => setNewContact(prev => ({ ...prev, name: e.target.value }))}
