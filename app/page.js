@@ -5220,7 +5220,7 @@ export default function StreetsOSApp() {
 
     const handleOneTimePurchase = async (product) => {
       try {
-        setLoadingState(prev => ({ ...prev, purchase: true }));
+        setLoadingState('purchase', true);
         setPaymentStatus(null);
         
         const origin = window.location.origin;
