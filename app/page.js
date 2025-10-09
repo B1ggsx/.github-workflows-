@@ -6668,6 +6668,7 @@ In short: this is where you plug things in, tell the app who you are, choose you
               <span className="sm:hidden">Setup</span>
             </TabsTrigger>
           </TabsList>
+            </div>
           </div>
 
           <TabsContent value="dashboard">
