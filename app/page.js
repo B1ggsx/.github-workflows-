@@ -3494,11 +3494,11 @@ In short: this is where you plug things in, tell the app who you are, choose you
                 />
               </div>
               <div className="hidden sm:block">
-                <h1 className="mobile-text-lg font-bold text-primary">Go Platinum With Me</h1>
-                <p className="mobile-text-xs text-muted-foreground">RIAA Certification Platform</p>
+                <h1 className="mobile-text-lg font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">Go Platinum With Me</h1>
+                <p className="mobile-text-xs text-muted-foreground">Music Career Acceleration Platform</p>
               </div>
               <div className="block sm:hidden">
-                <h1 className="text-lg font-bold text-primary">GPWM</h1>
+                <h1 className="text-lg font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">GPWM</h1>
               </div>
             </div>
             <div className="flex items-center gap-4">
