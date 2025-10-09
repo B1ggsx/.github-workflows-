@@ -2215,11 +2215,11 @@ export default function StreetsOSApp() {
       return distributionPlatforms?.platforms?.find(p => p.id === platformId) || null;
     };
 
+    return <div>TracksPage temporarily disabled</div>;
+    /*
     // return (
       // <div className="space-y-6">
         // {/* Track Management Tabs */}
-    return <div>TracksPage temporarily disabled</div>;
-    /*
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
