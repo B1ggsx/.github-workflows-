@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the Streets OS backend API to ensure all integrations are working properly including health check, Supabase integration, bot triggers, Slack integration, and data management endpoints."
+user_problem_statement: "Test the complete 'Go Platinum With Me' RIAA certification platform after major enhancements: 1) All 8 tabs with real data (AI Insights, Competitor Intel, DJ Discovery, Tracks, Instagram, Wins), 2) Welcome onboarding wizard with 4 steps, 3) Spotify API integration with search/metadata, 4) Stripe payment processing with 9 products (subscriptions + one-time), 5) All API endpoints including new features, 6) Mobile responsiveness and user experience."
 
 backend:
   - task: "Health Check Endpoint"
