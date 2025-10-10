@@ -3806,7 +3806,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                   <Input 
                     placeholder="Search contacts by name, role, or organization..."
                     value={contactSearchTerm}
-                    onChange={(e)> setContactSearchTerm(e.target.value)}
+                    onChange={(e) => setContactSearchTerm(e.target.value)}
                     className="flex-1"
                   />
                   <Button 
