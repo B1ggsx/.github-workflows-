@@ -1,83 +1,110 @@
 <analysis>
-The AI engineer successfully transformed the Go Platinum With Me application from an MVP to a robust, plaque-ready RIAA certification platform. Initial efforts focused on fixing critical UI/UX issues, data validation, and ensuring demo data fallbacks across API endpoints. The development trajectory then systematically integrated comprehensive music analytics and management features, including Stripe for monetization and third-party platforms like Spotify, Apple Music, and SoundCloud. The core work involved extensive backend and frontend modifications, iterative debugging of runtime errors, and significant refactoring to accommodate new features. Notably, the AI engineer addressed JSX syntax errors, loading state inconsistencies, hydration errors, and duplicate code definitions, demonstrating a methodical approach to complex debugging. The project culminated in the generation of a comprehensive developer guide and a full codebase backup for the user.
+The AI engineer's work primarily involved a significant refactoring and feature expansion of the Go Platinum With Me application, transforming it into a RIAA certification-focused platform. Key initial efforts included fixing UI/UX issues, data validation, and ensuring demo data fallbacks. The trajectory then moved into integrating comprehensive music analytics, management features, and monetization via Stripe. The AI systematically addressed numerous runtime errors, including critical hydration issues, and refactored components for better structure and mobile responsiveness. A major focus was on enhancing the user experience by resolving coming soon placeholders with actual demo data, adding comprehensive onboarding flows, and providing extensive educational content via tooltips and guides across actionable sections. The work culminated in establishing real API connections for Stripe and partial Spotify integration, with continuous debugging to ensure all features were functional.
 </analysis>
 
 <product_requirements>
-The Go Platinum With Me application aims to be an all-encompassing platform for music artists, providing analytics, management, and monetization tools. Initially, it displayed YouTube/Instagram metrics, managed IG posts, and logged wins. The user consistently drove enhancements towards:
-1.  **Core Functionality**: Displaying diverse metrics, re-running robot tasks, Instagram post mapping, and win logging.
-2.  **Data & AI**: Advanced data visualizations, AI-powered music insights (sentiment, revenue, competitor intelligence, DJ discovery), and in-depth analytics like rolling KPIs and RIAA certifications.
-3.  **Management Hubs**: Comprehensive distribution and release management (releases, labels, pitches, tours) and an integrated Setup page for account/integration management.
-4.  **Stability & UX**: Fixing UI errors, hardening API integrations with demo data fallbacks, improving error handling, mobile optimization, adding quick-start guides, collapsible guides with  persistence, and connection health checks.
-5.  **Specific Recent Requests**: Implementing DIY/Expert setup options (with Stripe integration), sticky/scrollable navigation, Unmap for Instagram, media caching, automated connection checks, and integrating third-party platforms like Spotify, Apple Music, SoundCloud, Bandcamp, and TikTok.
-6.  **Plaque-Ready Transformation**: A major shift to focus on RIAA Gold/Platinum certification, including unit calculations, progress tracking, Luminate integration, actionable insights, and export capabilities.
+The Go Platinum With Me application is envisioned as a comprehensive platform for music artists, offering analytics, management, and monetization. The core problem it solves is providing artists with tools to track performance, manage releases, gain AI-driven insights, and specifically pursue RIAA Gold/Platinum certifications.
+
+The application has been enhanced to:
+1.  **Core Functionality**: Display diverse metrics, manage Instagram posts, and log achievements.
+2.  **Data & AI**: Provide advanced data visualizations, AI-powered music insights (sentiment, revenue, competitor intelligence, DJ discovery), rolling KPIs, and RIAA certification tracking.
+3.  **Management Hubs**: Support distribution, release management (releases, labels, pitches, tours), and an integrated Setup page.
+4.  **Stability & UX**: Resolve UI errors, harden API integrations with demo data fallbacks, improve error handling, optimize for mobile, add quick-start guides, collapsible guides with  persistence, connection health checks, and a welcome modal/onboarding wizard.
+5.  **Specific Recent Requests**: Implement DIY/Expert setup options (with Stripe), sticky/scrollable navigation, Instagram Unmap feature, media caching, automated connection checks, and integrate third-party platforms (Spotify, Apple Music, SoundCloud, Bandcamp, TikTok).
+6.  **Plaque-Ready Transformation**: Focus on RIAA certification, including unit calculations, progress tracking, Luminate (demo) integration, actionable insights, and export capabilities.
+7.  **Customer Onboarding & Education**: Implement a guided onboarding flow, and add extensive inline help, tooltips, and explanations to all actionable sections.
 </product_requirements>
 
 <key_technical_concepts>
--   **Next.js**: Full-stack framework for React.
--   **Supabase**: Backend services (initially, then evolved).
--   **Tailwind CSS & shadcn/ui**: Modern UI/UX.
--   **React.js**: Frontend logic with , , and custom hooks.
--   **Environment Variables**: Secure configuration.
+-   **Next.js**: Full-stack React framework.
+-   **React.js**: Frontend logic with , , custom hooks, .
+-   **Tailwind CSS & shadcn/ui**: Modern UI/UX design.
+-   **MongoDB**: Backend database (accessed via ).
+-   **Environment Variables**: Secure configuration ().
 -   **localStorage**: Client-side state persistence.
 -   **Stripe**: Payment processing for subscriptions and one-time services.
--   **Third-Party APIs**: Spotify, Apple Music, SoundCloud, Bandcamp, TikTok.
+-   **Third-Party APIs**: Spotify, Apple Music, SoundCloud, Bandcamp, TikTok (some with demo data, some integrated).
 -   **RIAA Certification Logic**: Custom calculations for music unit equivalents.
+-   **Emergent LLM Key**: Universal key for LLM integrations.
 </key_technical_concepts>
 
 <code_architecture>
 
 
 -   ****: Centralized API handler.
-    -   **Summary**: Routes requests to various services. Handles GET, POST, DELETE methods, centralizing API logic and protecting sensitive keys.
-    -   **Changes Made**: Heavily modified to integrate analytics endpoints (), music management (), Stripe payments (), and third-party platform integrations (Spotify, Apple Music, SoundCloud, Bandcamp, TikTok). New RIAA certification endpoints () for units, thresholds, and Luminate status were added. Includes extensive demo data fallbacks and error handling.
+    -   **Summary**: Routes requests to various services (analytics, music management, Stripe, third-party platforms).
+    -   **Changes Made**: Heavily modified to include new RIAA certification endpoints, Luminate demo data generation tweaks, and Spotify API integration (connection status, search endpoints) within the  switch statement. Includes extensive demo data fallbacks.
 
 -   ****: Main client-side application dashboard and UI.
-    -   **Summary**: Orchestrates the entire user interface, managing state, fetching data from API routes, and rendering interactive features. This is a large, client-side component.
-    -   **Changes Made**: Continuously updated to: implement  for collapsible guides; add new analytics cards; enhance the Tracks tab; integrate Stripe plans; add Spotify, Apple Music, SoundCloud, Bandcamp, and TikTok analytics sections; include a notification bell. Key transformations include:
-        -   **Refactoring**: Corrected  vs  inconsistencies and /// imports. Fixed multiple JSX syntax errors, especially in complex components like , , , , , ,  (often involving arrow function syntax, misplaced , and orphaned JSX elements).
-        -   **Mobile Optimization**: Implemented responsive header, navigation tabs, analytics cards, and overall layout using Tailwind and custom  classes.
-        -   **RIAA Focus**: Added From Data to Plaques section, RIAA unit counters, certification progress, Luminate registration, cost efficiency metrics (CPU, CP1KS), a Creator & DJ Outreach CRM, and trust signals (data source badges, timestamps).
-        -   **Branding**: Integrated custom orange logo and restored gradient orange text for Go Platinum With Me and Music Career Acceleration Platform.
-        -   **Hydration Fix**: Resolved timestamp-related hydration errors.
+    -   **Summary**: Orchestrates the entire user interface, managing state, fetching data, and rendering features. This is a large, client-side component.
+    -   **Changes Made**: Continuously updated to:
+        -   Implement  state for client-side rendering to fix hydration errors.
+        -   Add a  and  for initial user setup.
+        -   Integrate RIAA disclaimer banners and data source indicators.
+        -   Resolve coming soon placeholders in , , , , , and  by connecting them to existing demo data or displaying appropriate empty states.
+        -   Add  icon import to fix a .
+        -   Enhance  with DJ search functionality and a pricing table.
+        -   Implement extensive tooltips, info icons, and explanations for various sections, particularly Priority Actions - Next 14 Days and action-oriented cards, and currently working on DJ pricing packages.
 
 -   ****: Next.js root layout.
-    -   **Summary**: Defines foundational HTML structure and global CSS. Minimal modifications within this trajectory.
+    -   **Summary**: Defines foundational HTML structure and global CSS.
+    -   **Changes Made**: Minimal modifications, primarily for font imports.
+
+-   ****: Global CSS file.
+    -   **Summary**: Defines global styles and Tailwind layers for responsive design.
+    -   **Changes Made**: Enhanced with mobile-first styles using  and .
 
 -   ****: Environment variables.
     -   **Summary**: Stores sensitive API keys and config.
-    -   **Changes Made**: Added , , ,  for Stripe; , ,  for Spotify; , ,  for Apple Music; , ,  for SoundCloud; , ,  for TikTok.
+    -   **Changes Made**: Added , , , multiple  variables for various products and subscriptions. Added , . Added .
 
 -   ****: Project dependencies.
     -   **Summary**: Lists all Node.js package dependencies.
-    -   **Changes Made**: Added  as a dependency.
-
--   ****: Global CSS file.
-    -   **Summary**: Defines global styles and Tailwind layers.
-    -   **Changes Made**: Enhanced with mobile-first styles using  and  for responsive design, including , , , , , , and .
+    -   **Changes Made**: Added  for API calls.
 
 -   ****: Shadcn/ui components.
     -   **Summary**: Standard UI components for consistent design.
-    -   **Changes Made**: Not directly modified by the AI engineer, but these components are used extensively in . Examples include , , .
+    -   **Changes Made**: Not directly modified by the AI engineer within this trajectory, but many new UI components (like , , , etc.) were copied into this directory during backup/restoration and are used extensively in .
+
+-   ****: Utility functions.
+    -   **Summary**: Contains helper functions (e.g., for formatting numbers).
+    -   **Changes Made**: Copied/created during the backup process.
+
+-   ****: Tailwind CSS configuration.
+    -   **Summary**: Defines custom Tailwind settings.
+    -   **Changes Made**: Copied/created during the backup process.
+
+-   ****: Next.js configuration.
+    -   **Summary**: Next.js build configuration.
+    -   **Changes Made**: Copied/created during the backup process.
+
+-   **Documentation Files ( in  and ):**
+    -   , : Guides for assembling the codebase.
+    -   : Instructions for setting up Spotify API keys.
+    -   : Explanation of Luminate integration status.
+    -   : Comprehensive guide for all API connections.
+    -   : A scratchpad/plan for UI enhancements.
 </code_architecture>
 
 <pending_tasks>
--   **Stripe API Keys**: Live API keys for Stripe are still pending from the user for full production functionality.
--   **Bandcamp API Approval**: The Bandcamp integration uses demo endpoints, as real API access requires special approval.
--   **TikTok API Approval**: The TikTok integration uses demo endpoints, as real API access requires special approval.
--   **Custom Domain Setup**: The DNS configuration for the custom domain needs to be completed by the user.
+-   **Bandcamp API Approval**: Integration uses demo endpoints; real API access requires approval.
+-   **TikTok API Approval**: Integration uses demo endpoints; real API access requires approval.
+-   **Custom Domain Setup**: DNS configuration for the custom domain needs to be completed by the user.
+-   **Spotify API for Artists**: The current Spotify integration provides estimated data; accurate stream counts require applying for Spotify for Artists API access.
+-   **Continue Educational Content**: Remaining actionable sections need detailed explanations, tooltips, and collapsible guides.
 </pending_tasks>
 
 <current_work>
-Immediately before this summary request, the AI engineer completed the comprehensive transformation of the Go Platinum With Me application into a plaque-ready RIAA certification platform. This involved addressing numerous runtime errors and implementing significant new features.
+Immediately before this summary request, the AI engineer was actively working on enhancing the user experience by adding comprehensive educational content across the application's actionable sections. This initiative began with the user's explicit request to provide explanations for all sections that require customer action.
 
-The most recent work focused on:
-1.  **Bug Fixing**: Resolving a critical hydration error () caused by server/client timezone differences in timestamp rendering. This was fixed in  by standardizing how timestamps are displayed.
-2.  **Branding Enhancement**: Integrating the user's custom orange Go Platinum With Me logo into the header and restoring the gradient orange text for the Go Platinum With Me title and Music Career Acceleration Platform tagline in .
-3.  **Deployment Preparation**: After confirming the application was fully functional and production-ready, the AI engineer created a complete backup package of the entire codebase in , including all essential files (, , , API routes, UI components, and a  guide), for the user to download and deploy to platforms like Vercel or Netlify. This involved providing file contents in chunks due to chat limitations.
+The AI engineer started by:
+1.  Identifying 13 key actionable sections where users need to make decisions or take action.
+2.  Creating a conceptual document () to plan the extensive changes.
+3.  Implementing detailed help, tooltips, and educational content into the DJ Pricing packages section within . This involved adding explanations to the Starter Package card and likely other related packages.
 
-The application is now a fully branded, mobile-optimized, RIAA certification-focused platform with real-time analytics, multiple third-party integrations, and professional features for music artists.
+This work is part of a larger directive to proceed without stopping to complete all remaining sections requiring user action, ensuring the application becomes a guided, educational experience. The goal is to make all interfaces self-explanatory and guide users through decision points effectively.
 </current_work>
 
 <optional_next_step>
-Provide the user with the next essential files ( chunks) to complete their codebase download.
+Continue implementing educational content, tooltips, and guides for the remaining actionable sections in  as per the user's instruction.
 </optional_next_step>
