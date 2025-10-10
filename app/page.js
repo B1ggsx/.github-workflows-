@@ -858,7 +858,31 @@ export default function StreetsOSApp() {
 
         {/* Export RIAA Pack Button */}
         <div className="mt-4 text-center">
-          <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+          <Button 
+            className="bg-amber-600 hover:bg-amber-700 text-white"
+            onClick={async () => {
+              try {
+                const response = await fetch('/api/riaa/export-pack');
+                const data = await response.json();
+                
+                // Create downloadable JSON file
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `RIAA_Certification_Pack_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                addAlert('✅ RIAA Pack exported successfully!', 'success');
+              } catch (error) {
+                console.error('Export error:', error);
+                addAlert('❌ Failed to export RIAA Pack', 'error');
+              }
+            }}
+          >
             <Download className="h-4 w-4 mr-2" />
             Export RIAA Pack
           </Button>
