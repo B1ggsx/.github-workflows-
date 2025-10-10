@@ -111,50 +111,94 @@ class HighPriorityIntegrationsTest:
                 'value': str(data)[:100]  # First 100 chars
             }
 
-    def test_tiktok_analytics(self):
-        """Test TikTok Analytics Integration endpoints"""
-        print("\n🎵 Testing TikTok Analytics Integration...")
+    def test_spotify_integration(self):
+        """Test Spotify API Integration endpoints"""
+        print("\n🎵 Testing Spotify API Integration...")
         
-        # 1. TikTok Profile
-        self.test_endpoint('tiktok/profile', ['user_id', 'username', 'display_name', 'follower_count'])
+        # 1. Spotify Connection Status - Verify credentials working
+        self.test_endpoint('spotify/connection-status', ['connected', 'status'])
         
-        # 2. TikTok Videos
-        self.test_endpoint('tiktok/videos', ['videos'])
+        # 2. Spotify Search - Test artist search with Drake
+        self.test_endpoint_with_params('spotify/search', {'q': 'Drake'}, ['artists', 'tracks', 'data_source'])
         
-        # 3. TikTok Analytics - Check for actual fields returned
-        self.test_endpoint('tiktok/analytics', ['profile_overview', 'audience_insights'])
+        # 3. Test with a known Drake artist ID
+        drake_artist_id = '3TVXtAsR1Inumwj472S9r4'  # Drake's Spotify ID
+        self.test_endpoint_with_params('spotify/artist', {'id': drake_artist_id}, 
+                                     ['artist', 'topTracks', 'estimated_total_streams', 'riaa_progress'])
         
-        # 4. TikTok Music Insights - Check for actual fields returned
-        self.test_endpoint('tiktok/music-insights', ['original_sounds'])
+        # 4. Test with a known Drake track ID
+        drake_track_id = '0VjIjW4GlULA4LGvF5C3vP'  # "One Dance" by Drake
+        self.test_endpoint_with_params('spotify/track', {'id': drake_track_id}, 
+                                     ['track', 'audioFeatures', 'estimated_streams', 'riaa_progress'])
 
-    def test_advanced_analytics(self):
-        """Test Advanced Analytics Features endpoints"""
-        print("\n📊 Testing Advanced Analytics Features...")
+    def test_stripe_integration(self):
+        """Test Stripe Payment Integration endpoints"""
+        print("\n💳 Testing Stripe Payment Integration...")
         
-        # 5. Real-time Analytics - Check for actual fields returned
-        self.test_endpoint('analytics/realtime', ['current_listeners'])
+        # 1. Test webhook endpoint readiness
+        webhook_data = {
+            'type': 'checkout.session.completed',
+            'data': {
+                'object': {
+                    'id': 'cs_test_123',
+                    'payment_status': 'paid'
+                }
+            }
+        }
+        self.test_post_endpoint('payments/webhook/stripe', webhook_data, ['received'])
         
-        # 6. Revenue Forecasting - Check for actual fields returned
-        self.test_endpoint('analytics/forecasting', ['revenue_forecast'])
+        # 2. Test checkout session creation
+        checkout_data = {
+            'stripe_price_id': 'price_demo_basic_monthly',
+            'success_url': 'https://example.com/success',
+            'cancel_url': 'https://example.com/cancel',
+            'quantity': 1
+        }
+        self.test_post_endpoint('payments/checkout/session', checkout_data, ['url', 'session_id'])
         
-        # 7. Cross-platform Performance - Check for actual fields returned
-        self.test_endpoint('analytics/cross-platform', ['platform_comparison'])
+        # 3. Verify Price IDs are accessible (test with different price IDs)
+        price_ids = [
+            'price_demo_basic_monthly',
+            'price_demo_pro_monthly', 
+            'price_demo_platinum_monthly',
+            'price_demo_expert_setup',
+            'price_demo_track_mastering',
+            'price_demo_promotion_package'
+        ]
         
-        # 8. Automated Alerts - Check for actual fields returned
-        self.test_endpoint('analytics/alerts', ['active_alerts'])
+        for price_id in price_ids:
+            checkout_test = {
+                'stripe_price_id': price_id,
+                'success_url': 'https://example.com/success',
+                'cancel_url': 'https://example.com/cancel'
+            }
+            success = self.test_post_endpoint(f'payments/checkout/session (price: {price_id})', 
+                                            checkout_test, ['url', 'session_id'], 
+                                            endpoint_override='payments/checkout/session')
+            if not success:
+                print(f"   ⚠️  Price ID {price_id} may not be properly configured")
 
-    def test_enhanced_monetization(self):
-        """Test Enhanced Monetization endpoints"""
-        print("\n💰 Testing Enhanced Monetization...")
+    def test_emergent_llm_integration(self):
+        """Test Emergent LLM Integration endpoints"""
+        print("\n🤖 Testing Emergent LLM Integration...")
         
-        # 9. Advanced Subscription Plans
-        self.test_endpoint('stripe/advanced-plans', ['plans'])
+        # 1. Test AI Music Insights endpoint
+        self.test_endpoint_with_params('ai/music-insights', 
+                                     {'track_title': 'My Latest Track', 'genre': 'Hip-Hop', 'mood': 'energetic'},
+                                     ['track_title', 'commercial_potential', 'key_takeaways'])
         
-        # 10. Invoicing System - Check for actual fields returned
-        self.test_endpoint('stripe/invoicing', ['invoices'])
+        # 2. Test AI Performance Predictor
+        self.test_endpoint_with_params('ai/performance-predictor',
+                                     {'track_title': 'Test Track', 'genre': 'Pop'},
+                                     ['prediction_score', 'success_factors'])
         
-        # 11. Royalty Tracking - Check for actual fields returned
-        self.test_endpoint('analytics/royalty-tracking', ['splits', 'total_earnings'])
+        # 3. Test AI Recommendations endpoint
+        self.test_endpoint('ai/recommendations', ['recommendations', 'optimization_tips'])
+        
+        # 4. Test AI Competitor Analysis
+        self.test_endpoint_with_params('ai/competitor-analysis',
+                                     {'artist_name': 'Drake', 'genre': 'Hip-Hop'},
+                                     ['competitor_insights', 'market_position'])
 
     def run_all_tests(self):
         """Run all advanced features tests"""
