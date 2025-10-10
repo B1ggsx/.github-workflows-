@@ -7192,18 +7192,64 @@ export async function PUT(request, { params }) {
     const endpoint = pathArray.join('/');
     const body = await request.json();
 
-    if (endpoint.startsWith('tracks/')) {
-      const trackId = endpoint.split('/')[1];
-      const response = await callSupabase(`tracks?id=eq.${trackId}`, 'PATCH', body);
-      const result = response.ok ? { ok: true } : { error: await response.text() };
-      return NextResponse.json(result);
-    }
-
     if (endpoint.startsWith('contacts/')) {
       const contactId = endpoint.split('/')[1];
-      const response = await callSupabase(`contacts?id=eq.${contactId}`, 'PATCH', body);
-      const result = response.ok ? { ok: true } : { error: await response.text() };
-      return NextResponse.json(result);
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('contacts').updateOne(
+          { _id: new ObjectId(contactId) },
+          { $set: { ...body, updated_at: new Date() } }
+        );
+        
+        if (result.matchedCount === 0) {
+          return NextResponse.json({ error: 'Contact not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, modified: result.modifiedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to update contact' }, { status: 500 });
+      }
+    }
+
+    if (endpoint.startsWith('wins/')) {
+      const winId = endpoint.split('/')[1];
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('wins').updateOne(
+          { _id: new ObjectId(winId) },
+          { $set: { ...body, updated_at: new Date() } }
+        );
+        
+        if (result.matchedCount === 0) {
+          return NextResponse.json({ error: 'Win not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, modified: result.modifiedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to update win' }, { status: 500 });
+      }
+    }
+
+    if (endpoint.startsWith('releases/')) {
+      const releaseId = endpoint.split('/')[1];
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('releases').updateOne(
+          { _id: new ObjectId(releaseId) },
+          { $set: { ...body, updated_at: new Date() } }
+        );
+        
+        if (result.matchedCount === 0) {
+          return NextResponse.json({ error: 'Release not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, modified: result.modifiedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to update release' }, { status: 500 });
+      }
     }
 
     return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
