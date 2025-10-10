@@ -7037,7 +7037,7 @@ export async function DELETE(request, { params }) {
         return NextResponse.json(result, { status: response.ok ? 200 : 400 });
       }
 
-      case 'contacts':
+      default:
         {
           // Add new contact
           const { name, role, organization, email, phone, city, notes } = body;
