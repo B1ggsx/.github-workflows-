@@ -1,110 +1,71 @@
 <analysis>
-The AI engineer's work primarily involved a significant refactoring and feature expansion of the Go Platinum With Me application, transforming it into a RIAA certification-focused platform. Key initial efforts included fixing UI/UX issues, data validation, and ensuring demo data fallbacks. The trajectory then moved into integrating comprehensive music analytics, management features, and monetization via Stripe. The AI systematically addressed numerous runtime errors, including critical hydration issues, and refactored components for better structure and mobile responsiveness. A major focus was on enhancing the user experience by resolving coming soon placeholders with actual demo data, adding comprehensive onboarding flows, and providing extensive educational content via tooltips and guides across actionable sections. The work culminated in establishing real API connections for Stripe and partial Spotify integration, with continuous debugging to ensure all features were functional.
+The AI engineer's work primarily focused on transforming the Go Platinum With Me application from an MVP to a more robust, user-friendly RIAA certification-focused platform. Initial efforts involved resolving UI/UX issues and integrating comprehensive music analytics and management features. A significant portion of the work was dedicated to enhancing the user experience by implementing extensive educational content, tooltips, and guided onboarding flows across actionable sections of the application. The engineer then tackled integrating functional forms for , , and , which involved resolving complex JSX syntax errors. Subsequently, backend persistence was added for these forms using MongoDB, including  and  endpoints. The trajectory concludes with the AI engineer in the process of implementing  and  functionality for data management.
 </analysis>
 
 <product_requirements>
-The Go Platinum With Me application is envisioned as a comprehensive platform for music artists, offering analytics, management, and monetization. The core problem it solves is providing artists with tools to track performance, manage releases, gain AI-driven insights, and specifically pursue RIAA Gold/Platinum certifications.
-
-The application has been enhanced to:
-1.  **Core Functionality**: Display diverse metrics, manage Instagram posts, and log achievements.
-2.  **Data & AI**: Provide advanced data visualizations, AI-powered music insights (sentiment, revenue, competitor intelligence, DJ discovery), rolling KPIs, and RIAA certification tracking.
-3.  **Management Hubs**: Support distribution, release management (releases, labels, pitches, tours), and an integrated Setup page.
-4.  **Stability & UX**: Resolve UI errors, harden API integrations with demo data fallbacks, improve error handling, optimize for mobile, add quick-start guides, collapsible guides with  persistence, connection health checks, and a welcome modal/onboarding wizard.
-5.  **Specific Recent Requests**: Implement DIY/Expert setup options (with Stripe), sticky/scrollable navigation, Instagram Unmap feature, media caching, automated connection checks, and integrate third-party platforms (Spotify, Apple Music, SoundCloud, Bandcamp, TikTok).
-6.  **Plaque-Ready Transformation**: Focus on RIAA certification, including unit calculations, progress tracking, Luminate (demo) integration, actionable insights, and export capabilities.
-7.  **Customer Onboarding & Education**: Implement a guided onboarding flow, and add extensive inline help, tooltips, and explanations to all actionable sections.
+The Go Platinum With Me application is designed as a comprehensive platform for music artists, aiming to provide analytics, management, and monetization tools, with a central goal of aiding RIAA Gold/Platinum certifications. The application supports displaying various metrics, managing Instagram posts, logging achievements, and offering AI-powered music insights. It includes management hubs for distribution and releases, and a setup page. Key enhancements have focused on improving stability and user experience through UI error resolution, hardened API integrations with demo data fallbacks, mobile optimization, quick-start guides, and an onboarding wizard. Specific requests included DIY/Expert setup options via Stripe, sticky navigation, Instagram Unmap feature, media caching, and integrations with third-party platforms like Spotify and TikTok. The platform emphasizes RIAA certification tracking with Luminate (demo) integration and actionable insights, bolstered by a guided onboarding flow and extensive inline help and tooltips throughout the application's actionable sections.
 </product_requirements>
 
 <key_technical_concepts>
--   **Next.js**: Full-stack React framework.
--   **React.js**: Frontend logic with , , custom hooks, .
--   **Tailwind CSS & shadcn/ui**: Modern UI/UX design.
--   **MongoDB**: Backend database (accessed via ).
--   **Environment Variables**: Secure configuration ().
--   **localStorage**: Client-side state persistence.
--   **Stripe**: Payment processing for subscriptions and one-time services.
--   **Third-Party APIs**: Spotify, Apple Music, SoundCloud, Bandcamp, TikTok (some with demo data, some integrated).
--   **RIAA Certification Logic**: Custom calculations for music unit equivalents.
--   **Emergent LLM Key**: Universal key for LLM integrations.
+-   Next.js: Full-stack React framework.
+-   React.js: Frontend logic using hooks and state management.
+-   Tailwind CSS & shadcn/ui: Modern UI/UX design components.
+-   MongoDB: Backend database for data persistence.
+-   Environment Variables: Secure configuration.
+-   localStorage: Client-side state persistence.
+-   Stripe: Payment processing integration.
+-   Third-Party APIs: Spotify, Bandcamp, TikTok (some with demo data).
+-   RIAA Certification Logic: Custom calculations for music unit equivalents.
+-   Emergent LLM Key: Universal key for LLM integrations.
 </key_technical_concepts>
 
 <code_architecture>
 
-
--   ****: Centralized API handler.
-    -   **Summary**: Routes requests to various services (analytics, music management, Stripe, third-party platforms).
-    -   **Changes Made**: Heavily modified to include new RIAA certification endpoints, Luminate demo data generation tweaks, and Spotify API integration (connection status, search endpoints) within the  switch statement. Includes extensive demo data fallbacks.
-
--   ****: Main client-side application dashboard and UI.
-    -   **Summary**: Orchestrates the entire user interface, managing state, fetching data, and rendering features. This is a large, client-side component.
-    -   **Changes Made**: Continuously updated to:
-        -   Implement  state for client-side rendering to fix hydration errors.
-        -   Add a  and  for initial user setup.
-        -   Integrate RIAA disclaimer banners and data source indicators.
-        -   Resolve coming soon placeholders in , , , , , and  by connecting them to existing demo data or displaying appropriate empty states.
-        -   Add  icon import to fix a .
-        -   Enhance  with DJ search functionality and a pricing table.
-        -   Implement extensive tooltips, info icons, and explanations for various sections, particularly Priority Actions - Next 14 Days and action-oriented cards, and currently working on DJ pricing packages.
-
--   ****: Next.js root layout.
-    -   **Summary**: Defines foundational HTML structure and global CSS.
-    -   **Changes Made**: Minimal modifications, primarily for font imports.
-
--   ****: Global CSS file.
-    -   **Summary**: Defines global styles and Tailwind layers for responsive design.
-    -   **Changes Made**: Enhanced with mobile-first styles using  and .
-
--   ****: Environment variables.
-    -   **Summary**: Stores sensitive API keys and config.
-    -   **Changes Made**: Added , , , multiple  variables for various products and subscriptions. Added , . Added .
-
--   ****: Project dependencies.
-    -   **Summary**: Lists all Node.js package dependencies.
-    -   **Changes Made**: Added  for API calls.
-
--   ****: Shadcn/ui components.
-    -   **Summary**: Standard UI components for consistent design.
-    -   **Changes Made**: Not directly modified by the AI engineer within this trajectory, but many new UI components (like , , , etc.) were copied into this directory during backup/restoration and are used extensively in .
-
--   ****: Utility functions.
-    -   **Summary**: Contains helper functions (e.g., for formatting numbers).
-    -   **Changes Made**: Copied/created during the backup process.
-
--   ****: Tailwind CSS configuration.
-    -   **Summary**: Defines custom Tailwind settings.
-    -   **Changes Made**: Copied/created during the backup process.
-
--   ****: Next.js configuration.
-    -   **Summary**: Next.js build configuration.
-    -   **Changes Made**: Copied/created during the backup process.
-
--   **Documentation Files ( in  and ):**
-    -   , : Guides for assembling the codebase.
-    -   : Instructions for setting up Spotify API keys.
-    -   : Explanation of Luminate integration status.
-    -   : Comprehensive guide for all API connections.
-    -   : A scratchpad/plan for UI enhancements.
+-   ****: Serves as the central API handler for all backend requests.
+    -   **Summary**: Dispatches requests to various services (analytics, music management, Stripe, third-party platforms).
+    -   **Changes Made**: Significantly extended to include RIAA certification endpoints, Luminate demo data, and Spotify API integration. , , , and  handlers have been modified to integrate with MongoDB for contacts, wins, and releases. MongoDB client initialization was added, and a critical bug (duplicate case statements in ) was fixed.
+-   ****: The primary client-side component, orchestrating the entire user interface and managing application state.
+    -   **Summary**: Manages data fetching, renders UI components, and handles user interactions.
+    -   **Changes Made**: Continuously updated to fix hydration errors, integrate  and . Coming soon placeholders were replaced with demo data. Extensive educational content, tooltips, and collapsible guides were added to DJ Pricing packages, Priority Actions, Tracks Page, AI Insights, Instagram Mapping, Wins, Competitor Intel, and RIAA sections. Functional -based forms for Add Contact, Log New Win, and Add Release were implemented. CSV export buttons and simple contact search were added. React  warnings were resolved, and the alert notification system was enhanced.  and  icons were imported.
+-   ****: Stores environment-specific variables and sensitive API keys.
+    -   **Summary**: Critical for configuring various external services and application behavior.
+    -   **Changes Made**: Added , , ,  variables, , , and .
+-   ****: Lists all project dependencies.
+    -   **Summary**: Defines the software environment by specifying required Node.js packages.
+    -   **Changes Made**: Added  for API calls, and the  driver was confirmed to be installed and used for database interactions.
+-   ** (e.g., )**: Collection of reusable Shadcn/ui components.
+    -   **Summary**: Provides a consistent design system for UI elements.
+    -   **Changes Made**: Not directly modified by the AI engineer, but new components like  were copied into this directory as part of the initial setup and are extensively used in  for forms.
+-   ****: A newly created documentation file.
+    -   **Summary**: Provides instructions for users to transition from demo to real API integrations for various third-party services.
 </code_architecture>
 
 <pending_tasks>
 -   **Bandcamp API Approval**: Integration uses demo endpoints; real API access requires approval.
 -   **TikTok API Approval**: Integration uses demo endpoints; real API access requires approval.
+-   **Spotify API for Artists**: Current Spotify integration provides estimated data; accurate stream counts require applying for Spotify for Artists API access.
 -   **Custom Domain Setup**: DNS configuration for the custom domain needs to be completed by the user.
--   **Spotify API for Artists**: The current Spotify integration provides estimated data; accurate stream counts require applying for Spotify for Artists API access.
--   **Continue Educational Content**: Remaining actionable sections need detailed explanations, tooltips, and collapsible guides.
+-   **CSV exports for releases**: CSV export functionality for releases.
+-   **Contact details view**: Implement a dedicated view for individual contact information.
+-   **Enhanced real-time updates** for RIAA progress.
+-   **Quick actions** to various cards.
+-   **View Details/Analytics buttons** on releases.
 </pending_tasks>
 
 <current_work>
-Immediately before this summary request, the AI engineer was actively working on enhancing the user experience by adding comprehensive educational content across the application's actionable sections. This initiative began with the user's explicit request to provide explanations for all sections that require customer action.
+Immediately before this summary, the AI engineer was implementing database persistence for contacts, wins, and releases following the user's explicit request to prioritize Database Persistence from the recommended next steps.
+The AI successfully:
+1.  Verified MongoDB connectivity and the presence of the  driver.
+2.  Initialized a MongoDB client within the main API route handler ().
+3.  Modified the , , and  endpoints to save incoming data directly to MongoDB collections, enabling data persistence.
+4.  Updated the , , and  endpoints to retrieve data from MongoDB, incorporating a fallback to existing demo data if the database collections are empty.
+5.  Confirmed the successful persistence and retrieval of contact data through internal tests.
+6.  Identified existing  and  handler functions in the API route.
+7.  Successfully updated the  handler in  to modify existing records in MongoDB for contacts, wins, and releases.
 
-The AI engineer started by:
-1.  Identifying 13 key actionable sections where users need to make decisions or take action.
-2.  Creating a conceptual document () to plan the extensive changes.
-3.  Implementing detailed help, tooltips, and educational content into the DJ Pricing packages section within . This involved adding explanations to the Starter Package card and likely other related packages.
-
-This work is part of a larger directive to proceed without stopping to complete all remaining sections requiring user action, ensuring the application becomes a guided, educational experience. The goal is to make all interfaces self-explanatory and guide users through decision points effectively.
+The current work left off right as the AI engineer was *about to update the DELETE handler* in  to complete the CRUD operations for contacts, wins, and releases, enabling users to remove records from the database.
 </current_work>
 
 <optional_next_step>
-Continue implementing educational content, tooltips, and guides for the remaining actionable sections in  as per the user's instruction.
+Update the DELETE handler in  to implement database deletion for 'contacts', 'wins', and 'releases'.
 </optional_next_step>

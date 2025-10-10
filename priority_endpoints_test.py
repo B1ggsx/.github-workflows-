@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Dict, List, Any
 
 # Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://platinum-tracker-1.preview.emergentagent.com')
+BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://gold-record-app.preview.emergentagent.com')
 API_BASE = f"{BASE_URL}/api"
 TIMEOUT = 30
 
