@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Advanced Features Backend Testing Script
-Tests the 11 newly implemented advanced endpoints for TikTok Analytics, 
-Advanced Analytics, and Enhanced Monetization features.
+High-Priority Integrations Backend Testing Script
+Tests the 3 newly integrated APIs: Spotify, Stripe, and Emergent LLM
+Focus on verifying actual API calls to external services (not just demo data)
 """
 
 import requests
@@ -14,7 +14,7 @@ from datetime import datetime
 BASE_URL = "https://artist-insights-1.preview.emergentagent.com/api"
 TIMEOUT = 30
 
-class AdvancedFeaturesTest:
+class HighPriorityIntegrationsTest:
     def __init__(self):
         self.results = []
         self.total_tests = 0
