@@ -7091,7 +7091,10 @@ export async function POST(request, { params }) {
 
           try {
             const db = await connectToDatabase();
+            const winId = randomUUID();
             const newWin = {
+              _id: winId,
+              id: winId,
               title,
               type: type || 'milestone',
               date: date || new Date().toISOString().split('T')[0],
@@ -7099,11 +7102,12 @@ export async function POST(request, { params }) {
               created_at: new Date()
             };
 
-            const result = await db.collection('wins').insertOne(newWin);
+            await db.collection('wins').insertOne(newWin);
             
             return NextResponse.json({
-              id: result.insertedId.toString(),
+              id: winId,
               ...newWin,
+              _id: undefined,
               created_at: newWin.created_at.toISOString()
             }, { status: 201 });
           } catch (error) {
