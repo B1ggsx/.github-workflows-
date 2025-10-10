@@ -3783,12 +3783,13 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     </div>
                   </div>
                 ))}
-                {contacts.length > 10 && (
-                  <Button variant="outline" className="w-full">
-                    View All {contacts.length} Contacts
-                  </Button>
-                )}
-              </div>
+                  {contacts.length > 10 && (
+                    <Button variant="outline" className="w-full">
+                      View All {contacts.length} Contacts
+                    </Button>
+                  )}
+                </div>
+              </>
             ) : (
               <div className="text-center py-8">
                 <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
