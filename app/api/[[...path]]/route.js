@@ -3004,9 +3004,10 @@ export async function GET(request, { params }) {
               ]);
             }
             
+            // Format wins - _id is already UUID string
             const formattedWins = wins.map(win => ({
               ...win,
-              id: win._id.toString(),
+              id: win._id || win.id,
               _id: undefined
             }));
             
