@@ -2456,6 +2456,19 @@ export default function StreetsOSApp() {
       notes: ''
     });
 
+    useEffect(() => {
+      fetch('/api/releases')
+        .then(res => res.json())
+        .then(data => {
+          setReleases(Array.isArray(data) ? data : []);
+          setLoadingReleases(false);
+        })
+        .catch(() => {
+          setReleases([]);
+          setLoadingReleases(false);
+        });
+    }, []);
+
     const handleAddRelease = async () => {
       try {
         const response = await fetch('/api/releases', {
@@ -2468,12 +2481,76 @@ export default function StreetsOSApp() {
           throw new Error('Failed to add release');
         }
 
+        const release = await response.json();
+        setReleases([release, ...releases]);
         addAlert(`✅ Release "${newRelease.title}" added successfully!`, 'success');
         setShowAddReleaseDialog(false);
         setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
       } catch (error) {
         addAlert('❌ Failed to add release', 'error');
       }
+    };
+
+    const handleEditRelease = (release) => {
+      setEditingRelease(release);
+      setNewRelease({
+        title: release.title || '',
+        type: release.type || 'single',
+        releaseDate: release.release_date || new Date().toISOString().split('T')[0],
+        platforms: release.platforms || release.platforms_available_on || [],
+        notes: release.notes || ''
+      });
+      setShowEditReleaseDialog(true);
+    };
+
+    const handleUpdateRelease = async () => {
+      if (!editingRelease) return;
+      
+      try {
+        const response = await fetch(`/api/releases/${editingRelease.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newRelease)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to update release');
+        }
+
+        setReleases(releases.map(r => r.id === editingRelease.id ? {...r, ...newRelease, release_date: newRelease.releaseDate, platforms_available_on: newRelease.platforms} : r));
+        setShowEditReleaseDialog(false);
+        setEditingRelease(null);
+        setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
+        addAlert('✅ Release updated successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to update release', 'error');
+      }
+    };
+
+    const handleDeleteRelease = async (releaseId) => {
+      if (!confirm('Are you sure you want to delete this release? This action cannot be undone.')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/releases/${releaseId}`, {
+          method: 'DELETE'
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to delete release');
+        }
+
+        setReleases(releases.filter(r => r.id !== releaseId));
+        addAlert('✅ Release deleted successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to delete release', 'error');
+      }
+    };
+
+    const handleViewReleaseDetails = (release) => {
+      setViewingRelease(release);
+      setShowReleaseDetailsDialog(true);
     };
 
     const handleExportReleases = () => {
