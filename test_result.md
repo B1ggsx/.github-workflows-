@@ -738,11 +738,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Welcome Onboarding Wizard"
-    - "All 8 Tabs Data Display"
-    - "DJ Discovery Enhanced Features"
-    - "Tracks Tab Functionality"
-    - "People & Wins Tab"
+    - "Complete CRUD Operations with UUID-based MongoDB Persistence"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
