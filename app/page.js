@@ -2292,10 +2292,116 @@ export default function StreetsOSApp() {
     
     return (
       <div className="space-y-6">
-        <div className="text-center p-8">
-          <h2 className="text-xl font-bold mb-2">Tracks Management</h2>
-          <p className="text-muted-foreground">Track and manage your music releases</p>
-        </div>
+        {/* Releases Overview */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Music className="h-6 w-6 text-primary" />
+              Your Releases
+            </CardTitle>
+            <CardDescription>Manage and track your music releases</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.releasesData && data.releasesData.length > 0 ? (
+              <div className="space-y-4">
+                {data.releasesData.map((release) => (
+                  <div key={release.id} className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <h3 className="font-bold text-lg">{release.title}</h3>
+                        <div className="flex gap-2 mt-1">
+                          <Badge variant="outline">{release.release_type}</Badge>
+                          <Badge className={
+                            release.status === 'released' ? 'bg-green-100 text-green-800' :
+                            release.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
+                            'bg-gray-100 text-gray-800'
+                          }>
+                            {release.status}
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-muted-foreground">Release Date</p>
+                        <p className="font-medium">{new Date(release.release_date).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3 pt-3 border-t">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Total Streams</p>
+                        <p className="font-bold text-purple-600">{release.total_streams?.toLocaleString()}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Total Sales</p>
+                        <p className="font-bold text-green-600">{release.total_sales?.toLocaleString()}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Artist</p>
+                        <p className="font-medium">{release.artists?.stage_name || 'Unknown'}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Label</p>
+                        <p className="font-medium">{release.labels?.name || 'Independent'}</p>
+                      </div>
+                    </div>
+
+                    {release.platforms_released && (
+                      <div className="mt-3 pt-3 border-t">
+                        <p className="text-xs text-muted-foreground mb-2">Available On:</p>
+                        <div className="flex flex-wrap gap-1">
+                          {release.platforms_released.map((platform, i) => (
+                            <Badge key={i} variant="secondary" className="text-xs">{platform}</Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="mt-3 flex gap-2">
+                      <Button size="sm" variant="outline">View Details</Button>
+                      <Button size="sm" variant="outline">Edit</Button>
+                      <Button size="sm" variant="outline">Analytics</Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Music className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No releases yet</h3>
+                <p className="text-sm text-muted-foreground mb-4">Add your first music release to get started</p>
+                <Button>Add Release</Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Upcoming Releases */}
+        {data.upcomingReleases && data.upcomingReleases.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-blue-600" />
+                Upcoming Releases
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {data.upcomingReleases.map((release) => (
+                  <div key={release.id} className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div>
+                      <p className="font-semibold">{release.title}</p>
+                      <p className="text-sm text-muted-foreground">{release.release_type}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-medium">{new Date(release.scheduled_date).toLocaleDateString()}</p>
+                      <p className="text-xs text-muted-foreground">{release.countdown_days} days to go</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
     );
   };
