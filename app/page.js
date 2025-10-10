@@ -1013,24 +1013,38 @@ export default function StreetsOSApp() {
                 <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
                   <Target className="h-4 w-4" />
                   Campaign Summary
+                  <span className="text-xs font-normal text-gray-600" title="Total results if you do ALL 3 recommended campaigns">ℹ️</span>
                 </h4>
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-700">Total Projected Units:</span>
+                  <div className="flex justify-between items-center" title="If you complete all 3 campaigns, you'll gain this many RIAA units total. This brings you much closer to Gold (500K) or Platinum (1M)!">
+                    <span className="text-sm text-gray-700 flex items-center gap-1">
+                      Total Projected Units: <span className="text-xs">ℹ️</span>
+                    </span>
                     <span className="font-bold text-green-600">+{data.actionRecommendations.summary.total_projected_units?.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-700">Total Investment:</span>
+                  <div className="flex justify-between items-center" title="Total amount of money you'll spend if you do all 3 campaigns. Think of it as your marketing budget.">
+                    <span className="text-sm text-gray-700 flex items-center gap-1">
+                      Total Investment: <span className="text-xs">ℹ️</span>
+                    </span>
                     <span className="font-bold text-blue-600">${data.actionRecommendations.summary.total_estimated_cost?.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-700">Average CPU:</span>
+                  <div className="flex justify-between items-center" title="Average Cost Per Unit across all campaigns. Lower = better deal! This tells you if you're getting good value for your money.">
+                    <span className="text-sm text-gray-700 flex items-center gap-1">
+                      Average CPU: <span className="text-xs">ℹ️</span>
+                    </span>
                     <span className="font-bold text-purple-600">${data.actionRecommendations.summary.average_cost_per_unit?.toFixed(3)}</span>
                   </div>
-                  <div className="flex justify-between items-center pt-2 border-t border-green-300">
-                    <span className="text-sm text-gray-700">Timeline:</span>
+                  <div className="flex justify-between items-center pt-2 border-t border-green-300" title="How long it will take to complete all 3 campaigns from start to finish.">
+                    <span className="text-sm text-gray-700 flex items-center gap-1">
+                      Timeline: <span className="text-xs">ℹ️</span>
+                    </span>
                     <span className="font-bold text-orange-600">{data.actionRecommendations.summary.recommended_timeline}</span>
                   </div>
+                </div>
+                
+                {/* Bottom Tip */}
+                <div className="mt-3 pt-3 border-t border-green-400 text-xs text-green-900 bg-green-50 p-2 rounded">
+                  <strong>💡 What this means:</strong> If you invest ${data.actionRecommendations.summary.total_estimated_cost?.toLocaleString()} over the next {data.actionRecommendations.summary.recommended_timeline}, you'll gain {data.actionRecommendations.summary.total_projected_units?.toLocaleString()} units toward RIAA certification!
                 </div>
               </div>
             )}
