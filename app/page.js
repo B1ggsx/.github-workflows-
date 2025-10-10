@@ -3976,8 +3976,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     View All Contacts
                   </Button>
                 )}
-                </div>
-              </>
+              </div>
             ) : (
               <div className="text-center py-8">
                 <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
