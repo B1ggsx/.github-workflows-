@@ -6364,6 +6364,240 @@ alter table public.ig_media_cache disable row level security;`.trim();
           }
         }
 
+      case 'spotify/search':
+        {
+          const { searchParams } = new URL(request.url);
+          const query = searchParams.get('q');
+          
+          if (!query) {
+            return NextResponse.json({ error: 'Search query is required' }, { status: 400 });
+          }
+          
+          // Check if Spotify is configured
+          if (!process.env.SPOTIFY_CLIENT_ID || process.env.SPOTIFY_CLIENT_ID.includes('placeholder')) {
+            return NextResponse.json({
+              error: 'Spotify API not configured',
+              message: 'Please add your Spotify API credentials to enable search functionality',
+              setup_guide: '/tmp/SPOTIFY_API_SETUP_GUIDE.md'
+            }, { status: 503 });
+          }
+          
+          try {
+            await getSpotifyAccessToken();
+            const searchResults = await spotifyApi.search(query, ['artist', 'track'], { limit: 10 });
+            
+            return NextResponse.json({
+              artists: searchResults.body.artists,
+              tracks: searchResults.body.tracks,
+              data_source: 'Spotify Web API'
+            });
+          } catch (error) {
+            console.error('Spotify search error:', error);
+            return NextResponse.json({ error: 'Spotify search failed', details: error.message }, { status: 500 });
+          }
+        }
+      
+      case 'spotify/artist':
+        {
+          const { searchParams } = new URL(request.url);
+          const artistId = searchParams.get('id');
+          
+          if (!artistId) {
+            return NextResponse.json({ error: 'Artist ID is required' }, { status: 400 });
+          }
+          
+          if (!process.env.SPOTIFY_CLIENT_ID || process.env.SPOTIFY_CLIENT_ID.includes('placeholder')) {
+            return NextResponse.json({
+              error: 'Spotify API not configured'
+            }, { status: 503 });
+          }
+          
+          try {
+            await getSpotifyAccessToken();
+            
+            const [artistData, topTracks, albums] = await Promise.all([
+              spotifyApi.getArtist(artistId),
+              spotifyApi.getArtistTopTracks(artistId, 'US'),
+              spotifyApi.getArtistAlbums(artistId, { limit: 20 })
+            ]);
+            
+            const artist = artistData.body;
+            const estimatedStreams = estimateStreamsFromPopularity(artist.popularity, artist.followers.total);
+            const riaaUnits = Math.floor(estimatedStreams / 150); // 150 streams = 1 unit for singles
+            
+            return NextResponse.json({
+              artist: {
+                id: artist.id,
+                name: artist.name,
+                genres: artist.genres,
+                popularity: artist.popularity,
+                followers: artist.followers.total,
+                images: artist.images,
+                external_urls: artist.external_urls
+              },
+              topTracks: topTracks.body.tracks.map(track => ({
+                id: track.id,
+                name: track.name,
+                popularity: track.popularity,
+                duration_ms: track.duration_ms,
+                explicit: track.explicit,
+                preview_url: track.preview_url,
+                album: {
+                  name: track.album.name,
+                  images: track.album.images
+                },
+                estimated_streams: estimateStreamsFromPopularity(track.popularity),
+                estimated_riaa_units: Math.floor(estimateStreamsFromPopularity(track.popularity) / 150)
+              })),
+              albums: albums.body.items.map(album => ({
+                id: album.id,
+                name: album.name,
+                release_date: album.release_date,
+                total_tracks: album.total_tracks,
+                images: album.images
+              })),
+              estimated_total_streams: estimatedStreams,
+              estimated_riaa_units: riaaUnits,
+              riaa_progress: {
+                units_to_gold: Math.max(0, 500000 - riaaUnits),
+                units_to_platinum: Math.max(0, 1000000 - riaaUnits),
+                units_to_diamond: Math.max(0, 10000000 - riaaUnits),
+                current_tier: riaaUnits >= 10000000 ? 'Diamond' : 
+                             riaaUnits >= 1000000 ? 'Platinum' : 
+                             riaaUnits >= 500000 ? 'Gold' : 'None'
+              },
+              data_disclaimer: 'Stream counts are estimated based on Spotify popularity scores. For accurate data, connect via Spotify for Artists API.',
+              data_source: 'Spotify Web API (popularity-based estimation)',
+              last_updated: new Date().toISOString()
+            });
+          } catch (error) {
+            console.error('Spotify artist error:', error);
+            return NextResponse.json({ error: 'Failed to fetch artist data', details: error.message }, { status: 500 });
+          }
+        }
+      
+      case 'spotify/track':
+        {
+          const { searchParams } = new URL(request.url);
+          const trackId = searchParams.get('id');
+          
+          if (!trackId) {
+            return NextResponse.json({ error: 'Track ID is required' }, { status: 400 });
+          }
+          
+          if (!process.env.SPOTIFY_CLIENT_ID || process.env.SPOTIFY_CLIENT_ID.includes('placeholder')) {
+            return NextResponse.json({
+              error: 'Spotify API not configured'
+            }, { status: 503 });
+          }
+          
+          try {
+            await getSpotifyAccessToken();
+            
+            const [trackData, audioFeatures] = await Promise.all([
+              spotifyApi.getTrack(trackId),
+              spotifyApi.getAudioFeaturesForTrack(trackId)
+            ]);
+            
+            const track = trackData.body;
+            const estimatedStreams = estimateStreamsFromPopularity(track.popularity);
+            const riaaUnits = Math.floor(estimatedStreams / 150);
+            
+            return NextResponse.json({
+              track: {
+                id: track.id,
+                name: track.name,
+                artists: track.artists.map(a => ({ id: a.id, name: a.name })),
+                album: {
+                  id: track.album.id,
+                  name: track.album.name,
+                  release_date: track.album.release_date,
+                  images: track.album.images
+                },
+                duration_ms: track.duration_ms,
+                popularity: track.popularity,
+                explicit: track.explicit,
+                preview_url: track.preview_url,
+                external_urls: track.external_urls
+              },
+              audioFeatures: {
+                danceability: audioFeatures.body.danceability,
+                energy: audioFeatures.body.energy,
+                key: audioFeatures.body.key,
+                loudness: audioFeatures.body.loudness,
+                mode: audioFeatures.body.mode,
+                speechiness: audioFeatures.body.speechiness,
+                acousticness: audioFeatures.body.acousticness,
+                instrumentalness: audioFeatures.body.instrumentalness,
+                liveness: audioFeatures.body.liveness,
+                valence: audioFeatures.body.valence,
+                tempo: audioFeatures.body.tempo
+              },
+              estimated_streams: estimatedStreams,
+              estimated_riaa_units: riaaUnits,
+              riaa_progress: {
+                units_to_gold: Math.max(0, 500000 - riaaUnits),
+                units_to_platinum: Math.max(0, 1000000 - riaaUnits),
+                current_tier: riaaUnits >= 1000000 ? 'Platinum' : 
+                             riaaUnits >= 500000 ? 'Gold' : 'None'
+              },
+              data_disclaimer: 'Stream counts are estimated based on Spotify popularity scores. For accurate data, connect via Spotify for Artists API.',
+              data_source: 'Spotify Web API (popularity-based estimation)',
+              last_updated: new Date().toISOString()
+            });
+          } catch (error) {
+            console.error('Spotify track error:', error);
+            return NextResponse.json({ error: 'Failed to fetch track data', details: error.message }, { status: 500 });
+          }
+        }
+      
+      case 'spotify/connection-status':
+        {
+          const isConfigured = process.env.SPOTIFY_CLIENT_ID && 
+                              !process.env.SPOTIFY_CLIENT_ID.includes('placeholder') &&
+                              process.env.SPOTIFY_CLIENT_SECRET &&
+                              !process.env.SPOTIFY_CLIENT_SECRET.includes('placeholder');
+          
+          if (!isConfigured) {
+            return NextResponse.json({
+              connected: false,
+              status: 'not_configured',
+              message: 'Spotify API credentials not configured',
+              setup_guide: '/tmp/SPOTIFY_API_SETUP_GUIDE.md'
+            });
+          }
+          
+          try {
+            await getSpotifyAccessToken();
+            return NextResponse.json({
+              connected: true,
+              status: 'active',
+              message: 'Spotify API is connected and working',
+              capabilities: [
+                'Search for artists and tracks',
+                'Get artist metadata and followers',
+                'Get track metadata and audio features',
+                'Estimate streaming numbers based on popularity',
+                'Calculate RIAA certification progress'
+              ],
+              limitations: [
+                'Stream counts are estimated (not actual)',
+                'No real-time analytics',
+                'No revenue data',
+                'No detailed demographics'
+              ],
+              note: 'For accurate stream counts, apply for Spotify for Artists API access'
+            });
+          } catch (error) {
+            return NextResponse.json({
+              connected: false,
+              status: 'error',
+              message: 'Spotify API connection failed',
+              error: error.message
+            }, { status: 500 });
+          }
+        }
+
       default:
         return NextResponse.json({ error: 'Endpoint not found' }, { status: 404 });
     }
