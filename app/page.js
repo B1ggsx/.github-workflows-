@@ -2654,21 +2654,25 @@ export default function StreetsOSApp() {
             </details>
           </CardHeader>
           <CardContent>
-            {data.releasesData && data.releasesData.length > 0 ? (
+            {loadingReleases ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Loading releases...</p>
+              </div>
+            ) : releases.length > 0 ? (
               <div className="space-y-4">
-                {data.releasesData.map((release) => (
+                {releases.slice(0, 10).map((release) => (
                   <div key={release.id} className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border">
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <h3 className="font-bold text-lg">{release.title}</h3>
                         <div className="flex gap-2 mt-1">
-                          <Badge variant="outline">{release.release_type}</Badge>
+                          <Badge variant="outline">{release.type || release.release_type}</Badge>
                           <Badge className={
                             release.status === 'released' ? 'bg-green-100 text-green-800' :
                             release.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
                             'bg-gray-100 text-gray-800'
                           }>
-                            {release.status}
+                            {release.status || 'released'}
                           </Badge>
                         </div>
                       </div>
@@ -2681,37 +2685,64 @@ export default function StreetsOSApp() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3 pt-3 border-t">
                       <div>
                         <p className="text-xs text-muted-foreground">Total Streams</p>
-                        <p className="font-bold text-purple-600">{release.total_streams?.toLocaleString()}</p>
+                        <p className="font-bold text-purple-600">{(release.total_streams || 0).toLocaleString()}</p>
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">Total Sales</p>
-                        <p className="font-bold text-green-600">{release.total_sales?.toLocaleString()}</p>
+                        <p className="font-bold text-green-600">{(release.total_sales || 0).toLocaleString()}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-muted-foreground">Artist</p>
-                        <p className="font-medium">{release.artists?.stage_name || 'Unknown'}</p>
+                        <p className="text-xs text-muted-foreground">RIAA Units</p>
+                        <p className="font-medium">{Math.floor((release.total_streams || 0) / 150 + (release.total_sales || 0)).toLocaleString()}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-muted-foreground">Label</p>
-                        <p className="font-medium">{release.labels?.name || 'Independent'}</p>
+                        <p className="text-xs text-muted-foreground">Type</p>
+                        <p className="font-medium capitalize">{release.type || 'single'}</p>
                       </div>
                     </div>
 
-                    {release.platforms_released && (
+                    {(release.platforms_available_on || release.platforms_released || release.platforms) && (
                       <div className="mt-3 pt-3 border-t">
                         <p className="text-xs text-muted-foreground mb-2">Available On:</p>
                         <div className="flex flex-wrap gap-1">
-                          {release.platforms_released.map((platform, i) => (
+                          {(release.platforms_available_on || release.platforms_released || release.platforms || []).map((platform, i) => (
                             <Badge key={i} variant="secondary" className="text-xs">{platform}</Badge>
                           ))}
                         </div>
                       </div>
                     )}
 
+                    {release.notes && (
+                      <div className="mt-3 pt-3 border-t">
+                        <p className="text-xs text-gray-600">{release.notes}</p>
+                      </div>
+                    )}
+
                     <div className="mt-3 flex gap-2">
-                      <Button size="sm" variant="outline">View Details</Button>
-                      <Button size="sm" variant="outline">Edit</Button>
-                      <Button size="sm" variant="outline">Analytics</Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleViewReleaseDetails(release)}
+                        title="View detailed analytics and information"
+                      >
+                        View Details
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleEditRelease(release)}
+                        title="Edit release information"
+                      >
+                        Edit
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="destructive"
+                        onClick={() => handleDeleteRelease(release.id)}
+                        title="Delete this release"
+                      >
+                        Delete
+                      </Button>
                     </div>
                   </div>
                 ))}
