@@ -643,13 +643,18 @@ frontend:
           agent: "main"
           comment: "Added contacts CRM fetching from /api/contacts with 8 real contacts displayed, and wins/milestones section with demo achievements. Need to test contacts loading and display."
 metadata:
-  created_by: "testing_agent"
-  version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  created_by: "main_agent"
+  version: "2.0"
+  test_sequence: 2
+  run_ui: true
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Spotify Integration"
+    - "Stripe Payment Integration"
+    - "Welcome Onboarding Wizard"
+    - "All 8 Tabs Data Display"
+    - "DJ Discovery Enhanced Features"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
