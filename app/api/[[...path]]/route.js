@@ -7284,7 +7284,7 @@ export async function PUT(request, { params }) {
       try {
         const db = await connectToDatabase();
         const result = await db.collection('wins').updateOne(
-          { _id: new ObjectId(winId) },
+          { _id: winId },
           { $set: { ...body, updated_at: new Date() } }
         );
         
