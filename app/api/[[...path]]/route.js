@@ -6957,23 +6957,32 @@ export async function POST(request, { params }) {
             return NextResponse.json({ error: 'Name and role are required' }, { status: 400 });
           }
 
-          // In production, this would insert into database
-          // For now, return success with the contact data
-          const newContact = {
-            id: Date.now().toString(),
-            name,
-            role,
-            organization: organization || '',
-            email: email || '',
-            phone: phone || '',
-            alt_contact: phone || '',
-            city: city || '',
-            notes: notes || '',
-            email_status: email ? 'pending' : '',
-            created_at: new Date().toISOString()
-          };
+          try {
+            const db = await connectToDatabase();
+            const newContact = {
+              name,
+              role,
+              organization: organization || '',
+              email: email || '',
+              phone: phone || '',
+              alt_contact: phone || '',
+              city: city || '',
+              notes: notes || '',
+              email_status: email ? 'pending' : '',
+              created_at: new Date()
+            };
 
-          return NextResponse.json(newContact, { status: 201 });
+            const result = await db.collection('contacts').insertOne(newContact);
+            
+            return NextResponse.json({
+              id: result.insertedId.toString(),
+              ...newContact,
+              created_at: newContact.created_at.toISOString()
+            }, { status: 201 });
+          } catch (error) {
+            console.error('Database error:', error);
+            return NextResponse.json({ error: 'Failed to save contact' }, { status: 500 });
+          }
         }
 
       case 'wins':
