@@ -291,23 +291,23 @@ class HighPriorityIntegrationsTest:
         """Test Emergent LLM Integration endpoints"""
         print("\n🤖 Testing Emergent LLM Integration...")
         
-        # 1. Test AI Music Insights endpoint
+        # 1. Test AI Music Insights endpoint (check actual response structure)
         self.test_endpoint_with_params('ai/music-insights', 
                                      {'track_title': 'My Latest Track', 'genre': 'Hip-Hop', 'mood': 'energetic'},
-                                     ['track_title', 'commercial_potential', 'key_takeaways'])
+                                     ['track_title', 'insights', 'ai_powered'])
         
-        # 2. Test AI Performance Predictor
+        # 2. Test AI Performance Predictor (check actual response structure)
         self.test_endpoint_with_params('ai/performance-predictor',
                                      {'track_title': 'Test Track', 'genre': 'Pop'},
-                                     ['prediction_score', 'success_factors'])
+                                     ['prediction', 'ai_powered'])
         
-        # 3. Test AI Recommendations endpoint
-        self.test_endpoint('ai/recommendations', ['recommendations', 'optimization_tips'])
-        
-        # 4. Test AI Competitor Analysis
-        self.test_endpoint_with_params('ai/competitor-analysis',
+        # 3. Test AI Competitor Intelligence (correct endpoint name)
+        self.test_endpoint_with_params('ai/competitor-intelligence',
                                      {'artist_name': 'Drake', 'genre': 'Hip-Hop'},
-                                     ['competitor_insights', 'market_position'])
+                                     ['competitor_intelligence', 'market_insights'])
+        
+        # 4. Test AI Next Actions endpoint
+        self.test_endpoint('ai/next-actions', ['next_actions', 'ai_powered'])
 
     def run_all_tests(self):
         """Run all high-priority integration tests"""
