@@ -3035,9 +3035,10 @@ export async function GET(request, { params }) {
               ]);
             }
             
+            // Format releases - _id is already UUID string
             const formattedReleases = releases.map(release => ({
               ...release,
-              id: release._id.toString(),
+              id: release._id || release.id,
               _id: undefined
             }));
             
