@@ -3013,7 +3013,23 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
               <p className="text-sm text-muted-foreground mb-4">
                 Start reaching out to creators, DJs, and playlist curators
               </p>
-              <Button variant="outline">Start Campaign</Button>
+              <Button 
+                variant="outline"
+                onClick={() => {
+                  // Show campaign creation dialog
+                  alert(`🚀 Start Your DJ Outreach Campaign
+
+Choose Your Package:
+• Starter ($499) - 5 DJ contacts, 2-3 placements
+• Professional ($1,299) - 15 DJ contacts, 6-8 placements  
+• Premium ($2,999) - 30+ DJ contacts, 15+ placements
+
+Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
+                  addAlert('💡 Scroll up to see DJ pricing packages!', 'success');
+                }}
+              >
+                Start Campaign
+              </Button>
             </div>
           )}
         </CardContent>
