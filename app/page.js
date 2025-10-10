@@ -4702,6 +4702,75 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             </div>
           </CardContent>
         </Card>
+
+        {/* Edit Win Dialog */}
+        <Dialog open={showEditWinDialog} onOpenChange={setShowEditWinDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit Win</DialogTitle>
+              <DialogDescription>Update your achievement details.</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="edit-win-title">Title *</Label>
+                <Input 
+                  id="edit-win-title" 
+                  placeholder="E.g., '10K Streams Milestone'"
+                  value={newWin.title}
+                  onChange={(e) => setNewWin({...newWin, title: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-win-type">Type *</Label>
+                <Select value={newWin.type} onValueChange={(value) => setNewWin({...newWin, type: value})}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="milestone">Milestone (Quantifiable)</SelectItem>
+                    <SelectItem value="achievement">Achievement (Qualitative)</SelectItem>
+                    <SelectItem value="radio">Radio Airplay</SelectItem>
+                    <SelectItem value="playlist">Playlist Add</SelectItem>
+                    <SelectItem value="press">Press Coverage</SelectItem>
+                    <SelectItem value="show">Live Performance</SelectItem>
+                    <SelectItem value="collab">Collaboration</SelectItem>
+                    <SelectItem value="certification">Certification</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-win-date">Date</Label>
+                <Input 
+                  id="edit-win-date" 
+                  type="date"
+                  value={newWin.date}
+                  onChange={(e) => setNewWin({...newWin, date: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-win-description">Description</Label>
+                <Textarea 
+                  id="edit-win-description" 
+                  placeholder="Describe the achievement..."
+                  value={newWin.description}
+                  onChange={(e) => setNewWin({...newWin, description: e.target.value})}
+                  rows={4}
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => {
+                setShowEditWinDialog(false);
+                setEditingWin(null);
+                setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
+              }}>Cancel</Button>
+              <Button onClick={handleUpdateWin} disabled={!newWin.title}>
+                Update Win
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
       </div>
     );
   };
