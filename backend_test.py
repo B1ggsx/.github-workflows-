@@ -16,32 +16,26 @@ TIMEOUT = 30
 
 class UUIDCRUDTester:
     def __init__(self):
-        self.results = []
-        self.total_tests = 0
-        self.passed_tests = 0
-        self.failed_tests = 0
-        
-    def log_result(self, endpoint, status_code, response_time, success, data_structure, error_msg=None):
-        """Log test result"""
-        result = {
-            'endpoint': endpoint,
-            'status_code': status_code,
-            'response_time_ms': round(response_time * 1000, 2),
-            'success': success,
-            'data_structure': data_structure,
-            'error': error_msg,
-            'timestamp': datetime.now().isoformat()
+        self.session = requests.Session()
+        self.session.timeout = TIMEOUT
+        self.test_results = []
+        self.created_items = {
+            'contacts': [],
+            'wins': [],
+            'releases': []
         }
-        self.results.append(result)
-        
-        if success:
-            self.passed_tests += 1
-            print(f"✅ {endpoint} - {status_code} - {result['response_time_ms']}ms")
-        else:
-            self.failed_tests += 1
-            print(f"❌ {endpoint} - {status_code} - {error_msg}")
-        
-        self.total_tests += 1
+    
+    def log_result(self, test_name, success, message, response_time=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        result = {
+            'test': test_name,
+            'status': status,
+            'message': message,
+            'response_time': f"{response_time:.3f}s" if response_time else "N/A"
+        }
+        self.test_results.append(result)
+        print(f"{status}: {test_name} - {message} ({result['response_time']})")
 
     def test_endpoint(self, endpoint, expected_fields=None):
         """Test a single GET endpoint"""
