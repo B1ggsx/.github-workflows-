@@ -961,21 +961,29 @@ export default function StreetsOSApp() {
                       <p className="text-sm text-muted-foreground mb-2">{action.description}</p>
                       
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                        <div>
+                        <div title="RIAA units you'll gain from this campaign. 1,500 streams = 1 album unit. More units = closer to Gold/Platinum!">
                           <div className="font-bold text-green-600">+{action.projected_units_delta?.toLocaleString()}</div>
-                          <div className="text-muted-foreground">Units</div>
+                          <div className="text-muted-foreground flex items-center gap-1">
+                            Units <span className="text-[10px]">ℹ️</span>
+                          </div>
                         </div>
-                        <div>
+                        <div title="Total money you'll spend on this campaign. Includes paying influencers, DJs, or marketing costs.">
                           <div className="font-bold text-blue-600">${action.estimated_cost}</div>
-                          <div className="text-muted-foreground">Cost</div>
+                          <div className="text-muted-foreground flex items-center gap-1">
+                            Cost <span className="text-[10px]">ℹ️</span>
+                          </div>
                         </div>
-                        <div>
+                        <div title="Cost Per Unit = How much each RIAA unit costs you. Lower is better! Under $0.20 = great deal. Formula: Total Cost ÷ Units Gained">
                           <div className="font-bold text-purple-600">${action.cost_per_unit?.toFixed(3)}</div>
-                          <div className="text-muted-foreground">CPU</div>
+                          <div className="text-muted-foreground flex items-center gap-1">
+                            CPU <span className="text-[10px]">ℹ️</span>
+                          </div>
                         </div>
-                        <div>
+                        <div title="How long this campaign takes from start to finish. Most campaigns take 7-21 days.">
                           <div className="font-bold text-orange-600">{action.timeline}</div>
-                          <div className="text-muted-foreground">Timeline</div>
+                          <div className="text-muted-foreground flex items-center gap-1">
+                            Timeline <span className="text-[10px]">ℹ️</span>
+                          </div>
                         </div>
                       </div>
                     </div>
