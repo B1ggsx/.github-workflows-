@@ -2876,6 +2876,202 @@ export default function StreetsOSApp() {
             </CardContent>
           </Card>
         )}
+
+        {/* Edit Release Dialog */}
+        <Dialog open={showEditReleaseDialog} onOpenChange={setShowEditReleaseDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit Release</DialogTitle>
+              <DialogDescription>Update release information.</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="edit-release-title">Release Title *</Label>
+                <Input 
+                  id="edit-release-title" 
+                  placeholder="Song or Album Name"
+                  value={newRelease.title}
+                  onChange={(e) => setNewRelease({...newRelease, title: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-release-type">Release Type *</Label>
+                <Select value={newRelease.type} onValueChange={(value) => setNewRelease({...newRelease, type: value})}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="single">Single</SelectItem>
+                    <SelectItem value="ep">EP</SelectItem>
+                    <SelectItem value="album">Album</SelectItem>
+                    <SelectItem value="mixtape">Mixtape</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-release-date">Release Date</Label>
+                <Input 
+                  id="edit-release-date" 
+                  type="date"
+                  value={newRelease.releaseDate}
+                  onChange={(e) => setNewRelease({...newRelease, releaseDate: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Distribution Platforms</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {['Spotify', 'Apple Music', 'YouTube', 'Amazon Music', 'Tidal', 'Bandcamp'].map(platform => (
+                    <div key={platform} className="flex items-center space-x-2">
+                      <input 
+                        type="checkbox" 
+                        id={`edit-platform-${platform}`}
+                        checked={newRelease.platforms.includes(platform)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setNewRelease({...newRelease, platforms: [...newRelease.platforms, platform]});
+                          } else {
+                            setNewRelease({...newRelease, platforms: newRelease.platforms.filter(p => p !== platform)});
+                          }
+                        }}
+                        className="rounded"
+                      />
+                      <label htmlFor={`edit-platform-${platform}`} className="text-sm">{platform}</label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-release-notes">Notes</Label>
+                <Textarea 
+                  id="edit-release-notes" 
+                  placeholder="Any additional details..."
+                  value={newRelease.notes}
+                  onChange={(e) => setNewRelease({...newRelease, notes: e.target.value})}
+                  rows={3}
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => {
+                setShowEditReleaseDialog(false);
+                setEditingRelease(null);
+                setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
+              }}>Cancel</Button>
+              <Button onClick={handleUpdateRelease} disabled={!newRelease.title}>
+                Update Release
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Release Details Dialog */}
+        <Dialog open={showReleaseDetailsDialog} onOpenChange={setShowReleaseDetailsDialog}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>{viewingRelease?.title}</DialogTitle>
+              <DialogDescription>Detailed release information and analytics</DialogDescription>
+            </DialogHeader>
+            {viewingRelease && (
+              <div className="space-y-4 py-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm font-semibold">Release Type</Label>
+                    <p className="text-sm capitalize">{viewingRelease.type || viewingRelease.release_type}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Release Date</Label>
+                    <p className="text-sm">{new Date(viewingRelease.release_date).toLocaleDateString()}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Status</Label>
+                    <Badge className={
+                      viewingRelease.status === 'released' ? 'bg-green-100 text-green-800' :
+                      viewingRelease.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
+                      'bg-gray-100 text-gray-800'
+                    }>
+                      {viewingRelease.status || 'released'}
+                    </Badge>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">RIAA Units Progress</Label>
+                    <p className="text-sm font-bold text-purple-600">
+                      {Math.floor((viewingRelease.total_streams || 0) / 150 + (viewingRelease.total_sales || 0)).toLocaleString()} units
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t pt-4">
+                  <Label className="text-sm font-semibold mb-2 block">Performance Metrics</Label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div className="bg-purple-50 p-3 rounded-lg">
+                      <p className="text-xs text-muted-foreground">Total Streams</p>
+                      <p className="text-lg font-bold text-purple-600">{(viewingRelease.total_streams || 0).toLocaleString()}</p>
+                    </div>
+                    <div className="bg-green-50 p-3 rounded-lg">
+                      <p className="text-xs text-muted-foreground">Total Sales</p>
+                      <p className="text-lg font-bold text-green-600">{(viewingRelease.total_sales || 0).toLocaleString()}</p>
+                    </div>
+                    <div className="bg-blue-50 p-3 rounded-lg">
+                      <p className="text-xs text-muted-foreground">Revenue Est.</p>
+                      <p className="text-lg font-bold text-blue-600">${((viewingRelease.total_streams || 0) * 0.004).toFixed(2)}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {(viewingRelease.platforms_available_on || viewingRelease.platforms) && (
+                  <div className="border-t pt-4">
+                    <Label className="text-sm font-semibold mb-2 block">Distribution Platforms</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {(viewingRelease.platforms_available_on || viewingRelease.platforms || []).map((platform, i) => (
+                        <Badge key={i} variant="secondary">{platform}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {viewingRelease.notes && (
+                  <div className="border-t pt-4">
+                    <Label className="text-sm font-semibold mb-2 block">Notes</Label>
+                    <p className="text-sm text-gray-600">{viewingRelease.notes}</p>
+                  </div>
+                )}
+
+                <div className="border-t pt-4">
+                  <Label className="text-sm font-semibold mb-2 block">RIAA Certification Progress</Label>
+                  <div className="space-y-2">
+                    {[
+                      { name: 'Gold', threshold: 500000, color: 'amber' },
+                      { name: 'Platinum', threshold: 1000000, color: 'gray' },
+                      { name: 'Multi-Platinum', threshold: 2000000, color: 'purple' },
+                      { name: 'Diamond', threshold: 10000000, color: 'blue' }
+                    ].map(cert => {
+                      const currentUnits = Math.floor((viewingRelease.total_streams || 0) / 150 + (viewingRelease.total_sales || 0));
+                      const progress = Math.min((currentUnits / cert.threshold) * 100, 100);
+                      return (
+                        <div key={cert.name}>
+                          <div className="flex justify-between text-xs mb-1">
+                            <span>{cert.name} ({cert.threshold.toLocaleString()} units)</span>
+                            <span>{progress.toFixed(1)}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div 
+                              className={`bg-${cert.color}-500 h-2 rounded-full transition-all duration-300`}
+                              style={{width: `${progress}%`}}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowReleaseDetailsDialog(false)}>Close</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
       </div>
     );
   };
