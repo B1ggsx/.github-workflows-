@@ -3916,13 +3916,13 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
-                  <div className="text-xs text-muted-foreground mt-2">
-                    Showing {contacts.filter(c => 
-                      c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
-                    ).length} of {contacts.length} contacts
-                  </div>
+                </div>
+                <div className="text-xs text-muted-foreground mb-2">
+                  Showing {contacts.filter(c => 
+                    c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                    c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                    (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
+                  ).length} of {contacts.length} contacts
                 </div>
                 <div className="space-y-3">
                   {contacts
