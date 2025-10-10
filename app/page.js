@@ -2555,7 +2555,31 @@ export default function StreetsOSApp() {
                         <Badge key={platform} variant="secondary" className="text-xs">{platform}</Badge>
                       ))}
                     </div>
-                    <Button size="sm">Start Campaign</Button>
+                    <Button 
+                      size="sm"
+                      onClick={() => {
+                        // Show campaign details in an alert
+                        const campaignDetails = `
+🚀 Campaign: ${rec.title}
+
+📊 Details:
+• Projected Units: +${rec.projected_units_delta?.toLocaleString()}
+• Estimated Cost: $${rec.estimated_cost?.toLocaleString()}
+• Cost Per Unit: $${rec.cost_per_unit}
+• Timeline: ${rec.timeline}
+
+✅ Next Steps:
+${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')}
+
+🎯 Platforms: ${rec.platforms?.join(', ')}
+                        `.trim();
+                        
+                        alert(campaignDetails);
+                        addAlert(`🚀 Campaign "${rec.title}" details shown! Ready to implement?`, 'success');
+                      }}
+                    >
+                      Start Campaign
+                    </Button>
                   </div>
                 </div>
               ))}
