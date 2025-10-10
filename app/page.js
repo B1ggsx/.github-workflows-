@@ -4113,12 +4113,27 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
         {/* Wins & Achievements */}
         <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-green-600" />
-              Wins & Milestones
-              <span className="text-xs font-normal text-muted-foreground ml-2" title="Track achievements and celebrate your journey to RIAA certification">ℹ️</span>
-            </CardTitle>
-            <CardDescription>Celebrate your achievements and track progress</CardDescription>
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <CardTitle className="flex items-center gap-2">
+                  <Trophy className="h-6 w-6 text-green-600" />
+                  Wins & Milestones
+                  <span className="text-xs font-normal text-muted-foreground ml-2" title="Track achievements and celebrate your journey to RIAA certification">ℹ️</span>
+                </CardTitle>
+                <CardDescription>Celebrate your achievements and track progress</CardDescription>
+              </div>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={handleExportWins}
+                  title="Export all wins and achievements to CSV file"
+                >
+                  <Download className="h-4 w-4 mr-1" />
+                  Export CSV
+                </Button>
+              </div>
+            </div>
             
             {/* Collapsible Help Guide */}
             <details className="mt-3 bg-white rounded-lg border border-green-200">
