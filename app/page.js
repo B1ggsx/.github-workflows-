@@ -50,6 +50,7 @@ import {
   Mic,
   Building,
   GraduationCap,
+  Play,
   Mail,
   Phone,
   Search,
