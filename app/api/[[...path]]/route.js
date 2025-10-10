@@ -7127,7 +7127,10 @@ export async function POST(request, { params }) {
 
           try {
             const db = await connectToDatabase();
+            const releaseId = randomUUID();
             const newRelease = {
+              _id: releaseId,
+              id: releaseId,
               title,
               type: type || 'single',
               release_date: releaseDate || new Date().toISOString().split('T')[0],
@@ -7140,11 +7143,12 @@ export async function POST(request, { params }) {
               created_at: new Date()
             };
 
-            const result = await db.collection('releases').insertOne(newRelease);
+            await db.collection('releases').insertOne(newRelease);
             
             return NextResponse.json({
-              id: result.insertedId.toString(),
+              id: releaseId,
               ...newRelease,
+              _id: undefined,
               created_at: newRelease.created_at.toISOString()
             }, { status: 201 });
           } catch (error) {
