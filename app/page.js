@@ -3684,7 +3684,12 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 </div>
               ))}
               
-              <Button variant="outline" className="w-full mt-3">
+              <Button 
+                variant="outline" 
+                className="w-full mt-3"
+                title="Add a new achievement: radio play, playlist add, milestone reached, press feature, etc. These wins build your press kit and boost credibility!"
+                onClick={() => addAlert('💡 Win logging form coming soon! For now, track wins manually and we\'ll sync them here.', 'info')}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Log New Win
               </Button>
