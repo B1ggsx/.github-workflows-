@@ -2507,12 +2507,25 @@ export default function StreetsOSApp() {
         {/* Releases Overview */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Music className="h-6 w-6 text-primary" />
-              Your Releases
-              <span className="text-xs font-normal text-muted-foreground ml-2" title="Track and analyze all your music releases in one place">ℹ️</span>
-            </CardTitle>
-            <CardDescription>Manage and track your music releases</CardDescription>
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <CardTitle className="flex items-center gap-2">
+                  <Music className="h-6 w-6 text-primary" />
+                  Your Releases
+                  <span className="text-xs font-normal text-muted-foreground ml-2" title="Track and analyze all your music releases in one place">ℹ️</span>
+                </CardTitle>
+                <CardDescription>Manage and track your music releases</CardDescription>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={handleExportReleases}
+                title="Export all releases to CSV file"
+              >
+                <Download className="h-4 w-4 mr-1" />
+                Export CSV
+              </Button>
+            </div>
             
             {/* Collapsible Help Guide */}
             <details className="mt-3 bg-blue-50 rounded-lg border border-blue-200">
