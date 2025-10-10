@@ -2438,8 +2438,47 @@ export default function StreetsOSApp() {
             <CardTitle className="flex items-center gap-2">
               <Music className="h-6 w-6 text-primary" />
               Your Releases
+              <span className="text-xs font-normal text-muted-foreground ml-2" title="Track and analyze all your music releases in one place">ℹ️</span>
             </CardTitle>
             <CardDescription>Manage and track your music releases</CardDescription>
+            
+            {/* Collapsible Help Guide */}
+            <details className="mt-3 bg-blue-50 rounded-lg border border-blue-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-blue-900 hover:bg-blue-100 rounded-lg">
+                📚 Understanding Your Releases (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-blue-900">🎵 What is a Release?</strong>
+                  <p className="text-gray-600 mt-1">A release is any music project you've published - singles, EPs, albums, or mixtapes. Each release tracks streams, sales, and contributes to your RIAA certification units.</p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">📊 Key Metrics Explained:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Total Streams</strong> = How many times your music was played (150 streams = 1 RIAA unit for singles)<br/>
+                    • <strong>Total Sales</strong> = Physical + digital purchases (1 sale = 1 RIAA unit)<br/>
+                    • <strong>Release Type</strong> = Single (1 track), EP (3-6 tracks), Album (7+ tracks)<br/>
+                    • <strong>Status</strong> = Released (live now), Scheduled (coming soon), Draft (not published)
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">🎯 Action Buttons:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>View Details</strong> = See full analytics, track-by-track breakdown<br/>
+                    • <strong>Edit</strong> = Update release info, artwork, metadata<br/>
+                    • <strong>Analytics</strong> = Deep dive into platform performance, demographics, trends
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">🏷️ Platforms Available On:</strong>
+                  <p className="text-gray-600 mt-1">Shows where your music is distributed (Spotify, Apple Music, etc.). More platforms = more exposure = more RIAA units!</p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                  <p className="text-gray-700 mt-1">Focus on releases with high streams but low sales - these are your best candidates for targeted marketing campaigns to boost RIAA units!</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             {data.releasesData && data.releasesData.length > 0 ? (
