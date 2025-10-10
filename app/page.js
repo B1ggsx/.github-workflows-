@@ -2348,21 +2348,102 @@ export default function StreetsOSApp() {
 
   const DJDiscoveryPage = () => (
     <div className="space-y-6">
+      {/* Creator & DJ Outreach Pipeline */}
       <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Radio className="h-6 w-6 text-blue-600" />
-            DJ & Radio Discovery Engine
+            Creator & DJ Outreach Pipeline
           </CardTitle>
-          <CardDescription>Find and connect with DJs and radio stations</CardDescription>
+          <CardDescription>Track your outreach campaigns and playlist placements</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-6">
-            <h3 className="text-lg font-medium mb-2">DJ Discovery Loading...</h3>
-            <p className="text-sm text-muted-foreground">
-              Radio promotion and DJ outreach tools coming soon
-            </p>
-          </div>
+          {data.creatorPipeline?.pipeline ? (
+            <div className="space-y-4">
+              {/* Stats Summary */}
+              {data.creatorPipeline.stats && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <p className="text-xs text-muted-foreground">Total Outreach</p>
+                    <p className="text-2xl font-bold">{data.creatorPipeline.stats.total_outreach}</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <p className="text-xs text-muted-foreground">Response Rate</p>
+                    <p className="text-2xl font-bold text-green-600">{data.creatorPipeline.stats.response_rate}%</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <p className="text-xs text-muted-foreground">Units Generated</p>
+                    <p className="text-2xl font-bold text-blue-600">{data.creatorPipeline.stats.total_units_generated}</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <p className="text-xs text-muted-foreground">Avg ROI</p>
+                    <p className="text-2xl font-bold text-purple-600">{data.creatorPipeline.stats.average_roi}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Pipeline Table */}
+              <div className="space-y-3">
+                {data.creatorPipeline.pipeline.map((contact) => (
+                  <div key={contact.id} className="bg-white p-4 rounded-lg border">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-3">
+                        <div>
+                          <h4 className="font-semibold">{contact.name}</h4>
+                          <p className="text-xs text-muted-foreground">
+                            {contact.platform} • {contact.follower_count?.toLocaleString()} followers
+                          </p>
+                        </div>
+                      </div>
+                      <Badge className={
+                        contact.contact_status === 'accepted' || contact.contact_status === 'posted' ? 'bg-green-100 text-green-800' :
+                        contact.contact_status === 'responded' || contact.contact_status === 'negotiating' ? 'bg-blue-100 text-blue-800' :
+                        'bg-gray-100 text-gray-800'
+                      }>
+                        {contact.contact_status?.replace('_', ' ')}
+                      </Badge>
+                    </div>
+                    
+                    {contact.engagement_metrics && (
+                      <div className="grid grid-cols-4 gap-2 mt-3 pt-3 border-t text-xs">
+                        <div>
+                          <p className="text-muted-foreground">Views</p>
+                          <p className="font-medium">{contact.engagement_metrics.views?.toLocaleString()}</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">Likes</p>
+                          <p className="font-medium">{contact.engagement_metrics.likes?.toLocaleString()}</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">Streams</p>
+                          <p className="font-medium">{contact.engagement_metrics.streams_generated?.toLocaleString()}</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">ROI</p>
+                          <p className="font-medium text-green-600">{contact.roi}</p>
+                        </div>
+                      </div>
+                    )}
+
+                    {contact.estimated_units && (
+                      <div className="mt-2 text-xs text-blue-600">
+                        ⭐ Est. RIAA Units: {contact.estimated_units}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-6">
+              <Radio className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+              <h3 className="text-lg font-medium mb-2">No outreach campaigns yet</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                Start reaching out to creators, DJs, and playlist curators
+              </p>
+              <Button variant="outline">Start Campaign</Button>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
