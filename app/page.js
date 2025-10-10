@@ -1100,9 +1100,6 @@ export default function StreetsOSApp() {
             alert.type === 'success' ? 'border-green-500 bg-green-50 text-green-900' :
             'border-blue-500 bg-blue-50 text-blue-900'
           }`}>
-      <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-        Quick tip: Check Today’s numbers, then explore 28‑day trends. Use AI Insights for “what to do next”.
-      </div>
 
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>{alert.message}</AlertDescription>
