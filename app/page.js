@@ -2809,8 +2809,48 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
             <CardTitle className="flex items-center gap-2">
               <Eye className="h-6 w-6 text-orange-600" />
               Cross-Platform Performance Analysis
+              <span className="text-xs font-normal text-muted-foreground ml-2" title="Compare how you perform on each streaming and social platform">ℹ️</span>
             </CardTitle>
             <CardDescription>Compare your performance across all streaming platforms</CardDescription>
+            
+            {/* Collapsible Help Guide */}
+            <details className="mt-3 bg-white rounded-lg border border-orange-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-orange-900 hover:bg-orange-50 rounded-lg">
+                👁️ Understanding Cross-Platform Analytics (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-orange-900">🎯 Why Compare Platforms?</strong>
+                  <p className="text-gray-600 mt-1">Each platform has different audiences, engagement patterns, and revenue potential. Understanding where you perform best helps you focus your marketing budget and content strategy.</p>
+                </div>
+                <div>
+                  <strong className="text-orange-900">📊 Key Metrics Explained:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Monthly Streams/Views</strong> = Total plays on that platform<br/>
+                    • <strong>Revenue</strong> = Money earned (varies by platform - Spotify pays less per stream than Apple Music)<br/>
+                    • <strong>Market Share</strong> = % of your total audience on this platform<br/>
+                    • <strong>Engagement Score</strong> = How deeply fans interact (saves, shares, playlist adds)<br/>
+                    • <strong>Completion Rate</strong> = % of listeners who hear your whole song (higher = better)
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-orange-900">🏆 Performance Insights:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Best Revenue</strong> = Which platform makes you the most money<br/>
+                    • <strong>Fastest Growth</strong> = Where your audience is growing quickest<br/>
+                    • <strong>Best Engagement</strong> = Where fans are most engaged
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-orange-900">💡 Optimization Tips:</strong>
+                  <p className="text-gray-600 mt-1">AI analyzes your data and suggests specific actions to improve performance on each platform (e.g., "Post more Reels on Instagram" or "Release at 9am EST for Spotify").</p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">🎯 Pro Strategy:</strong>
+                  <p className="text-gray-700 mt-1">Double down on your best-performing platform while testing growth strategies on others. If Spotify is your winner, prioritize playlist pitching there!</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
