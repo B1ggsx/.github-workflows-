@@ -4564,7 +4564,15 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                         )}
                       </div>
                     </div>
-                    <div className="mt-3 flex gap-2">
+                    <div className="mt-3 flex gap-2 flex-wrap">
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleViewContactDetails(contact)}
+                        title="View detailed information"
+                      >
+                        View Details
+                      </Button>
                       {contact.email && (
                         <Button 
                           size="sm" 
