@@ -4078,6 +4078,8 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [loadingWins, setLoadingWins] = useState(true);
     const [showEditWinDialog, setShowEditWinDialog] = useState(false);
     const [editingWin, setEditingWin] = useState(null);
+    const [showContactDetailsDialog, setShowContactDetailsDialog] = useState(false);
+    const [viewingContact, setViewingContact] = useState(null);
 
     // CSV Export utility function
     const exportToCSV = (data, filename) => {
