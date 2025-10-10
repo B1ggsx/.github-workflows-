@@ -3855,6 +3855,17 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
           setContacts([]);
           setLoadingContacts(false);
         });
+      
+      fetch('/api/wins')
+        .then(res => res.json())
+        .then(data => {
+          setWins(Array.isArray(data) ? data : []);
+          setLoadingWins(false);
+        })
+        .catch(() => {
+          setWins([]);
+          setLoadingWins(false);
+        });
     }, []);
 
     const handleAddContact = async () => {
