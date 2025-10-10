@@ -4255,6 +4255,11 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       }
     };
 
+    const handleViewContactDetails = (contact) => {
+      setViewingContact(contact);
+      setShowContactDetailsDialog(true);
+    };
+
     const handleAddWin = async () => {
       try {
         const response = await fetch('/api/wins', {
