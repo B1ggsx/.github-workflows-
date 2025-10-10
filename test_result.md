@@ -435,6 +435,42 @@ backend:
           agent: "testing"
           comment: "✅ GET /api/analytics/royalty-tracking working perfectly - returns 200 status with comprehensive royalty data including total_earnings ($24,567.89), pending_royalties ($3,456.78), splits array (3 collaborators with percentages and payment details), release_breakdown by platform, and payment_schedule. Response time 78ms. Advanced royalty tracking and splits management fully functional."
 
+  - task: "Spotify Integration"
+    implemented: true
+    working: "NA"
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added Spotify API integration with credentials. Endpoints: /api/spotify/search, /api/spotify/artist, /api/spotify/track, /api/spotify/connection-status. Need to test actual API calls and data retrieval."
+
+  - task: "Stripe Payment Integration"
+    implemented: true
+    working: "NA"
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added Stripe with 9 products (3 subscriptions: $10/$30/$100/month, 6 one-time: Expert Setup $299, DJ packages $499/$1299/$2999, Track Mastering $50, Promotion $100). Webhook configured. Need to test checkout flow and payment processing."
+
+  - task: "Emergent LLM Integration"
+    implemented: true
+    working: "NA"
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Added Emergent LLM key for AI features. Powers AI Insights, recommendations, competitor intelligence. Need to test AI endpoints functionality."
+
 frontend:
   - task: "Frontend Testing"
     implemented: true
