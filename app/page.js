@@ -2830,27 +2830,129 @@ export default function StreetsOSApp() {
     </div>
   );
 
-  const WinsPage = () => (
-    <div className="space-y-6">
-      <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Trophy className="h-6 w-6 text-green-600" />
-            People & Wins
-          </CardTitle>
-          <CardDescription>Manage contacts and track achievements</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-6">
-            <h3 className="text-lg font-medium mb-2">Contacts & Achievements Loading...</h3>
-            <p className="text-sm text-muted-foreground">
-              CRM and success tracking coming soon
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+  const WinsPage = () => {
+    const [contacts, setContacts] = useState([]);
+    const [loadingContacts, setLoadingContacts] = useState(true);
+
+    useEffect(() => {
+      fetch('/api/contacts')
+        .then(res => res.json())
+        .then(data => {
+          setContacts(Array.isArray(data) ? data : []);
+          setLoadingContacts(false);
+        })
+        .catch(() => {
+          setContacts([]);
+          setLoadingContacts(false);
+        });
+    }, []);
+
+    return (
+      <div className="space-y-6">
+        {/* Contacts CRM */}
+        <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-6 w-6 text-blue-600" />
+              Your Network
+            </CardTitle>
+            <CardDescription>DJs, radio stations, promoters, and industry contacts</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {loadingContacts ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Loading contacts...</p>
+              </div>
+            ) : contacts.length > 0 ? (
+              <div className="space-y-3">
+                {contacts.slice(0, 10).map((contact) => (
+                  <div key={contact.id} className="bg-white p-4 rounded-lg border">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h4 className="font-semibold">{contact.name}</h4>
+                          {contact.email_status === 'valid_basic' && (
+                            <Badge className="bg-green-100 text-green-800 text-xs">✓ Verified</Badge>
+                          )}
+                        </div>
+                        <p className="text-sm text-muted-foreground">{contact.role}</p>
+                        {contact.organization && (
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {contact.organization} {contact.city && `• ${contact.city}`}
+                          </p>
+                        )}
+                      </div>
+                      <div className="text-right">
+                        {contact.email && (
+                          <p className="text-xs text-muted-foreground">{contact.email}</p>
+                        )}
+                        {contact.alt_contact && (
+                          <p className="text-xs text-blue-600">{contact.alt_contact}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <Button size="sm" variant="outline">Email</Button>
+                      <Button size="sm" variant="outline">Edit</Button>
+                      <Button size="sm" variant="outline">Notes</Button>
+                    </div>
+                  </div>
+                ))}
+                {contacts.length > 10 && (
+                  <Button variant="outline" className="w-full">
+                    View All {contacts.length} Contacts
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No contacts yet</h3>
+                <p className="text-sm text-muted-foreground mb-4">Start building your network</p>
+                <Button>Add Contact</Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Wins & Achievements */}
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Trophy className="h-6 w-6 text-green-600" />
+              Wins & Milestones
+            </CardTitle>
+            <CardDescription>Celebrate your achievements and track progress</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {/* Demo wins - can be replaced with real data when backend is ready */}
+              {[
+                { title: 'First 10K Streams', date: '2024-09-15', type: 'milestone', icon: '🎵' },
+                { title: 'Radio Play on WXYZ-FM', date: '2024-09-22', type: 'achievement', icon: '📻' },
+                { title: 'Playlist Add: Indie Vibes', date: '2024-10-01', type: 'achievement', icon: '🎶' },
+                { title: '1K Instagram Followers', date: '2024-10-05', type: 'milestone', icon: '📱' }
+              ].map((win, i) => (
+                <div key={i} className="bg-white p-4 rounded-lg border flex items-start gap-4">
+                  <div className="text-3xl">{win.icon}</div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold">{win.title}</h4>
+                    <p className="text-xs text-muted-foreground mt-1">{new Date(win.date).toLocaleDateString()}</p>
+                  </div>
+                  <Badge variant="outline">{win.type}</Badge>
+                </div>
+              ))}
+              
+              <Button variant="outline" className="w-full mt-3">
+                <Plus className="h-4 w-4 mr-2" />
+                Log New Win
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  };
 
   const SetupPage = () => {
     const [setupTab, setSetupTab] = useState('integrations');
