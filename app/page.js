@@ -2549,7 +2549,12 @@ export default function StreetsOSApp() {
                 <Music className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
                 <h3 className="font-medium mb-2">No releases yet</h3>
                 <p className="text-sm text-muted-foreground mb-4">Add your first music release to get started</p>
-                <Button>Add Release</Button>
+                <Button
+                  title="Add a new single, EP, or album to track streams, sales, and RIAA units. Every release counts toward your certification!"
+                  onClick={() => addAlert('💡 Release form coming soon! For now, you can view demo releases above.', 'info')}
+                >
+                  Add Release
+                </Button>
               </div>
             )}
           </CardContent>
