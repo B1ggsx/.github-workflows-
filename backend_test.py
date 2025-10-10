@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-High-Priority Integrations Backend Testing Script
-Tests the 3 newly integrated APIs: Spotify, Stripe, and Emergent LLM
-Focus on verifying actual API calls to external services (not just demo data)
+Comprehensive Backend API Testing for RIAA Certification Platform
+Tests all core endpoints after educational content and UI enhancements
 """
 
 import requests
 import json
 import time
-from datetime import datetime
+import os
+from typing import Dict, List, Any
 
-# Configuration
-BASE_URL = "https://platinum-tracker-1.preview.emergentagent.com/api"
-TIMEOUT = 30
+# Get base URL from environment
+BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://platinum-tracker-1.preview.emergentagent.com')
+API_BASE = f"{BASE_URL}/api"
 
-class HighPriorityIntegrationsTest:
+class BackendTester:
     def __init__(self):
         self.results = []
         self.total_tests = 0
