@@ -2592,6 +2592,56 @@ export default function StreetsOSApp() {
     
     return (
       <div className="space-y-6">
+        {/* Summary Statistics */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <Card className="border-purple-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Music className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                <div className="text-3xl font-bold text-purple-600">{releases.length}</div>
+                <p className="text-sm text-muted-foreground">Total Releases</p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-blue-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Play className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                <div className="text-3xl font-bold text-blue-600">
+                  {releases.reduce((sum, r) => sum + (r.total_streams || 0), 0).toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">Total Streams</p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-green-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <ShoppingCart className="h-8 w-8 mx-auto text-green-600 mb-2" />
+                <div className="text-3xl font-bold text-green-600">
+                  {releases.reduce((sum, r) => sum + (r.total_sales || 0), 0).toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">Total Sales</p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-amber-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Award className="h-8 w-8 mx-auto text-amber-600 mb-2" />
+                <div className="text-3xl font-bold text-amber-600">
+                  {releases.reduce((sum, r) => sum + Math.floor((r.total_streams || 0) / 150 + (r.total_sales || 0)), 0).toLocaleString()}
+                </div>
+                <p className="text-sm text-muted-foreground">RIAA Units</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+
         {/* Releases Overview */}
         <Card>
           <CardHeader>
