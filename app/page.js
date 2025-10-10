@@ -2971,7 +2971,8 @@ export default function StreetsOSApp() {
         </CardContent>
       </Card>
     </div>
-  );
+    );
+  };
 
   const InstagramMappingPage = () => (
     <div className="space-y-6">
