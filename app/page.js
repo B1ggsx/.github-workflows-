@@ -3015,37 +3015,76 @@ Questions? Email: djoutreach@goplatinumwithme.com`);
 
               {/* Professional Package */}
               <div className="bg-white p-6 rounded-lg border-2 border-green-500 hover:border-green-600 transition-colors relative">
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-600">Popular</Badge>
+                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-600">Most Popular</Badge>
                 <div className="text-center mb-4">
-                  <h3 className="text-xl font-bold">Professional</h3>
+                  <h3 className="text-xl font-bold flex items-center justify-center gap-2">
+                    Professional
+                    <span className="text-xs font-normal text-gray-600" title="Best ROI - most artists choose this">ℹ️</span>
+                  </h3>
                   <div className="mt-2">
-                    <span className="text-3xl font-bold">$1,299</span>
+                    <span className="text-3xl font-bold" title="One-time payment. Best value.">$1,299</span>
                     <span className="text-muted-foreground">/campaign</span>
                   </div>
+                  <Badge variant="outline" className="mt-2 text-xs">Best for Growing Artists</Badge>
                 </div>
+                
+                <details className="mb-3 bg-blue-50 p-2 rounded text-xs">
+                  <summary className="cursor-pointer font-semibold text-blue-900">Why this is most popular?</summary>
+                  <div className="mt-2 space-y-1 text-gray-600">
+                    <p><strong>✅ Perfect if:</strong> You have 5K-50K listeners and ready for serious growth</p>
+                    <p><strong>💰 Expected ROI:</strong> 6-8 placements worth $3,500-$5,000 in value (2.7x-3.8x return)</p>
+                    <p><strong>📊 RIAA Units:</strong> Expect +15,000-25,000 units toward certification</p>
+                    <p><strong>⏱️ Timeline:</strong> 14-21 days. Includes ROI dashboard to track results</p>
+                    <p><strong>🎯 Success Rate:</strong> 80% of artists see positive results</p>
+                  </div>
+                </details>
+                
                 <ul className="space-y-2 text-sm mb-6">
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Mix of club DJs, radio stations, and playlist curators">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>15 DJ contacts (clubs + radio + playlists)</span>
+                    <span>15 DJ contacts (clubs + radio + playlists) <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Professional press kit and pitch written by our music marketing team">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>Custom pitch & press kit</span>
+                    <span>Custom pitch & press kit <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="We follow up 3 times to maximize response rate">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>3 follow-up rounds</span>
+                    <span>3 follow-up rounds <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Typically 6-8 DJs will play your music (50-55% success rate)">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>Est. 6-8 placements</span>
+                    <span>Est. 6-8 placements <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Real-time dashboard showing campaign progress and ROI">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>ROI tracking dashboard</span>
+                    <span>ROI tracking dashboard <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
                 </ul>
-                <Button className="w-full bg-green-600 hover:bg-green-700">Get Started</Button>
+                <Button 
+                  className="w-full bg-green-600 hover:bg-green-700"
+                  onClick={() => {
+                    alert(`What happens next:
+
+1. Secure Stripe checkout page
+2. Enter payment details
+3. Instant confirmation email
+4. Campaign manager assigned within 12 hours
+5. Strategy call scheduled
+6. Provide music files, press photos, bio
+7. Campaign launches within 2 business days
+8. Weekly progress reports via email + dashboard
+9. Campaign completes in 14-21 days
+
+Includes: Custom pitch writing, press kit design, outreach to 15 DJs, 3 follow-ups each, ROI tracking dashboard, final report
+
+Support: pro@goplatinumwithme.com`);
+                    addAlert('🎯 Pro tip: 80% of artists choose this package!', 'success');
+                  }}
+                >
+                  Get Started →
+                </Button>
+                <p className="text-xs text-center text-gray-500 mt-2">💳 Secure payment • 💯 Satisfaction guaranteed</p>
               </div>
 
               {/* Premium Package */}
