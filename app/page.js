@@ -3944,7 +3944,6 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     </DialogContent>
                   </Dialog>
                 </div>
-              </div>
             )}
           </CardContent>
         </Card>
