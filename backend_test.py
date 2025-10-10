@@ -55,7 +55,11 @@ class UUIDCRUDTester:
             
             response_time = time.time() - start_time
             return response, response_time
+        except requests.exceptions.RequestException as e:
+            print(f"Request exception: {e}")
+            return None, 0
         except Exception as e:
+            print(f"Unexpected error: {e}")
             return None, 0
     
     def is_valid_uuid(self, uuid_string):
