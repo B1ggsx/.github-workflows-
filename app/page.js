@@ -2913,8 +2913,36 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
             <CardTitle className="flex items-center gap-2">
               <DollarSign className="h-6 w-6 text-green-600" />
               DJ Outreach Pricing & Packages
+              <span className="text-xs font-normal text-green-700" title="Professional DJ and radio outreach campaigns to get your music heard">ℹ️</span>
             </CardTitle>
             <CardDescription>Choose the best package for your promotional budget</CardDescription>
+            
+            {/* Package Comparison Help */}
+            <details className="mt-3 bg-blue-50 rounded-lg border border-blue-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-blue-900 hover:bg-blue-100 rounded-lg">
+                📚 How to Choose the Right Package (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-blue-900">🎯 Which package is right for me?</strong>
+                  <p className="text-gray-600 mt-1">
+                    <strong>Starter ($499):</strong> New artists (0-5K listeners). Test DJ outreach without big investment.<br/>
+                    <strong>Professional ($1,299):</strong> Growing artists (5K-50K listeners). Ready for serious promotion.<br/>
+                    <strong>Premium ($2,999):</strong> Established artists (50K+ listeners). Maximum exposure.
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">💰 What's the ROI?</strong>
+                  <p className="text-gray-600 mt-1">
+                    DJ placements typically generate 2-5x value. A $499 package generating 2-3 placements is worth $1,000-1,500 in earned media value. Plus you gain 3,000-5,000 RIAA units!
+                  </p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                  <p className="text-gray-700 mt-1">Start with Starter package to test results. If successful, upgrade to Pro for your next campaign. Can't decide? Choose the one that's 10-15% of your monthly music income.</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
