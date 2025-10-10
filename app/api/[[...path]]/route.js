@@ -6852,13 +6852,6 @@ export async function POST(request, { params }) {
           return NextResponse.json(result);
         }
 
-      case 'contacts':
-        {
-          const response = await callSupabase('contacts', 'POST', body);
-          const result = response.ok ? { ok: true, data: await response.json() } : { error: await response.text() };
-          return NextResponse.json(result);
-        }
-
       // Music management endpoints removed - moved to GET handler
 
       // Stripe Payment Endpoints
