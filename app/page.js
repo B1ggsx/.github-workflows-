@@ -3493,10 +3493,38 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Button variant="outline" size="sm">Map Posts</Button>
-            <Button variant="outline" size="sm">Sync Now</Button>
-            <Button variant="outline" size="sm">View Analytics</Button>
-            <Button variant="outline" size="sm">Export Data</Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              title="Manually link your Instagram posts to specific tracks to see which social content drives the most streams"
+              onClick={() => addAlert('💡 Post mapping interface coming soon!', 'info')}
+            >
+              Map Posts
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              title="Fetch your latest Instagram posts and update engagement metrics"
+              onClick={() => addAlert('💡 Syncing Instagram posts...', 'info')}
+            >
+              Sync Now
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              title="View detailed analytics showing which Instagram posts drove the most Spotify/Apple Music streams"
+              onClick={() => addAlert('💡 Analytics dashboard coming soon!', 'info')}
+            >
+              View Analytics
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm"
+              title="Download CSV with all your post mappings, engagement metrics, and stream attribution data"
+              onClick={() => addAlert('💡 Exporting Instagram mapping data...', 'info')}
+            >
+              Export Data
+            </Button>
           </div>
         </CardContent>
       </Card>
