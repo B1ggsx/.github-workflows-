@@ -2442,6 +2442,12 @@ export default function StreetsOSApp() {
   const TracksPage = () => {
     const [activeTracksTab, setActiveTracksTab] = useState('releases');
     const [showAddReleaseDialog, setShowAddReleaseDialog] = useState(false);
+    const [showEditReleaseDialog, setShowEditReleaseDialog] = useState(false);
+    const [showReleaseDetailsDialog, setShowReleaseDetailsDialog] = useState(false);
+    const [editingRelease, setEditingRelease] = useState(null);
+    const [viewingRelease, setViewingRelease] = useState(null);
+    const [releases, setReleases] = useState([]);
+    const [loadingReleases, setLoadingReleases] = useState(true);
     const [newRelease, setNewRelease] = useState({
       title: '',
       type: 'single',
