@@ -44,7 +44,7 @@ class HighPriorityIntegrationsTest:
         self.total_tests += 1
 
     def test_endpoint(self, endpoint, expected_fields=None):
-        """Test a single endpoint"""
+        """Test a single GET endpoint"""
         url = f"{BASE_URL}/{endpoint}"
         
         try:
@@ -74,6 +74,114 @@ class HighPriorityIntegrationsTest:
                 missing_fields = []
                 for field in expected_fields:
                     if field not in data:
+                        missing_fields.append(field)
+                
+                if missing_fields:
+                    self.log_result(endpoint, response.status_code, response_time, False,
+                                  data_structure, f"Missing fields: {missing_fields}")
+                    return False
+            
+            self.log_result(endpoint, response.status_code, response_time, True, data_structure)
+            return True
+            
+        except requests.exceptions.Timeout:
+            self.log_result(endpoint, 0, TIMEOUT, False, None, "Request timeout")
+            return False
+        except requests.exceptions.RequestException as e:
+            self.log_result(endpoint, 0, 0, False, None, f"Request error: {str(e)}")
+            return False
+
+    def test_endpoint_with_params(self, endpoint, params, expected_fields=None):
+        """Test a GET endpoint with query parameters"""
+        url = f"{BASE_URL}/{endpoint}"
+        
+        try:
+            start_time = time.time()
+            response = requests.get(url, params=params, timeout=TIMEOUT)
+            response_time = time.time() - start_time
+            
+            # Check status code
+            if response.status_code not in [200, 503]:  # 503 might be expected for unconfigured APIs
+                self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, False, 
+                              None, f"Unexpected status code: {response.status_code}")
+                return False
+            
+            # Parse JSON response
+            try:
+                data = response.json()
+            except json.JSONDecodeError as e:
+                self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, False,
+                              None, f"Invalid JSON response: {str(e)}")
+                return False
+            
+            # Handle 503 responses (API not configured)
+            if response.status_code == 503:
+                if 'error' in data and 'not configured' in data['error'].lower():
+                    self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, True, 
+                                  self.analyze_data_structure(data), "API not configured (expected)")
+                    return True
+                else:
+                    self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, False,
+                                  None, f"Unexpected 503 response: {data}")
+                    return False
+            
+            # Validate data structure
+            data_structure = self.analyze_data_structure(data)
+            
+            # Check for expected fields if provided
+            if expected_fields:
+                missing_fields = []
+                for field in expected_fields:
+                    if field not in data:
+                        missing_fields.append(field)
+                
+                if missing_fields:
+                    self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, False,
+                                  data_structure, f"Missing fields: {missing_fields}")
+                    return False
+            
+            self.log_result(f"{endpoint} (params: {params})", response.status_code, response_time, True, data_structure)
+            return True
+            
+        except requests.exceptions.Timeout:
+            self.log_result(f"{endpoint} (params: {params})", 0, TIMEOUT, False, None, "Request timeout")
+            return False
+        except requests.exceptions.RequestException as e:
+            self.log_result(f"{endpoint} (params: {params})", 0, 0, False, None, f"Request error: {str(e)}")
+            return False
+
+    def test_post_endpoint(self, endpoint, data, expected_fields=None, endpoint_override=None):
+        """Test a POST endpoint"""
+        actual_endpoint = endpoint_override or endpoint
+        url = f"{BASE_URL}/{actual_endpoint}"
+        
+        try:
+            start_time = time.time()
+            response = requests.post(url, json=data, timeout=TIMEOUT)
+            response_time = time.time() - start_time
+            
+            # Check status code
+            if response.status_code not in [200, 201]:
+                self.log_result(endpoint, response.status_code, response_time, False, 
+                              None, f"Non-success status code: {response.status_code}")
+                return False
+            
+            # Parse JSON response
+            try:
+                response_data = response.json()
+            except json.JSONDecodeError as e:
+                self.log_result(endpoint, response.status_code, response_time, False,
+                              None, f"Invalid JSON response: {str(e)}")
+                return False
+            
+            # Validate data structure
+            data_structure = self.analyze_data_structure(response_data)
+            
+            # Check for expected fields if provided
+            if expected_fields:
+                missing_fields = []
+                for field in expected_fields:
+                    if field not in response_data:
                         missing_fields.append(field)
                 
                 if missing_fields:
