@@ -2565,12 +2565,98 @@ export default function StreetsOSApp() {
                 <Music className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
                 <h3 className="font-medium mb-2">No releases yet</h3>
                 <p className="text-sm text-muted-foreground mb-4">Add your first music release to get started</p>
-                <Button
-                  title="Add a new single, EP, or album to track streams, sales, and RIAA units. Every release counts toward your certification!"
-                  onClick={() => addAlert('💡 Release form coming soon! For now, you can view demo releases above.', 'info')}
-                >
-                  Add Release
-                </Button>
+                <Dialog open={showAddReleaseDialog} onOpenChange={setShowAddReleaseDialog}>
+                  <DialogTrigger asChild>
+                    <Button title="Add a new single, EP, or album to track streams, sales, and RIAA units">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Release
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>Add New Release</DialogTitle>
+                      <DialogDescription>Track a new single, EP, or album and monitor its performance toward RIAA certification.</DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="release-title">Release Title *</Label>
+                        <Input 
+                          id="release-title" 
+                          placeholder="Song or Album Name"
+                          value={newRelease.title}
+                          onChange={(e) => setNewRelease({...newRelease, title: e.target.value})}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="release-type">Release Type *</Label>
+                        <Select value={newRelease.type} onValueChange={(value) => setNewRelease({...newRelease, type: value})}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="single">Single (1 track)</SelectItem>
+                            <SelectItem value="ep">EP (3-6 tracks)</SelectItem>
+                            <SelectItem value="album">Album (7+ tracks)</SelectItem>
+                            <SelectItem value="mixtape">Mixtape</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="release-date">Release Date</Label>
+                        <Input 
+                          id="release-date" 
+                          type="date"
+                          value={newRelease.releaseDate}
+                          onChange={(e) => setNewRelease({...newRelease, releaseDate: e.target.value})}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Distribution Platforms</Label>
+                        <div className="grid grid-cols-2 gap-2">
+                          {['Spotify', 'Apple Music', 'YouTube', 'Amazon Music', 'Tidal', 'Bandcamp'].map(platform => (
+                            <div key={platform} className="flex items-center space-x-2">
+                              <input 
+                                type="checkbox" 
+                                id={`platform-${platform}`}
+                                checked={newRelease.platforms.includes(platform)}
+                                onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setNewRelease({...newRelease, platforms: [...newRelease.platforms, platform]});
+                                  } else {
+                                    setNewRelease({...newRelease, platforms: newRelease.platforms.filter(p => p !== platform)});
+                                  }
+                                }}
+                                className="rounded"
+                              />
+                              <label htmlFor={`platform-${platform}`} className="text-sm">{platform}</label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="release-notes">Notes</Label>
+                        <Textarea 
+                          id="release-notes" 
+                          placeholder="Any additional details about this release..."
+                          value={newRelease.notes}
+                          onChange={(e) => setNewRelease({...newRelease, notes: e.target.value})}
+                          rows={3}
+                        />
+                      </div>
+                      <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                        <p className="text-xs text-gray-700">
+                          <strong className="text-blue-900">💡 Pro Tip:</strong> Singles earn RIAA certification fastest (150 streams = 1 unit). Albums take longer but have higher prestige!
+                        </p>
+                      </div>
+                    </div>
+                    <DialogFooter>
+                      <Button variant="outline" onClick={() => setShowAddReleaseDialog(false)}>Cancel</Button>
+                      <Button onClick={handleAddRelease} disabled={!newRelease.title}>
+                        Add Release
+                      </Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
               </div>
             )}
           </CardContent>
