@@ -2753,20 +2753,77 @@ export default function StreetsOSApp() {
 
   const InstagramMappingPage = () => (
     <div className="space-y-6">
+      {/* Instagram Connection Status */}
       <Card className="border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Instagram className="h-6 w-6 text-pink-600" />
-            Instagram Mapping
+            Instagram Post Mapping
           </CardTitle>
-          <CardDescription>Connect and analyze your Instagram posts</CardDescription>
+          <CardDescription>Connect your Instagram posts to track engagement and map to music releases</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-6">
-            <h3 className="text-lg font-medium mb-2">Instagram Integration Loading...</h3>
-            <p className="text-sm text-muted-foreground">
-              Social media analytics and post mapping coming soon
-            </p>
+          {data.instagramCoverage?.overall?.total > 0 ? (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-4 bg-white rounded-lg border">
+                <div>
+                  <p className="font-semibold text-lg">{data.instagramCoverage.overall.mapped} / {data.instagramCoverage.overall.total} Posts Mapped</p>
+                  <p className="text-sm text-muted-foreground">{data.instagramCoverage.overall.pct}% coverage</p>
+                </div>
+                <div className="text-right">
+                  <Badge className={data.instagramCoverage.overall.pct >= 80 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
+                    {data.instagramCoverage.overall.pct >= 80 ? 'Great!' : 'Needs Work'}
+                  </Badge>
+                </div>
+              </div>
+
+              {data.instagramCoverage.by_day?.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-semibold">Recent Posts</h4>
+                  {data.instagramCoverage.by_day.map((day, i) => (
+                    <div key={i} className="flex items-center justify-between p-3 bg-white rounded border">
+                      <span className="text-sm">{day.date}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm text-muted-foreground">{day.mapped}/{day.total} mapped</span>
+                        <Badge variant="outline">{Math.round((day.mapped/day.total)*100)}%</Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <Instagram className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+              <h3 className="font-semibold text-lg mb-2">Connect Your Instagram Account</h3>
+              <p className="text-muted-foreground mb-4 max-w-md mx-auto">
+                Link your Instagram posts to track performance, map content to music releases, and understand which posts drive the most engagement
+              </p>
+              <div className="space-y-3">
+                <Button size="lg" className="bg-pink-600 hover:bg-pink-700">
+                  <Instagram className="h-4 w-4 mr-2" />
+                  Connect Instagram
+                </Button>
+                <div className="text-xs text-muted-foreground">
+                  Last sync: {data.igLastSync?.last_sync || 'Never'}
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Quick Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">Instagram Tools</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <Button variant="outline" size="sm">Map Posts</Button>
+            <Button variant="outline" size="sm">Sync Now</Button>
+            <Button variant="outline" size="sm">View Analytics</Button>
+            <Button variant="outline" size="sm">Export Data</Button>
           </div>
         </CardContent>
       </Card>
