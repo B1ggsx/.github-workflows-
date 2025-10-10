@@ -2457,6 +2457,50 @@ export default function StreetsOSApp() {
         addAlert('❌ Failed to add release', 'error');
       }
     };
+
+    const handleExportReleases = () => {
+      // Export demo releases data
+      const releases = data?.upcomingReleases || [];
+      const exportData = releases.map(release => ({
+        Title: release.title,
+        Type: release.type,
+        'Release Date': release.release_date,
+        Status: release.status,
+        'Total Streams': release.total_streams || 0,
+        'Total Sales': release.total_sales || 0,
+        Platforms: release.platforms_available_on ? release.platforms_available_on.join(', ') : ''
+      }));
+      
+      if (exportData.length === 0) {
+        addAlert('❌ No releases to export', 'error');
+        return;
+      }
+
+      // CSV export utility (inline for TracksPage scope)
+      const headers = Object.keys(exportData[0]);
+      const csvContent = [
+        headers.join(','),
+        ...exportData.map(row => 
+          headers.map(header => {
+            const value = row[header] || '';
+            const escaped = String(value).replace(/"/g, '""');
+            return escaped.includes(',') ? `"${escaped}"` : escaped;
+          }).join(',')
+        )
+      ].join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `Releases_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      addAlert('✅ Releases exported successfully!', 'success');
+    };
     
     return (
       <div className="space-y-6">
