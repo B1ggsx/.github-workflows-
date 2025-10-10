@@ -3144,15 +3144,21 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
                         <p className="text-xs text-muted-foreground mt-1">Response: {dj.response}</p>
                         <Button 
                           size="sm" 
-                          className="mt-2"
-                          onClick={() => {
+                          className="mt-2 transition-all hover:scale-105"
+                          onClick={(e) => {
+                            // Add clicked effect
+                            e.target.closest('button').classList.add('opacity-50');
+                            
                             addAlert(`✉️ Opening email draft to contact ${dj.name}...`, 'info');
-                            // In production, this would open email client or contact form
+                            
+                            // Reset button state
                             setTimeout(() => {
+                              e.target.closest('button')?.classList.remove('opacity-50');
                               addAlert(`💡 Tip: Mention your recent wins and include a streaming link when contacting DJs!`, 'info');
-                            }, 2000);
+                            }, 1500);
                           }}
                         >
+                          <Mail className="h-3 w-3 mr-1" />
                           Contact
                         </Button>
                       </div>
