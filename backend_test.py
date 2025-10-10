@@ -309,31 +309,50 @@ class HighPriorityIntegrationsTest:
                                      ['competitor_insights', 'market_position'])
 
     def run_all_tests(self):
-        """Run all advanced features tests"""
-        print("🚀 Starting Advanced Features Backend Testing...")
+        """Run all high-priority integration tests"""
+        print("🚀 Starting High-Priority Integrations Backend Testing...")
         print(f"Base URL: {BASE_URL}")
         print(f"Timeout: {TIMEOUT}s")
-        print("=" * 60)
+        print("=" * 70)
+        print("🎯 FOCUS: Testing Spotify API, Stripe Payment, and Emergent LLM integrations")
+        print("🔍 PRIORITY: Verify actual API calls to external services (not just demo data)")
+        print("=" * 70)
         
         start_time = time.time()
         
-        # Run test suites
-        self.test_tiktok_analytics()
-        self.test_advanced_analytics() 
-        self.test_enhanced_monetization()
+        # Run test suites for the 3 high-priority integrations
+        self.test_spotify_integration()
+        self.test_stripe_integration() 
+        self.test_emergent_llm_integration()
         
         total_time = time.time() - start_time
         
         # Print summary
-        print("\n" + "=" * 60)
-        print("🎯 ADVANCED FEATURES TESTING SUMMARY")
-        print("=" * 60)
+        print("\n" + "=" * 70)
+        print("🎯 HIGH-PRIORITY INTEGRATIONS TESTING SUMMARY")
+        print("=" * 70)
         print(f"Total Tests: {self.total_tests}")
         print(f"✅ Passed: {self.passed_tests}")
         print(f"❌ Failed: {self.failed_tests}")
         print(f"Success Rate: {(self.passed_tests/self.total_tests*100):.1f}%")
         print(f"Total Time: {total_time:.2f}s")
-        print(f"Average Response Time: {sum(r['response_time_ms'] for r in self.results if r['success'])/max(1, self.passed_tests):.1f}ms")
+        
+        if self.passed_tests > 0:
+            print(f"Average Response Time: {sum(r['response_time_ms'] for r in self.results if r['success'])/self.passed_tests:.1f}ms")
+        
+        # Print integration status
+        print(f"\n🔍 INTEGRATION STATUS:")
+        spotify_tests = [r for r in self.results if 'spotify' in r['endpoint']]
+        stripe_tests = [r for r in self.results if 'stripe' in r['endpoint'] or 'payments' in r['endpoint']]
+        llm_tests = [r for r in self.results if 'ai/' in r['endpoint']]
+        
+        spotify_success = sum(1 for r in spotify_tests if r['success'])
+        stripe_success = sum(1 for r in stripe_tests if r['success'])
+        llm_success = sum(1 for r in llm_tests if r['success'])
+        
+        print(f"  🎵 Spotify API: {spotify_success}/{len(spotify_tests)} tests passed")
+        print(f"  💳 Stripe Payment: {stripe_success}/{len(stripe_tests)} tests passed")
+        print(f"  🤖 Emergent LLM: {llm_success}/{len(llm_tests)} tests passed")
         
         # Print failed tests details
         if self.failed_tests > 0:
@@ -349,14 +368,28 @@ class HighPriorityIntegrationsTest:
                 if result['success']:
                     print(f"  - {result['endpoint']}: {result['response_time_ms']}ms")
         
+        # Determine overall integration health
+        critical_failures = []
+        if len(spotify_tests) > 0 and spotify_success == 0:
+            critical_failures.append("Spotify API completely non-functional")
+        if len(stripe_tests) > 0 and stripe_success == 0:
+            critical_failures.append("Stripe Payment completely non-functional")
+        if len(llm_tests) > 0 and llm_success == 0:
+            critical_failures.append("Emergent LLM completely non-functional")
+            
+        if critical_failures:
+            print(f"\n🚨 CRITICAL INTEGRATION FAILURES:")
+            for failure in critical_failures:
+                print(f"  - {failure}")
+        
         return self.passed_tests == self.total_tests
 
 if __name__ == "__main__":
-    tester = AdvancedFeaturesTest()
+    tester = HighPriorityIntegrationsTest()
     success = tester.run_all_tests()
     
     if success:
-        print("\n🎉 All advanced features tests passed!")
+        print("\n🎉 All high-priority integration tests passed!")
     else:
         print(f"\n⚠️  {tester.failed_tests} test(s) failed. Check details above.")
     
