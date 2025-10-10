@@ -3771,6 +3771,10 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       date: new Date().toISOString().split('T')[0],
       description: ''
     });
+    const [wins, setWins] = useState([]);
+    const [loadingWins, setLoadingWins] = useState(true);
+    const [showEditWinDialog, setShowEditWinDialog] = useState(false);
+    const [editingWin, setEditingWin] = useState(null);
 
     // CSV Export utility function
     const exportToCSV = (data, filename) => {
