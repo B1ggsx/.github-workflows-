@@ -2988,6 +2988,66 @@ export async function GET(request, { params }) {
           }
         }
 
+      case 'wins':
+        {
+          try {
+            const db = await connectToDatabase();
+            const wins = await db.collection('wins').find({}).sort({ created_at: -1 }).toArray();
+            
+            // If no wins in database, return demo data
+            if (wins.length === 0) {
+              return NextResponse.json([
+                { id: '1', title: 'First 10K Streams', date: '2024-09-15', type: 'milestone', description: 'Reached 10,000 total streams across all platforms', icon: '🎵' },
+                { id: '2', title: 'Radio Airplay - KPOP 98.5', date: '2024-09-20', type: 'radio', description: 'First major radio station airplay', icon: '📻' },
+                { id: '3', title: 'Playlist Add - Discover Weekly', date: '2024-09-25', type: 'playlist', description: 'Added to Spotify Discover Weekly (500K followers)', icon: '🎧' }
+              ]);
+            }
+            
+            const formattedWins = wins.map(win => ({
+              ...win,
+              id: win._id.toString(),
+              _id: undefined
+            }));
+            
+            return NextResponse.json(formattedWins);
+          } catch (error) {
+            console.error('Database error:', error);
+            return NextResponse.json([
+              { id: '1', title: 'First 10K Streams', date: '2024-09-15', type: 'milestone', description: 'Reached 10,000 total streams', icon: '🎵' }
+            ]);
+          }
+        }
+
+      case 'releases':
+        {
+          try {
+            const db = await connectToDatabase();
+            const releases = await db.collection('releases').find({}).sort({ created_at: -1 }).toArray();
+            
+            // If no releases in database, return demo data
+            if (releases.length === 0) {
+              return NextResponse.json([
+                { id: '1', title: 'Summer Vibes', type: 'single', release_date: '2024-08-15', status: 'released', total_streams: 12540, total_sales: 234, platforms_available_on: ['Spotify', 'Apple Music', 'YouTube'] },
+                { id: '2', title: 'Midnight Dreams EP', type: 'ep', release_date: '2024-07-01', status: 'released', total_streams: 8920, total_sales: 156, platforms_available_on: ['Spotify', 'Apple Music', 'Amazon Music'] },
+                { id: '3', title: 'City Lights', type: 'single', release_date: '2024-06-10', status: 'released', total_streams: 15670, total_sales: 289, platforms_available_on: ['Spotify', 'Apple Music', 'YouTube', 'Tidal'] }
+              ]);
+            }
+            
+            const formattedReleases = releases.map(release => ({
+              ...release,
+              id: release._id.toString(),
+              _id: undefined
+            }));
+            
+            return NextResponse.json(formattedReleases);
+          } catch (error) {
+            console.error('Database error:', error);
+            return NextResponse.json([
+              { id: '1', title: 'Demo Release', type: 'single', release_date: '2024-08-15', status: 'released', total_streams: 0, total_sales: 0, platforms_available_on: [] }
+            ]);
+          }
+        }
+
       case 'outreach':
         {
           const response = await callSupabase('outreach?select=*,contacts(*)');
