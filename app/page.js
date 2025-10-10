@@ -3959,14 +3959,72 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
         });
 
         if (!response.ok) {
-          throw new Error('Failed to log win');
+          throw new Error('Failed to add win');
         }
 
-        addAlert(`✅ Win "${newWin.title}" logged successfully!`, 'success');
+        const win = await response.json();
+        setWins([win, ...wins]);
+        addAlert('✅ Win logged successfully!', 'success');
         setShowAddWinDialog(false);
         setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
       } catch (error) {
         addAlert('❌ Failed to log win', 'error');
+      }
+    };
+
+    const handleEditWin = (win) => {
+      setEditingWin(win);
+      setNewWin({
+        title: win.title || '',
+        type: win.type || 'milestone',
+        date: win.date || new Date().toISOString().split('T')[0],
+        description: win.description || ''
+      });
+      setShowEditWinDialog(true);
+    };
+
+    const handleUpdateWin = async () => {
+      if (!editingWin) return;
+      
+      try {
+        const response = await fetch(`/api/wins/${editingWin.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newWin)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to update win');
+        }
+
+        setWins(wins.map(w => w.id === editingWin.id ? {...w, ...newWin} : w));
+        setShowEditWinDialog(false);
+        setEditingWin(null);
+        setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
+        addAlert('✅ Win updated successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to update win', 'error');
+      }
+    };
+
+    const handleDeleteWin = async (winId) => {
+      if (!confirm('Are you sure you want to delete this win? This action cannot be undone.')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/wins/${winId}`, {
+          method: 'DELETE'
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to delete win');
+        }
+
+        setWins(wins.filter(w => w.id !== winId));
+        addAlert('✅ Win deleted successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to delete win', 'error');
       }
     };
 
