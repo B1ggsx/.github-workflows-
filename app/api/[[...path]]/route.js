@@ -7159,6 +7159,58 @@ export async function DELETE(request, { params }) {
     const pathArray = Array.isArray(path) ? path : [path];
     const endpoint = pathArray.join('/');
 
+    // Handle contacts, wins, releases deletion
+    if (endpoint.startsWith('contacts/')) {
+      const contactId = endpoint.split('/')[1];
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('contacts').deleteOne({ _id: new ObjectId(contactId) });
+        
+        if (result.deletedCount === 0) {
+          return NextResponse.json({ error: 'Contact not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, deleted: result.deletedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to delete contact' }, { status: 500 });
+      }
+    }
+
+    if (endpoint.startsWith('wins/')) {
+      const winId = endpoint.split('/')[1];
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('wins').deleteOne({ _id: new ObjectId(winId) });
+        
+        if (result.deletedCount === 0) {
+          return NextResponse.json({ error: 'Win not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, deleted: result.deletedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to delete win' }, { status: 500 });
+      }
+    }
+
+    if (endpoint.startsWith('releases/')) {
+      const releaseId = endpoint.split('/')[1];
+      try {
+        const db = await connectToDatabase();
+        const result = await db.collection('releases').deleteOne({ _id: new ObjectId(releaseId) });
+        
+        if (result.deletedCount === 0) {
+          return NextResponse.json({ error: 'Release not found' }, { status: 404 });
+        }
+        
+        return NextResponse.json({ ok: true, deleted: result.deletedCount });
+      } catch (error) {
+        console.error('Database error:', error);
+        return NextResponse.json({ error: 'Failed to delete release' }, { status: 500 });
+      }
+    }
+
     switch (endpoint) {
       case 'map/ig': {
         // Allow deletion of a mapping by ig_media_id (and optional track_id)
