@@ -4136,6 +4136,82 @@ In short: this is where you plug things in, tell the app who you are, choose you
                       </CardContent>
                     </Card>
 
+                    {/* API Integration Status - Demo vs Real */}
+                    <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <Link className="h-5 w-5 text-purple-600" />
+                          API Integration Status
+                          <span className="text-xs font-normal text-muted-foreground" title="Shows which APIs are using real data vs demo data">ℹ️</span>
+                        </CardTitle>
+                        <CardDescription>Upgrade from demo data to real API connections for accurate metrics</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {/* Spotify Status */}
+                          <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                            <div className="flex items-center gap-3">
+                              <div className="w-3 h-3 rounded-full bg-green-500" title="Partially Connected"></div>
+                              <div>
+                                <p className="font-semibold text-sm">Spotify API</p>
+                                <p className="text-xs text-muted-foreground">Search & metadata working • Stream estimates active</p>
+                              </div>
+                            </div>
+                            <Badge className="bg-green-100 text-green-800">Partial</Badge>
+                          </div>
+
+                          {/* TikTok Status */}
+                          <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                            <div className="flex items-center gap-3">
+                              <div className="w-3 h-3 rounded-full bg-yellow-500" title="Demo Mode"></div>
+                              <div>
+                                <p className="font-semibold text-sm">TikTok API</p>
+                                <p className="text-xs text-muted-foreground">Using demo data • Apply for API access</p>
+                              </div>
+                            </div>
+                            <Badge className="bg-yellow-100 text-yellow-800">Demo</Badge>
+                          </div>
+
+                          {/* Bandcamp Status */}
+                          <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                            <div className="flex items-center gap-3">
+                              <div className="w-3 h-3 rounded-full bg-yellow-500" title="Demo Mode"></div>
+                              <div>
+                                <p className="font-semibold text-sm">Bandcamp API</p>
+                                <p className="text-xs text-muted-foreground">Using demo data • Apply for Partner API access</p>
+                              </div>
+                            </div>
+                            <Badge className="bg-yellow-100 text-yellow-800">Demo</Badge>
+                          </div>
+
+                          {/* Link to Integration Guide */}
+                          <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <div className="flex items-start gap-3">
+                              <GraduationCap className="h-5 w-5 text-blue-600 mt-0.5" />
+                              <div className="flex-1">
+                                <p className="font-semibold text-sm text-blue-900 mb-1">Want Real API Data?</p>
+                                <p className="text-xs text-gray-700 mb-3">
+                                  Follow our step-by-step guide to upgrade from demo data to real API connections for Spotify, TikTok, and Bandcamp.
+                                </p>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="text-xs"
+                                  onClick={() => {
+                                    window.open('/API_INTEGRATION_GUIDE.md', '_blank');
+                                    addAlert('📖 Opening API Integration Guide...', 'info');
+                                  }}
+                                >
+                                  <ExternalLink className="h-3 w-3 mr-1" />
+                                  View Integration Guide
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
                     {/* Integration Health Overview */}
                     <Card className="border-blue-200 bg-blue-50">
                       <CardContent className="pt-6">
