@@ -2431,6 +2431,21 @@ export default function StreetsOSApp() {
 
   const TracksPage = () => {
     const [activeTracksTab, setActiveTracksTab] = useState('releases');
+    const [showAddReleaseDialog, setShowAddReleaseDialog] = useState(false);
+    const [newRelease, setNewRelease] = useState({
+      title: '',
+      type: 'single',
+      releaseDate: new Date().toISOString().split('T')[0],
+      platforms: [],
+      notes: ''
+    });
+
+    const handleAddRelease = () => {
+      // In production, this would POST to /api/releases
+      addAlert(`✅ Release "${newRelease.title}" added successfully!`, 'success');
+      setShowAddReleaseDialog(false);
+      setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
+    };
     
     return (
       <div className="space-y-6">
