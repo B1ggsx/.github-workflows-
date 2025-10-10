@@ -3355,8 +3355,39 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
           <CardTitle className="flex items-center gap-2">
             <Instagram className="h-6 w-6 text-pink-600" />
             Instagram Post Mapping
+            <span className="text-xs font-normal text-muted-foreground ml-2" title="Link Instagram posts to your tracks to track social promotion impact">ℹ️</span>
           </CardTitle>
           <CardDescription>Connect your Instagram posts to track engagement and map to music releases</CardDescription>
+          
+          {/* Collapsible Help Guide */}
+          <details className="mt-3 bg-white rounded-lg border border-pink-200">
+            <summary className="cursor-pointer p-3 font-semibold text-sm text-pink-900 hover:bg-pink-50 rounded-lg">
+              📱 How Instagram Mapping Works (Click to expand)
+            </summary>
+            <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+              <div>
+                <strong className="text-pink-900">🎯 What is Post Mapping?</strong>
+                <p className="text-gray-600 mt-1">Mapping connects your Instagram posts to specific tracks/releases. This helps you understand which social content drives the most streams and engagement.</p>
+              </div>
+              <div>
+                <strong className="text-pink-900">📊 Key Tools:</strong>
+                <p className="text-gray-600 mt-1">
+                  • <strong>Map Posts</strong> = Manually link posts to tracks<br/>
+                  • <strong>Sync Now</strong> = Fetch latest Instagram posts<br/>
+                  • <strong>View Analytics</strong> = See which posts drove the most streams<br/>
+                  • <strong>Export Data</strong> = Download your mapping data for reporting
+                </p>
+              </div>
+              <div>
+                <strong className="text-pink-900">✅ Coverage Goal:</strong>
+                <p className="text-gray-600 mt-1">Aim for 80%+ coverage! This means 80% of your posts are mapped to tracks, giving you accurate attribution for your social promotion efforts.</p>
+              </div>
+              <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                <p className="text-gray-700 mt-1">Posts with higher engagement (likes, comments, shares) typically drive more streams. Map your top-performing posts first to see the correlation!</p>
+              </div>
+            </div>
+          </details>
         </CardHeader>
         <CardContent>
           {data.instagramCoverage?.overall?.total > 0 ? (
