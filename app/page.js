@@ -3957,6 +3957,26 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             </details>
           </CardHeader>
           <CardContent>
+            {/* Search Bar */}
+            {contacts.length > 0 && (
+              <div className="mb-4">
+                <Input 
+                  placeholder="Search contacts by name, role, or organization..."
+                  value={contactSearchTerm}
+                  onChange={(e) => setContactSearchTerm(e.target.value)}
+                  className="w-full"
+                />
+                {contactSearchTerm && (
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Showing {contacts.filter(c => 
+                      c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                      c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                      (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
+                    ).length} of {contacts.length} contacts
+                  </p>
+                )}
+              </div>
+            )}
             {loadingContacts ? (
               <div className="text-center py-8">
                 <p className="text-muted-foreground">Loading contacts...</p>
