@@ -899,10 +899,49 @@ export default function StreetsOSApp() {
             <CardTitle className="flex items-center gap-2">
               <Target className="h-6 w-6 text-green-600" />
               Priority Actions - Next 14 Days
+              <span className="text-xs font-normal text-muted-foreground ml-2" title="AI-powered recommendations to help you reach RIAA certification faster">ℹ️</span>
             </CardTitle>
             <CardDescription>
               Top recommendations with projected unit impact: +{data.actionRecommendations.summary?.total_projected_units?.toLocaleString()} units
             </CardDescription>
+            
+            {/* Collapsible Help Guide */}
+            <details className="mt-3 bg-blue-50 rounded-lg border border-blue-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-blue-900 hover:bg-blue-100 rounded-lg">
+                📚 How to Read This Section (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-blue-900">🎯 What is this?</strong>
+                  <p className="text-gray-600 mt-1">These are the TOP 3 marketing campaigns our AI recommends for you to do in the next 14 days to gain the most RIAA units (points toward Gold/Platinum).</p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">🏆 Priority Badges:</strong>
+                  <p className="text-gray-600 mt-1">
+                    🔴 <strong>HIGH</strong> = Do this first! Biggest impact<br/>
+                    🟡 <strong>MEDIUM</strong> = Do this second. Good impact<br/>
+                    🔵 <strong>LOW</strong> = Nice to have. Optional
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">📊 Key Metrics:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Units</strong> = RIAA points you'll gain (like XP in a game)<br/>
+                    • <strong>Cost</strong> = Money you'll spend on the campaign<br/>
+                    • <strong>CPU</strong> = Cost Per Unit. Lower = better deal! (e.g., $0.144 = 14¢ per point)<br/>
+                    • <strong>Timeline</strong> = How long it takes (usually 7-21 days)
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">✅ Action Steps:</strong>
+                  <p className="text-gray-600 mt-1">Step-by-step instructions on HOW to actually do the campaign.</p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                  <p className="text-gray-700 mt-1">Focus on campaigns with LOW CPU (under $0.20) and HIGH priority for the best return on investment!</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
