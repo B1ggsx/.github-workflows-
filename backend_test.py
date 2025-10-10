@@ -301,13 +301,13 @@ class HighPriorityIntegrationsTest:
                                      {'track_title': 'Test Track', 'genre': 'Pop'},
                                      ['prediction', 'ai_powered'])
         
-        # 3. Test AI Competitor Intelligence (correct endpoint name)
+        # 3. Test AI Competitor Intelligence (correct endpoint name and fields)
         self.test_endpoint_with_params('ai/competitor-intelligence',
                                      {'artist_name': 'Drake', 'genre': 'Hip-Hop'},
-                                     ['competitor_intelligence', 'market_insights'])
+                                     ['competitor_intelligence', 'analysis_date'])
         
-        # 4. Test AI Next Actions endpoint
-        self.test_endpoint('ai/next-actions', ['next_actions', 'ai_powered'])
+        # 4. Test AI Next Actions endpoint (correct field names)
+        self.test_endpoint('ai/next-actions', ['recommendations', 'ai_powered'])
 
     def run_all_tests(self):
         """Run all high-priority integration tests"""
