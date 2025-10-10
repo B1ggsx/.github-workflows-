@@ -148,12 +148,18 @@ export default function StreetsOSApp() {
   const [selectedMetric, setSelectedMetric] = useState('views');
   
   // Onboarding state
+  const [mounted, setMounted] = useState(false);
   const [showWelcomeModal, setShowWelcomeModal] = usePersistedState('gpwm_welcome_modal_shown', true);
   const [onboardingStep, setOnboardingStep] = usePersistedState('gpwm_onboarding_step', 0);
   const [onboardingComplete, setOnboardingComplete] = usePersistedState('gpwm_onboarding_complete', false);
   const [connectedPlatforms, setConnectedPlatforms] = usePersistedState('gpwm_connected_platforms', []);
   const [certificationGoal, setCertificationGoal] = usePersistedState('gpwm_certification_goal', null);
   const [showCelebration, setShowCelebration] = useState(false);
+
+  // Mount effect to prevent hydration errors
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Load initial data
   useEffect(() => {
