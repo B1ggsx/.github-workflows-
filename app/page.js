@@ -2442,24 +2442,103 @@ export default function StreetsOSApp() {
 
   const CompetitorIntelPage = () => (
     <div className="space-y-6">
-      {/* Market Position Overview */}
-      <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Eye className="h-6 w-6 text-orange-600" />
-            Your Market Position
-          </CardTitle>
-          <CardDescription>Competitive intelligence and market analysis</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-6">
-            <h3 className="text-lg font-medium mb-2">Market Analysis Loading...</h3>
-            <p className="text-sm text-muted-foreground">
-              Competitive insights and benchmarking coming soon
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Cross-Platform Performance */}
+      {data.crossPlatformData?.platform_comparison && (
+        <Card className="border-orange-200 bg-gradient-to-r from-orange-50 to-red-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Eye className="h-6 w-6 text-orange-600" />
+              Cross-Platform Performance Analysis
+            </CardTitle>
+            <CardDescription>Compare your performance across all streaming platforms</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {data.crossPlatformData.platform_comparison.map((platform) => (
+                <div key={platform.platform} className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-semibold text-lg">{platform.platform}</h4>
+                    <Badge className="bg-blue-100 text-blue-800">{platform.growth_rate}</Badge>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                      <p className="text-xs text-muted-foreground">Monthly Streams</p>
+                      <p className="font-bold">{platform.monthly_streams?.toLocaleString() || platform.monthly_views?.toLocaleString() + ' views'}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Revenue</p>
+                      <p className="font-bold text-green-600">${platform.revenue?.toLocaleString() || '0'}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Market Share</p>
+                      <p className="font-bold">{platform.market_share}%</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Engagement</p>
+                      <p className="font-bold text-purple-600">{platform.engagement_score}/10</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 pt-3 border-t">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-muted-foreground">Completion Rate: {platform.avg_completion_rate}%</span>
+                      <span className="text-muted-foreground">Top: {platform.top_demographics}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Performance Insights */}
+            {data.crossPlatformData.performance_insights && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                  <p className="text-xs font-semibold text-green-700 mb-1">Best Revenue</p>
+                  <p className="font-bold">{data.crossPlatformData.performance_insights.best_performing_platform?.name}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {data.crossPlatformData.performance_insights.best_performing_platform?.value}
+                  </p>
+                </div>
+                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <p className="text-xs font-semibold text-blue-700 mb-1">Fastest Growth</p>
+                  <p className="font-bold">{data.crossPlatformData.performance_insights.fastest_growing_platform?.name}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {data.crossPlatformData.performance_insights.fastest_growing_platform?.value}
+                  </p>
+                </div>
+                <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                  <p className="text-xs font-semibold text-purple-700 mb-1">Best Engagement</p>
+                  <p className="font-bold">{data.crossPlatformData.performance_insights.highest_engagement?.name}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {data.crossPlatformData.performance_insights.highest_engagement?.value}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Optimization Recommendations */}
+            {data.crossPlatformData.optimization_recommendations && (
+              <div className="mt-6">
+                <h4 className="font-semibold mb-3">Platform Optimization Tips</h4>
+                <div className="space-y-2">
+                  {data.crossPlatformData.optimization_recommendations.slice(0, 4).map((opt, i) => (
+                    <div key={i} className="bg-amber-50 p-3 rounded border border-amber-200">
+                      <div className="flex items-start gap-2">
+                        <Badge variant="secondary">{opt.platform}</Badge>
+                        <div className="flex-1">
+                          <p className="text-sm">{opt.recommendation}</p>
+                          <p className="text-xs text-green-600 mt-1">Impact: {opt.potential_impact}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 
