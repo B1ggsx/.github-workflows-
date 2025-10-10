@@ -2174,6 +2174,7 @@ export default function StreetsOSApp() {
       </div>
     </div>
   );
+  };
 
   // TracksPage definition moved to later in file to avoid duplication
   const TracksPageOld = () => {
