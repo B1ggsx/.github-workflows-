@@ -3960,15 +3960,83 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 </div>
               ))}
               
-              <Button 
-                variant="outline" 
-                className="w-full mt-3"
-                title="Add a new achievement: radio play, playlist add, milestone reached, press feature, etc. These wins build your press kit and boost credibility!"
-                onClick={() => addAlert('💡 Win logging form coming soon! For now, track wins manually and we\'ll sync them here.', 'info')}
-              >
-                <Plus className="h-4 w-4 mr-2" />
-                Log New Win
-              </Button>
+              <Dialog open={showAddWinDialog} onOpenChange={setShowAddWinDialog}>
+                <DialogTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    className="w-full mt-3"
+                    title="Add a new achievement: radio play, playlist add, milestone reached, press feature, etc."
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Log New Win
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Log New Win</DialogTitle>
+                    <DialogDescription>Track your achievements and milestones on your journey to RIAA certification.</DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-4 py-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="win-title">Title *</Label>
+                      <Input 
+                        id="win-title" 
+                        placeholder="E.g., '10K Streams Milestone', 'Radio Airplay on WXYZ'"
+                        value={newWin.title}
+                        onChange={(e) => setNewWin({...newWin, title: e.target.value})}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="win-type">Type *</Label>
+                      <Select value={newWin.type} onValueChange={(value) => setNewWin({...newWin, type: value})}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="milestone">Milestone (Quantifiable)</SelectItem>
+                          <SelectItem value="achievement">Achievement (Qualitative)</SelectItem>
+                          <SelectItem value="radio">Radio Airplay</SelectItem>
+                          <SelectItem value="playlist">Playlist Add</SelectItem>
+                          <SelectItem value="press">Press Coverage</SelectItem>
+                          <SelectItem value="show">Live Performance</SelectItem>
+                          <SelectItem value="collab">Collaboration</SelectItem>
+                          <SelectItem value="certification">Certification</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="win-date">Date</Label>
+                      <Input 
+                        id="win-date" 
+                        type="date"
+                        value={newWin.date}
+                        onChange={(e) => setNewWin({...newWin, date: e.target.value})}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="win-description">Description</Label>
+                      <Textarea 
+                        id="win-description" 
+                        placeholder="Describe the achievement and why it matters..."
+                        value={newWin.description}
+                        onChange={(e) => setNewWin({...newWin, description: e.target.value})}
+                        rows={4}
+                      />
+                    </div>
+                    <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                      <p className="text-xs text-gray-700">
+                        <strong className="text-blue-900">💡 Pro Tip:</strong> Be specific! Instead of "Got plays", write "Reached 10,000 total streams on Spotify". Specific wins are more impressive in press kits and pitches.
+                      </p>
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button variant="outline" onClick={() => setShowAddWinDialog(false)}>Cancel</Button>
+                    <Button onClick={handleAddWin} disabled={!newWin.title}>
+                      Log Win
+                    </Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
           </CardContent>
         </Card>
