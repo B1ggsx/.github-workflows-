@@ -3482,8 +3482,47 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             <CardTitle className="flex items-center gap-2">
               <Users className="h-6 w-6 text-blue-600" />
               Your Network
+              <span className="text-xs font-normal text-muted-foreground ml-2" title="Manage relationships with DJs, radio stations, and industry contacts">ℹ️</span>
             </CardTitle>
             <CardDescription>DJs, radio stations, promoters, and industry contacts</CardDescription>
+            
+            {/* Collapsible Help Guide */}
+            <details className="mt-3 bg-white rounded-lg border border-blue-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-blue-900 hover:bg-blue-50 rounded-lg">
+                🤝 Building Your Music Network (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-blue-900">🎯 Why Contacts Matter?</strong>
+                  <p className="text-gray-600 mt-1">Your network is your net worth in music! DJs, radio programmers, and playlist curators can multiply your reach and help you earn RIAA certification faster.</p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">👥 Contact Types:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>DJs</strong> = Play your music in clubs, radio, mixes<br/>
+                    • <strong>Radio Stations</strong> = Broadcast airplay to audiences<br/>
+                    • <strong>Promoters</strong> = Help book shows and tours<br/>
+                    • <strong>Playlist Curators</strong> = Add you to playlists (1 add = 1000s of streams)
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">✅ Verified Badge:</strong>
+                  <p className="text-gray-600 mt-1">Green checkmark = we've verified this contact's email is real and active. Higher chance they'll respond!</p>
+                </div>
+                <div>
+                  <strong className="text-blue-900">🔧 Action Buttons:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Email</strong> = Send pitch or follow-up<br/>
+                    • <strong>Edit</strong> = Update contact info<br/>
+                    • <strong>Notes</strong> = Track your communication history
+                  </p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                  <p className="text-gray-700 mt-1">Focus on verified contacts first - they respond 3x more often. Add detailed notes after each interaction to build better relationships!</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             {loadingContacts ? (
