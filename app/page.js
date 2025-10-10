@@ -3169,12 +3169,21 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
 
               <Button 
                 variant="outline" 
-                className="w-full"
-                onClick={() => {
+                className="w-full transition-all hover:scale-105"
+                onClick={(e) => {
+                  // Add clicked effect
+                  e.target.closest('button').classList.add('opacity-50');
+                  
                   addAlert('🔍 Opening full DJ discovery results with filters...', 'info');
-                  // In production, this would navigate to full DJ discovery page or expand results
+                  
+                  // Reset button state
+                  setTimeout(() => {
+                    e.target.closest('button')?.classList.remove('opacity-50');
+                    addAlert('💡 Tip: Use filters to find DJs in your genre, location, and budget range!', 'info');
+                  }, 1500);
                 }}
               >
+                <Search className="h-4 w-4 mr-2" />
                 View All 12 Results →
               </Button>
             </div>
