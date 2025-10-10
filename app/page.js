@@ -3800,25 +3800,8 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 <p className="text-muted-foreground">Loading contacts...</p>
               </div>
             ) : contacts.length > 0 ? (
-              <div>
-                {/* Search and Actions Bar */}
-                <div className="flex gap-2 mb-4">
-                  <Input 
-                    placeholder="Search contacts by name, role, or organization..."
-                    value={contactSearchTerm}
-                    onChange={(e) => setContactSearchTerm(e.target.value)}
-                    className="flex-1"
-                  />
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={handleExportContacts}
-                    title="Export all contacts to CSV file"
-                  >
-                    <Download className="h-4 w-4 mr-1" />
-                    Export CSV
-                  </Button>
-                  <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
+              <div className="space-y-3">
+                {contacts.slice(0, 10).map((contact) => (
                     <DialogTrigger asChild>
                       <Button size="sm" title="Add new industry contact">
                         <Plus className="h-4 w-4 mr-1" />
