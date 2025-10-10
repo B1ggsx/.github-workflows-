@@ -7026,21 +7026,32 @@ export async function POST(request, { params }) {
             return NextResponse.json({ error: 'Title is required' }, { status: 400 });
           }
 
-          // In production, this would insert into database
-          const newRelease = {
-            id: Date.now().toString(),
-            title,
-            type: type || 'single',
-            release_date: releaseDate || new Date().toISOString().split('T')[0],
-            platforms: platforms || [],
-            notes: notes || '',
-            status: 'released',
-            total_streams: 0,
-            total_sales: 0,
-            created_at: new Date().toISOString()
-          };
+          try {
+            const db = await connectToDatabase();
+            const newRelease = {
+              title,
+              type: type || 'single',
+              release_date: releaseDate || new Date().toISOString().split('T')[0],
+              platforms: platforms || [],
+              platforms_available_on: platforms || [],
+              notes: notes || '',
+              status: 'released',
+              total_streams: 0,
+              total_sales: 0,
+              created_at: new Date()
+            };
 
-          return NextResponse.json(newRelease, { status: 201 });
+            const result = await db.collection('releases').insertOne(newRelease);
+            
+            return NextResponse.json({
+              id: result.insertedId.toString(),
+              ...newRelease,
+              created_at: newRelease.created_at.toISOString()
+            }, { status: 201 });
+          } catch (error) {
+            console.error('Database error:', error);
+            return NextResponse.json({ error: 'Failed to save release' }, { status: 500 });
+          }
         }
 
       default:
