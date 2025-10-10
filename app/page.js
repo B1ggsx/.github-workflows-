@@ -4559,23 +4559,68 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             </details>
           </CardHeader>
           <CardContent>
-            <div className="space-y-3">
-              {/* Demo wins - can be replaced with real data when backend is ready */}
-              {[
-                { title: 'First 10K Streams', date: '2024-09-15', type: 'milestone', icon: '🎵' },
-                { title: 'Radio Play on WXYZ-FM', date: '2024-09-22', type: 'achievement', icon: '📻' },
-                { title: 'Playlist Add: Indie Vibes', date: '2024-10-01', type: 'achievement', icon: '🎶' },
-                { title: '1K Instagram Followers', date: '2024-10-05', type: 'milestone', icon: '📱' }
-              ].map((win, i) => (
-                <div key={i} className="bg-white p-4 rounded-lg border flex items-start gap-4">
-                  <div className="text-3xl">{win.icon}</div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold">{win.title}</h4>
-                    <p className="text-xs text-muted-foreground mt-1">{new Date(win.date).toLocaleDateString()}</p>
-                  </div>
-                  <Badge variant="outline">{win.type}</Badge>
-                </div>
-              ))}
+            {loadingWins ? (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Loading wins...</p>
+              </div>
+            ) : wins.length > 0 ? (
+              <div className="space-y-3">
+                {wins.slice(0, 10).map((win) => {
+                  const iconMap = {
+                    'milestone': '🎵',
+                    'achievement': '🏆',
+                    'radio': '📻',
+                    'playlist': '🎶',
+                    'press': '📰',
+                    'show': '🎤',
+                    'collab': '🤝',
+                    'certification': '📀'
+                  };
+                  return (
+                    <div key={win.id} className="bg-white p-4 rounded-lg border flex items-start gap-4">
+                      <div className="text-3xl">{iconMap[win.type] || '⭐'}</div>
+                      <div className="flex-1">
+                        <h4 className="font-semibold">{win.title}</h4>
+                        <p className="text-xs text-muted-foreground mt-1">{new Date(win.date).toLocaleDateString()}</p>
+                        {win.description && (
+                          <p className="text-xs text-gray-600 mt-2">{win.description}</p>
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-2 items-end">
+                        <Badge variant="outline">{win.type}</Badge>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleEditWin(win)}
+                            title="Edit win"
+                            className="h-7 px-2"
+                          >
+                            Edit
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="destructive"
+                            onClick={() => handleDeleteWin(win.id)}
+                            title="Delete win"
+                            className="h-7 px-2"
+                          >
+                            Delete
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                <h3 className="font-medium mb-2">No wins logged yet</h3>
+                <p className="text-sm text-muted-foreground mb-4">Start tracking your achievements and milestones</p>
+              </div>
+            )}
+            <div className="space-y-3 mt-4">
               
               <Dialog open={showAddWinDialog} onOpenChange={setShowAddWinDialog}>
                 <DialogTrigger asChild>
