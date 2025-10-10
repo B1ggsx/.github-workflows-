@@ -3647,8 +3647,110 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 <p className="text-muted-foreground">Loading contacts...</p>
               </div>
             ) : contacts.length > 0 ? (
-              <div className="space-y-3">
-                {contacts.slice(0, 10).map((contact) => (
+              <>
+                <div className="flex justify-between items-center mb-4">
+                  <p className="text-sm text-muted-foreground">{contacts.length} total contacts</p>
+                  <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
+                    <DialogTrigger asChild>
+                      <Button size="sm" title="Add new industry contact">
+                        <Plus className="h-4 w-4 mr-1" />
+                        Add Contact
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-md">
+                      <DialogHeader>
+                        <DialogTitle>Add New Contact</DialogTitle>
+                        <DialogDescription>Add a DJ, radio station, promoter, or industry contact to your network.</DialogDescription>
+                      </DialogHeader>
+                      <div className="space-y-4 py-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-name-2">Name *</Label>
+                          <Input 
+                            id="contact-name-2" 
+                            placeholder="DJ Name or Station"
+                            value={newContact.name}
+                            onChange={(e) => setNewContact({...newContact, name: e.target.value})}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-role-2">Role / Type *</Label>
+                          <Select value={newContact.role} onValueChange={(value) => setNewContact({...newContact, role: value})}>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="DJ">DJ</SelectItem>
+                              <SelectItem value="Radio Station">Radio Station</SelectItem>
+                              <SelectItem value="Promoter">Promoter</SelectItem>
+                              <SelectItem value="Playlist Curator">Playlist Curator</SelectItem>
+                              <SelectItem value="Label">Label</SelectItem>
+                              <SelectItem value="Manager">Manager</SelectItem>
+                              <SelectItem value="Other">Other</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-org-2">Organization</Label>
+                          <Input 
+                            id="contact-org-2" 
+                            placeholder="Station name, company, etc."
+                            value={newContact.organization}
+                            onChange={(e) => setNewContact({...newContact, organization: e.target.value})}
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-email-2">Email</Label>
+                            <Input 
+                              id="contact-email-2" 
+                              type="email"
+                              placeholder="email@example.com"
+                              value={newContact.email}
+                              onChange={(e) => setNewContact({...newContact, email: e.target.value})}
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-phone-2">Phone</Label>
+                            <Input 
+                              id="contact-phone-2" 
+                              type="tel"
+                              placeholder="(555) 123-4567"
+                              value={newContact.phone}
+                              onChange={(e) => setNewContact({...newContact, phone: e.target.value})}
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-city-2">City</Label>
+                          <Input 
+                            id="contact-city-2" 
+                            placeholder="New York, NY"
+                            value={newContact.city}
+                            onChange={(e) => setNewContact({...newContact, city: e.target.value})}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-notes-2">Notes</Label>
+                          <Textarea 
+                            id="contact-notes-2" 
+                            placeholder="Any additional information..."
+                            value={newContact.notes}
+                            onChange={(e) => setNewContact({...newContact, notes: e.target.value})}
+                            rows={3}
+                          />
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <Button variant="outline" onClick={() => setShowAddContactDialog(false)}>Cancel</Button>
+                        <Button onClick={handleAddContact} disabled={!newContact.name || !newContact.role}>
+                          Add Contact
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                </div>
+                <div className="space-y-3">
+                  {contacts.slice(0, 10).map((contact) => (
                   <div key={contact.id} className="bg-white p-4 rounded-lg border">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
