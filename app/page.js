@@ -960,16 +960,33 @@ export default function StreetsOSApp() {
               ))}
             </div>
             
-            <div className="mt-4 p-3 bg-green-100 rounded-lg">
-              <div className="flex justify-between items-center text-sm">
-                <span>Total Investment:</span>
-                <span className="font-bold">${data.actionRecommendations.summary?.total_estimated_cost}</span>
+            {/* Bottom Summary Box */}
+            {data.actionRecommendations.summary && (
+              <div className="mt-4 p-4 bg-gradient-to-r from-green-100 to-emerald-100 rounded-lg border-2 border-green-300">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Target className="h-4 w-4" />
+                  Campaign Summary
+                </h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Total Projected Units:</span>
+                    <span className="font-bold text-green-600">+{data.actionRecommendations.summary.total_projected_units?.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Total Investment:</span>
+                    <span className="font-bold text-blue-600">${data.actionRecommendations.summary.total_estimated_cost?.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Average CPU:</span>
+                    <span className="font-bold text-purple-600">${data.actionRecommendations.summary.average_cost_per_unit?.toFixed(3)}</span>
+                  </div>
+                  <div className="flex justify-between items-center pt-2 border-t border-green-300">
+                    <span className="text-sm text-gray-700">Timeline:</span>
+                    <span className="font-bold text-orange-600">{data.actionRecommendations.summary.recommended_timeline}</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex justify-between items-center text-sm">
-                <span>Average CPU:</span>
-                <span className="font-bold">${data.actionRecommendations.summary?.average_cost_per_unit?.toFixed(3)}</span>
-              </div>
-            </div>
+            )}
           </CardContent>
         </Card>
       )}
