@@ -3967,12 +3967,17 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     </div>
                   </div>
                 ))}
-                </div>
-                {contacts.length > 10 && (
+                {contacts.filter(c => 
+                  !contactSearchTerm || 
+                  c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                  c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                  (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
+                ).length > 10 && (
                   <Button variant="outline" className="w-full mt-3">
-                    View All {contacts.length} Contacts
+                    View All Contacts
                   </Button>
                 )}
+                </div>
               </>
             ) : (
               <div className="text-center py-8">
