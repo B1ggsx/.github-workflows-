@@ -3126,7 +3126,7 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
                   { name: 'Playlist King', platform: 'Spotify Curator', followers: '120K', genres: ['EDM', 'House'], fee: '$200-400', response: '78%' },
                   { name: 'Night Beats FM', platform: 'Internet Radio', followers: '35K', genres: ['Hip-Hop', 'Trap'], fee: '$100-200', response: '88%' }
                 ].map((dj, i) => (
-                  <div key={i} className="bg-white p-4 rounded-lg border hover:border-purple-300 transition-colors">
+                  <div key={`${dj.name}-${dj.platform}`} className="bg-white p-4 rounded-lg border hover:border-purple-300 transition-colors">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
