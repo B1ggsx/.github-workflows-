@@ -2440,11 +2440,24 @@ export default function StreetsOSApp() {
       notes: ''
     });
 
-    const handleAddRelease = () => {
-      // In production, this would POST to /api/releases
-      addAlert(`✅ Release "${newRelease.title}" added successfully!`, 'success');
-      setShowAddReleaseDialog(false);
-      setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
+    const handleAddRelease = async () => {
+      try {
+        const response = await fetch('/api/releases', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newRelease)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to add release');
+        }
+
+        addAlert(`✅ Release "${newRelease.title}" added successfully!`, 'success');
+        setShowAddReleaseDialog(false);
+        setNewRelease({ title: '', type: 'single', releaseDate: new Date().toISOString().split('T')[0], platforms: [], notes: '' });
+      } catch (error) {
+        addAlert('❌ Failed to add release', 'error');
+      }
     };
     
     return (
