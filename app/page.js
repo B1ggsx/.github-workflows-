@@ -3917,8 +3917,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
-                  </div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="text-xs text-muted-foreground mt-2">
                     Showing {contacts.filter(c => 
                       c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
                       c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
