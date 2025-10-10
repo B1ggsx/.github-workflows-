@@ -1091,7 +1091,7 @@ export default function StreetsOSApp() {
         </Card>
       )}
 
-      {/* Alerts */}
+      {/* Toast Notifications - Fixed Position */}
       <div className="fixed top-4 right-4 z-50 space-y-2 max-w-md">
         {alerts.map(alert => (
           <Alert key={alert.id} className={`shadow-lg border-2 animate-in slide-in-from-top ${
