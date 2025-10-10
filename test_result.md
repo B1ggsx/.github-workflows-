@@ -659,11 +659,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Spotify Integration"
-    - "Stripe Payment Integration"
     - "Welcome Onboarding Wizard"
     - "All 8 Tabs Data Display"
     - "DJ Discovery Enhanced Features"
+    - "Tracks Tab Functionality"
+    - "People & Wins Tab"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
