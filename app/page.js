@@ -3741,11 +3741,24 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       }
     };
 
-    const handleAddWin = () => {
-      // In production, this would POST to /api/wins
-      addAlert(`✅ Win "${newWin.title}" logged successfully!`, 'success');
-      setShowAddWinDialog(false);
-      setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
+    const handleAddWin = async () => {
+      try {
+        const response = await fetch('/api/wins', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newWin)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to log win');
+        }
+
+        addAlert(`✅ Win "${newWin.title}" logged successfully!`, 'success');
+        setShowAddWinDialog(false);
+        setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
+      } catch (error) {
+        addAlert('❌ Failed to log win', 'error');
+      }
     };
 
     return (
