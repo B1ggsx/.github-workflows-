@@ -61,7 +61,8 @@ import {
   Copy,
   Lock,
   ShoppingCart,
-  ExternalLink
+  ExternalLink,
+  Plus
 } from 'lucide-react';
 import {
   Chart as ChartJS,
