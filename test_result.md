@@ -789,7 +789,10 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Complete CRUD Operations with UUID-based MongoDB Persistence"
+    - "Frontend Edit/Delete for Contacts with Details View"
+    - "Frontend Edit/Delete for Wins with Icon Mapping"
+    - "Frontend Edit/Delete for Releases with Details Modal"
+    - "CSV Export for Releases"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
