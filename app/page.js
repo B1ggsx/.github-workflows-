@@ -2302,22 +2302,139 @@ export default function StreetsOSApp() {
 
   const AIInsightsPage = () => (
     <div className="space-y-6">
-      {/* AI Performance Predictor */}
+      {/* Predictive Analytics */}
+      {data.predictiveAnalytics && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Next Month Streams</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{data.predictiveAnalytics.next_month_streams?.predicted?.toLocaleString()}</div>
+              <p className="text-xs text-green-600 mt-1">
+                {data.predictiveAnalytics.next_month_streams?.confidence}% confidence • {data.predictiveAnalytics.next_month_streams?.trend}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Revenue Forecast</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">${data.predictiveAnalytics.revenue_forecast?.next_quarter?.toLocaleString()}</div>
+              <p className="text-xs text-green-600 mt-1">
+                +{data.predictiveAnalytics.revenue_forecast?.growth_rate}% growth
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">New Followers</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">+{data.predictiveAnalytics.audience_growth?.predicted_new_followers?.toLocaleString()}</div>
+              <p className="text-xs text-blue-600 mt-1">
+                {data.predictiveAnalytics.audience_growth?.retention_rate}% retention rate
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Optimal Release</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-lg font-bold">
+                {data.predictiveAnalytics.optimal_release_window?.start_date}
+              </div>
+              <p className="text-xs text-purple-600 mt-1">
+                {data.predictiveAnalytics.optimal_release_window?.confidence}% confidence
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* AI Action Recommendations */}
       <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Brain className="h-6 w-6 text-purple-600" />
-            AI Performance Predictor
+            AI-Powered Action Recommendations
           </CardTitle>
-          <CardDescription>Machine learning insights for your music career</CardDescription>
+          <CardDescription>High-impact moves to accelerate your certification progress</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-6">
-            <h3 className="text-lg font-medium mb-2">AI Insights Loading...</h3>
-            <p className="text-sm text-muted-foreground">
-              Advanced analytics and predictions coming soon
-            </p>
-          </div>
+          {data.actionRecommendations?.recommendations ? (
+            <div className="space-y-4">
+              {data.actionRecommendations.recommendations.slice(0, 5).map((rec) => (
+                <div key={rec.id} className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-start justify-between mb-2">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Badge className={
+                          rec.priority === 'high' ? 'bg-red-100 text-red-800' :
+                          rec.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-blue-100 text-blue-800'
+                        }>
+                          {rec.priority} priority
+                        </Badge>
+                        <Badge variant="outline">{rec.category?.replace('_', ' ')}</Badge>
+                      </div>
+                      <h4 className="font-semibold text-lg">{rec.title}</h4>
+                      <p className="text-sm text-muted-foreground mt-1">{rec.description}</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3 py-3 border-t border-b">
+                    <div>
+                      <p className="text-xs text-muted-foreground">Projected Units</p>
+                      <p className="font-bold text-green-600">+{rec.projected_units_delta?.toLocaleString()}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Est. Cost</p>
+                      <p className="font-bold">${rec.estimated_cost?.toLocaleString()}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Cost Per Unit</p>
+                      <p className="font-bold">${rec.cost_per_unit}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Timeline</p>
+                      <p className="font-bold">{rec.timeline}</p>
+                    </div>
+                  </div>
+
+                  {rec.action_steps && (
+                    <div className="mt-3">
+                      <p className="text-xs font-semibold mb-2">Action Steps:</p>
+                      <ol className="list-decimal list-inside text-xs space-y-1">
+                        {rec.action_steps.slice(0, 3).map((step, i) => (
+                          <li key={i} className="text-muted-foreground">{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+
+                  <div className="mt-3 flex items-center justify-between">
+                    <div className="flex gap-1">
+                      {rec.platforms?.slice(0, 3).map((platform) => (
+                        <Badge key={platform} variant="secondary" className="text-xs">{platform}</Badge>
+                      ))}
+                    </div>
+                    <Button size="sm">Start Campaign</Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <Brain className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+              <p className="text-muted-foreground">Loading AI recommendations...</p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
