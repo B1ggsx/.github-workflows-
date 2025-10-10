@@ -3,7 +3,8 @@ import Sentiment from 'sentiment';
 import axios from 'axios';
 import OpenAI from 'openai';
 import SpotifyWebApi from 'spotify-web-api-node';
-import { MongoClient, ObjectId } from 'mongodb';
+import { MongoClient } from 'mongodb';
+import { randomUUID } from 'crypto';
 
 // Initialize sentiment analyzer
 const sentiment = new Sentiment();
