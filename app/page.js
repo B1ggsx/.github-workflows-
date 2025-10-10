@@ -2649,18 +2649,239 @@ export default function StreetsOSApp() {
     </div>
   );
 
-  const DJDiscoveryPage = () => (
-    <div className="space-y-6">
-      {/* Creator & DJ Outreach Pipeline */}
-      <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Radio className="h-6 w-6 text-blue-600" />
-            Creator & DJ Outreach Pipeline
-          </CardTitle>
-          <CardDescription>Track your outreach campaigns and playlist placements</CardDescription>
-        </CardHeader>
-        <CardContent>
+  const DJDiscoveryPage = () => {
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedGenre, setSelectedGenre] = useState('all');
+
+    return (
+      <div className="space-y-6">
+        {/* DJ Search & Discovery */}
+        <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Search className="h-6 w-6 text-purple-600" />
+              Discover DJs & Playlist Curators
+            </CardTitle>
+            <CardDescription>Find and connect with DJs, radio stations, and playlist curators in your genre</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {/* Search Filters */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="md:col-span-2">
+                  <Label>Search by name, location, or platform</Label>
+                  <div className="flex gap-2 mt-1">
+                    <Input 
+                      placeholder="e.g., 'DJ Khaled', 'New York', 'College Radio'"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    <Button>
+                      <Search className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+                <div>
+                  <Label>Genre</Label>
+                  <Select value={selectedGenre} onValueChange={setSelectedGenre}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Genres</SelectItem>
+                      <SelectItem value="hiphop">Hip-Hop</SelectItem>
+                      <SelectItem value="edm">EDM</SelectItem>
+                      <SelectItem value="indie">Indie</SelectItem>
+                      <SelectItem value="rock">Rock</SelectItem>
+                      <SelectItem value="pop">Pop</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Demo DJ Results */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-semibold">Recommended DJs in Your Genre</h4>
+                  <Badge variant="outline">12 matches found</Badge>
+                </div>
+                
+                {[
+                  { name: 'DJ MixMaster', platform: 'Club Circuit', followers: '45K', genres: ['Hip-Hop', 'R&B'], fee: '$150-300', response: '85%' },
+                  { name: 'WXYZ College Radio', platform: 'College Radio', followers: '28K', genres: ['Indie', 'Alternative'], fee: '$75-150', response: '92%' },
+                  { name: 'Playlist King', platform: 'Spotify Curator', followers: '120K', genres: ['EDM', 'House'], fee: '$200-400', response: '78%' },
+                  { name: 'Night Beats FM', platform: 'Internet Radio', followers: '35K', genres: ['Hip-Hop', 'Trap'], fee: '$100-200', response: '88%' }
+                ].map((dj, i) => (
+                  <div key={i} className="bg-white p-4 rounded-lg border hover:border-purple-300 transition-colors">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <h4 className="font-semibold">{dj.name}</h4>
+                          <Badge variant="secondary" className="text-xs">{dj.platform}</Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{dj.followers} followers</p>
+                        <div className="flex gap-1 mt-2">
+                          {dj.genres.map(genre => (
+                            <Badge key={genre} variant="outline" className="text-xs">{genre}</Badge>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-muted-foreground">Est. Fee</p>
+                        <p className="font-semibold text-green-600">{dj.fee}</p>
+                        <p className="text-xs text-muted-foreground mt-1">Response: {dj.response}</p>
+                        <Button size="sm" className="mt-2">Contact</Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Button variant="outline" className="w-full">
+                View All 12 Results →
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Outreach Pricing Packages */}
+        <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <DollarSign className="h-6 w-6 text-green-600" />
+              DJ Outreach Pricing & Packages
+            </CardTitle>
+            <CardDescription>Choose the best package for your promotional budget</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Starter Package */}
+              <div className="bg-white p-6 rounded-lg border-2 border-gray-200 hover:border-green-400 transition-colors">
+                <div className="text-center mb-4">
+                  <h3 className="text-xl font-bold">Starter</h3>
+                  <div className="mt-2">
+                    <span className="text-3xl font-bold">$499</span>
+                    <span className="text-muted-foreground">/campaign</span>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>5 DJ contacts (college/internet radio)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Personalized email templates</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>1 follow-up round</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Est. 2-3 placements</span>
+                  </li>
+                </ul>
+                <Button className="w-full" variant="outline">Get Started</Button>
+              </div>
+
+              {/* Professional Package */}
+              <div className="bg-white p-6 rounded-lg border-2 border-green-500 hover:border-green-600 transition-colors relative">
+                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-600">Popular</Badge>
+                <div className="text-center mb-4">
+                  <h3 className="text-xl font-bold">Professional</h3>
+                  <div className="mt-2">
+                    <span className="text-3xl font-bold">$1,299</span>
+                    <span className="text-muted-foreground">/campaign</span>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>15 DJ contacts (clubs + radio + playlists)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Custom pitch & press kit</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>3 follow-up rounds</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Est. 6-8 placements</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>ROI tracking dashboard</span>
+                  </li>
+                </ul>
+                <Button className="w-full bg-green-600 hover:bg-green-700">Get Started</Button>
+              </div>
+
+              {/* Premium Package */}
+              <div className="bg-white p-6 rounded-lg border-2 border-gray-200 hover:border-green-400 transition-colors">
+                <div className="text-center mb-4">
+                  <h3 className="text-xl font-bold">Premium</h3>
+                  <div className="mt-2">
+                    <span className="text-3xl font-bold">$2,999</span>
+                    <span className="text-muted-foreground">/campaign</span>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-sm mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>30+ DJ contacts (major clubs + major radio)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Full campaign management</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Unlimited follow-ups</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Est. 15+ placements</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Dedicated campaign manager</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                    <span>Priority support</span>
+                  </li>
+                </ul>
+                <Button className="w-full" variant="outline">Get Started</Button>
+              </div>
+            </div>
+
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <div className="flex items-start gap-3">
+                <Sparkles className="h-5 w-5 text-blue-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="font-semibold text-sm">Need a custom package?</p>
+                  <p className="text-xs text-muted-foreground mt-1">Contact our team for enterprise solutions with 50+ DJ contacts, international outreach, and guaranteed placements.</p>
+                  <Button size="sm" variant="outline" className="mt-2">Contact Sales</Button>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Creator & DJ Outreach Pipeline */}
+        <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Radio className="h-6 w-6 text-blue-600" />
+              Your Active Campaigns
+            </CardTitle>
+            <CardDescription>Track your outreach campaigns and playlist placements</CardDescription>
+          </CardHeader>
+          <CardContent>
           {data.creatorPipeline?.pipeline ? (
             <div className="space-y-4">
               {/* Stats Summary */}
