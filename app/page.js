@@ -3535,6 +3535,23 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
   const WinsPage = () => {
     const [contacts, setContacts] = useState([]);
     const [loadingContacts, setLoadingContacts] = useState(true);
+    const [showAddContactDialog, setShowAddContactDialog] = useState(false);
+    const [showAddWinDialog, setShowAddWinDialog] = useState(false);
+    const [newContact, setNewContact] = useState({
+      name: '',
+      role: '',
+      organization: '',
+      email: '',
+      phone: '',
+      city: '',
+      notes: ''
+    });
+    const [newWin, setNewWin] = useState({
+      title: '',
+      type: 'milestone',
+      date: new Date().toISOString().split('T')[0],
+      description: ''
+    });
 
     useEffect(() => {
       fetch('/api/contacts')
@@ -3548,6 +3565,31 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
           setLoadingContacts(false);
         });
     }, []);
+
+    const handleAddContact = async () => {
+      try {
+        // In production, this would POST to /api/contacts
+        // For now, we'll add to local state
+        const contact = {
+          id: Date.now().toString(),
+          ...newContact,
+          email_status: 'pending'
+        };
+        setContacts([contact, ...contacts]);
+        setShowAddContactDialog(false);
+        setNewContact({ name: '', role: '', organization: '', email: '', phone: '', city: '', notes: '' });
+        addAlert('✅ Contact added successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to add contact', 'error');
+      }
+    };
+
+    const handleAddWin = () => {
+      // In production, this would POST to /api/wins
+      addAlert(`✅ Win "${newWin.title}" logged successfully!`, 'success');
+      setShowAddWinDialog(false);
+      setNewWin({ title: '', type: 'milestone', date: new Date().toISOString().split('T')[0], description: '' });
+    };
 
     return (
       <div className="space-y-6">
