@@ -3983,7 +3983,15 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
               </div>
             ) : contacts.length > 0 ? (
               <div className="space-y-3">
-                {contacts.slice(0, 10).map((contact) => (
+                {contacts
+                  .filter(c => 
+                    !contactSearchTerm || 
+                    c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                    c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+                    (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
+                  )
+                  .slice(0, 10)
+                  .map((contact) => (
                   <div key={contact.id} className="bg-white p-4 rounded-lg border">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
