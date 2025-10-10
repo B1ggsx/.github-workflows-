@@ -3534,8 +3534,8 @@ In short: this is where you plug things in, tell the app who you are, choose you
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Welcome Modal */}
-      {showWelcomeModal && !onboardingComplete && (
+      {/* Welcome Modal - Only render after mount to prevent hydration errors */}
+      {mounted && showWelcomeModal && !onboardingComplete && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6 sm:p-8">
