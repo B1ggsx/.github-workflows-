@@ -3,9 +3,28 @@ import Sentiment from 'sentiment';
 import axios from 'axios';
 import OpenAI from 'openai';
 import SpotifyWebApi from 'spotify-web-api-node';
+import { MongoClient, ObjectId } from 'mongodb';
 
 // Initialize sentiment analyzer
 const sentiment = new Sentiment();
+
+// Initialize MongoDB client
+let cachedDb = null;
+
+async function connectToDatabase() {
+  if (cachedDb) {
+    return cachedDb;
+  }
+
+  const client = await MongoClient.connect(process.env.MONGO_URL, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  });
+
+  const db = client.db('gpwm_platform');
+  cachedDb = db;
+  return db;
+}
 
 // Initialize Spotify API
 const spotifyApi = new SpotifyWebApi({
