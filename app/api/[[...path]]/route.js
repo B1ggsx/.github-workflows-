@@ -7179,7 +7179,7 @@ export async function DELETE(request, { params }) {
       const contactId = endpoint.split('/')[1];
       try {
         const db = await connectToDatabase();
-        const result = await db.collection('contacts').deleteOne({ _id: new ObjectId(contactId) });
+        const result = await db.collection('contacts').deleteOne({ _id: contactId });
         
         if (result.deletedCount === 0) {
           return NextResponse.json({ error: 'Contact not found' }, { status: 404 });
