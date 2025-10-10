@@ -6994,17 +6994,27 @@ export async function POST(request, { params }) {
             return NextResponse.json({ error: 'Title is required' }, { status: 400 });
           }
 
-          // In production, this would insert into database
-          const newWin = {
-            id: Date.now().toString(),
-            title,
-            type: type || 'milestone',
-            date: date || new Date().toISOString().split('T')[0],
-            description: description || '',
-            created_at: new Date().toISOString()
-          };
+          try {
+            const db = await connectToDatabase();
+            const newWin = {
+              title,
+              type: type || 'milestone',
+              date: date || new Date().toISOString().split('T')[0],
+              description: description || '',
+              created_at: new Date()
+            };
 
-          return NextResponse.json(newWin, { status: 201 });
+            const result = await db.collection('wins').insertOne(newWin);
+            
+            return NextResponse.json({
+              id: result.insertedId.toString(),
+              ...newWin,
+              created_at: newWin.created_at.toISOString()
+            }, { status: 201 });
+          } catch (error) {
+            console.error('Database error:', error);
+            return NextResponse.json({ error: 'Failed to save win' }, { status: 500 });
+          }
         }
 
       case 'releases':
