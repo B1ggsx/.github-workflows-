@@ -2646,7 +2646,10 @@ export default function StreetsOSApp() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Revenue Forecast</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                Revenue Forecast
+                <span className="text-xs" title="Predicted earnings from streams and sales for next 3 months">ℹ️</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">${data.predictiveAnalytics.revenue_forecast?.next_quarter?.toLocaleString()}</div>
@@ -2658,7 +2661,10 @@ export default function StreetsOSApp() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">New Followers</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                New Followers
+                <span className="text-xs" title="Expected new fans across all platforms with retention rate">ℹ️</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+{data.predictiveAnalytics.audience_growth?.predicted_new_followers?.toLocaleString()}</div>
@@ -2670,7 +2676,10 @@ export default function StreetsOSApp() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Optimal Release</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                Optimal Release
+                <span className="text-xs" title="AI-recommended best date to drop your next track for maximum streams">ℹ️</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-lg font-bold">
