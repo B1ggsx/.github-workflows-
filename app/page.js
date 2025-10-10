@@ -3616,7 +3616,12 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
                 <h3 className="font-medium mb-2">No contacts yet</h3>
                 <p className="text-sm text-muted-foreground mb-4">Start building your network</p>
-                <Button>Add Contact</Button>
+                <Button
+                  title="Add DJs, radio stations, playlist curators, promoters, and industry contacts to track relationships and outreach"
+                  onClick={() => addAlert('💡 Contact form coming soon! For now, you can view existing demo contacts above.', 'info')}
+                >
+                  Add Contact
+                </Button>
               </div>
             )}
           </CardContent>
