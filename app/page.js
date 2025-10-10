@@ -1100,11 +1100,11 @@ export default function StreetsOSApp() {
             alert.type === 'success' ? 'border-green-500 bg-green-50 text-green-900' :
             'border-blue-500 bg-blue-50 text-blue-900'
           }`}>
-
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{alert.message}</AlertDescription>
-        </Alert>
-      ))}
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription className="font-medium">{alert.message}</AlertDescription>
+          </Alert>
+        ))}
+      </div>
 
       {/* New Customer Guide (collapsible) */}
       <Card className="border-dashed">
