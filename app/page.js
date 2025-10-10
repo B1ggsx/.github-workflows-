@@ -3638,6 +3638,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [loadingContacts, setLoadingContacts] = useState(true);
     const [showAddContactDialog, setShowAddContactDialog] = useState(false);
     const [showAddWinDialog, setShowAddWinDialog] = useState(false);
+    const [contactSearchTerm, setContactSearchTerm] = useState('');
     const [newContact, setNewContact] = useState({
       name: '',
       role: '',
@@ -3653,6 +3654,57 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       date: new Date().toISOString().split('T')[0],
       description: ''
     });
+
+    // CSV Export utility function
+    const exportToCSV = (data, filename) => {
+      if (!data || data.length === 0) {
+        addAlert('❌ No data to export', 'error');
+        return;
+      }
+
+      // Get headers from first object
+      const headers = Object.keys(data[0]);
+      
+      // Create CSV content
+      const csvContent = [
+        headers.join(','), // Header row
+        ...data.map(row => 
+          headers.map(header => {
+            const value = row[header] || '';
+            // Escape quotes and wrap in quotes if contains comma
+            const escaped = String(value).replace(/"/g, '""');
+            return escaped.includes(',') ? `"${escaped}"` : escaped;
+          }).join(',')
+        )
+      ].join('\n');
+
+      // Create and download file
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `${filename}_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      addAlert(`✅ ${filename} exported successfully!`, 'success');
+    };
+
+    const handleExportContacts = () => {
+      const exportData = contacts.map(contact => ({
+        Name: contact.name,
+        Role: contact.role,
+        Organization: contact.organization || '',
+        Email: contact.email || '',
+        Phone: contact.phone || contact.alt_contact || '',
+        City: contact.city || '',
+        Verified: contact.email_status === 'valid_basic' ? 'Yes' : 'No',
+        Notes: contact.notes || ''
+      }));
+      exportToCSV(exportData, 'Contacts');
+    };
 
     useEffect(() => {
       fetch('/api/contacts')
