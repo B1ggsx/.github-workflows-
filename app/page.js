@@ -897,6 +897,7 @@ export default function StreetsOSApp() {
         <div className="mt-4 text-center">
           <Button 
             className="bg-amber-600 hover:bg-amber-700 text-white"
+            title="Download a complete package with all your streams, sales, RIAA units, and validation data for certification submission"
             onClick={async () => {
               try {
                 const response = await fetch('/api/riaa/export-pack');
@@ -913,7 +914,7 @@ export default function StreetsOSApp() {
                 document.body.removeChild(a);
                 window.URL.revokeObjectURL(url);
                 
-                addAlert('✅ RIAA Pack exported successfully!', 'success');
+                addAlert('✅ RIAA Pack exported successfully! This file contains all your certification data.', 'success');
               } catch (error) {
                 console.error('Export error:', error);
                 addAlert('❌ Failed to export RIAA Pack', 'error');
@@ -924,7 +925,7 @@ export default function StreetsOSApp() {
             Export RIAA Pack
           </Button>
           <p className="text-xs text-amber-700 mt-2">
-            Download complete certification package with streams, sales, and validation docs
+            📦 Download complete certification package with streams, sales, and validation docs for RIAA submission
           </p>
         </div>
       </div>
