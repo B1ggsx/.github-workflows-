@@ -7050,7 +7050,10 @@ export async function POST(request, { params }) {
 
           try {
             const db = await connectToDatabase();
+            const contactId = randomUUID();
             const newContact = {
+              _id: contactId,
+              id: contactId,
               name,
               role,
               organization: organization || '',
@@ -7063,11 +7066,12 @@ export async function POST(request, { params }) {
               created_at: new Date()
             };
 
-            const result = await db.collection('contacts').insertOne(newContact);
+            await db.collection('contacts').insertOne(newContact);
             
             return NextResponse.json({
-              id: result.insertedId.toString(),
+              id: contactId,
               ...newContact,
+              _id: undefined,
               created_at: newContact.created_at.toISOString()
             }, { status: 201 });
           } catch (error) {
