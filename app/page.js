@@ -1026,7 +1026,18 @@ export default function StreetsOSApp() {
                         </div>
                       </div>
                     </div>
-                    <Button variant="outline" size="sm" className="ml-4">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="ml-4 transition-all hover:scale-105"
+                      onClick={() => {
+                        addAlert(`🚀 Executing "${action.action_title}" campaign...`, 'info');
+                        setTimeout(() => {
+                          addAlert(`💡 Tip: Track this campaign in your CRM and follow up within ${action.timeline}!`, 'info');
+                        }, 1500);
+                      }}
+                    >
+                      <Play className="h-3 w-3 mr-1" />
                       Execute
                     </Button>
                   </div>
