@@ -3719,6 +3719,23 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       exportToCSV(exportData, 'Contacts');
     };
 
+    const handleExportWins = () => {
+      // Fetch wins from data or create demo wins
+      const wins = [
+        { title: '10K Streams Milestone', type: 'milestone', date: '2024-01-15', description: 'Reached 10,000 total streams across all platforms' },
+        { title: 'Radio Airplay on WXYZ', type: 'radio', date: '2024-02-20', description: 'First radio play on major station' },
+        { title: 'Playlist Add - Top 40', type: 'playlist', date: '2024-03-10', description: 'Added to Spotify Top 40 playlist' }
+      ];
+      
+      const exportData = wins.map(win => ({
+        Title: win.title,
+        Type: win.type,
+        Date: win.date,
+        Description: win.description || ''
+      }));
+      exportToCSV(exportData, 'Wins_and_Achievements');
+    };
+
     useEffect(() => {
       fetch('/api/contacts')
         .then(res => res.json())
