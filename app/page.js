@@ -1092,13 +1092,14 @@ export default function StreetsOSApp() {
       )}
 
       {/* Alerts */}
-      {alerts.map(alert => (
-        <Alert key={alert.id} className={`${
-          alert.type === 'error' ? 'border-red-500 bg-red-50' :
-          alert.type === 'warning' ? 'border-yellow-500 bg-yellow-50' :
-          alert.type === 'success' ? 'border-green-500 bg-green-50' :
-          'border-blue-500 bg-blue-50'
-        }`}>
+      <div className="fixed top-4 right-4 z-50 space-y-2 max-w-md">
+        {alerts.map(alert => (
+          <Alert key={alert.id} className={`shadow-lg border-2 animate-in slide-in-from-top ${
+            alert.type === 'error' ? 'border-red-500 bg-red-50 text-red-900' :
+            alert.type === 'warning' ? 'border-yellow-500 bg-yellow-50 text-yellow-900' :
+            alert.type === 'success' ? 'border-green-500 bg-green-50 text-green-900' :
+            'border-blue-500 bg-blue-50 text-blue-900'
+          }`}>
       <div className="rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
         Quick tip: Check Today’s numbers, then explore 28‑day trends. Use AI Insights for “what to do next”.
       </div>
