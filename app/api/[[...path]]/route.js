@@ -7213,7 +7213,7 @@ export async function DELETE(request, { params }) {
       const releaseId = endpoint.split('/')[1];
       try {
         const db = await connectToDatabase();
-        const result = await db.collection('releases').deleteOne({ _id: new ObjectId(releaseId) });
+        const result = await db.collection('releases').deleteOne({ _id: releaseId });
         
         if (result.deletedCount === 0) {
           return NextResponse.json({ error: 'Release not found' }, { status: 404 });
