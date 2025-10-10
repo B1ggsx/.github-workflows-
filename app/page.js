@@ -4340,6 +4340,49 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
 
     return (
       <div className="space-y-6">
+        {/* Summary Statistics */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="border-blue-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Users className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                <div className="text-3xl font-bold text-blue-600">{contacts.length}</div>
+                <p className="text-sm text-muted-foreground">Total Contacts</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {contacts.filter(c => c.email_status === 'valid_basic').length} verified
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-green-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Trophy className="h-8 w-8 mx-auto text-green-600 mb-2" />
+                <div className="text-3xl font-bold text-green-600">{wins.length}</div>
+                <p className="text-sm text-muted-foreground">Wins Logged</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {wins.filter(w => w.type === 'milestone').length} milestones
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-purple-200">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <Target className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                <div className="text-3xl font-bold text-purple-600">
+                  {Math.round((contacts.length * 10 + wins.length * 5) / 15)}%
+                </div>
+                <p className="text-sm text-muted-foreground">Network Score</p>
+                <p className="text-xs text-gray-500 mt-1">Based on activity</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+
         {/* Contacts CRM */}
         <Card className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
           <CardHeader>
