@@ -2554,46 +2554,39 @@ export default function StreetsOSApp() {
     };
 
     const handleExportReleases = () => {
-      // Export demo releases data
-      const releases = data?.upcomingReleases || [];
-      const exportData = releases.map(release => ({
-        Title: release.title,
-        Type: release.type,
-        'Release Date': release.release_date,
-        Status: release.status,
-        'Total Streams': release.total_streams || 0,
-        'Total Sales': release.total_sales || 0,
-        Platforms: release.platforms_available_on ? release.platforms_available_on.join(', ') : ''
-      }));
+      const releases = [...(data?.releasesData || []), ...(data?.upcomingReleases || [])];
       
-      if (exportData.length === 0) {
+      if (releases.length === 0) {
         addAlert('❌ No releases to export', 'error');
         return;
       }
 
-      // CSV export utility (inline for TracksPage scope)
-      const headers = Object.keys(exportData[0]);
-      const csvContent = [
-        headers.join(','),
-        ...exportData.map(row => 
-          headers.map(header => {
-            const value = row[header] || '';
-            const escaped = String(value).replace(/"/g, '""');
-            return escaped.includes(',') ? `"${escaped}"` : escaped;
-          }).join(',')
-        )
+      const exportData = releases.map(release => ({
+        Title: release.title,
+        Type: release.type,
+        'Release Date': release.release_date,
+        Status: release.status || 'released',
+        'Total Streams': release.total_streams || 0,
+        'Total Sales': release.total_sales || 0,
+        Platforms: (release.platforms_available_on || release.platforms || []).join(', '),
+        Notes: release.notes || ''
+      }));
+
+      const csv = [
+        Object.keys(exportData[0]).join(','),
+        ...exportData.map(row => Object.values(row).map(val => `"${val}"`).join(','))
       ].join('\n');
 
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', `Releases_${new Date().toISOString().split('T')[0]}.csv`);
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Releases_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+
       addAlert('✅ Releases exported successfully!', 'success');
     };
     
