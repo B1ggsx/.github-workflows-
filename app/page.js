@@ -3144,14 +3144,33 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
                         <p className="text-xs text-muted-foreground">Est. Fee</p>
                         <p className="font-semibold text-green-600">{dj.fee}</p>
                         <p className="text-xs text-muted-foreground mt-1">Response: {dj.response}</p>
-                        <Button size="sm" className="mt-2">Contact</Button>
+                        <Button 
+                          size="sm" 
+                          className="mt-2"
+                          onClick={() => {
+                            addAlert(`✉️ Opening email draft to contact ${dj.name}...`, 'info');
+                            // In production, this would open email client or contact form
+                            setTimeout(() => {
+                              addAlert(`💡 Tip: Mention your recent wins and include a streaming link when contacting DJs!`, 'info');
+                            }, 2000);
+                          }}
+                        >
+                          Contact
+                        </Button>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <Button variant="outline" className="w-full">
+              <Button 
+                variant="outline" 
+                className="w-full"
+                onClick={() => {
+                  addAlert('🔍 Opening full DJ discovery results with filters...', 'info');
+                  // In production, this would navigate to full DJ discovery page or expand results
+                }}
+              >
                 View All 12 Results →
               </Button>
             </div>
