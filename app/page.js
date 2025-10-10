@@ -3721,13 +3721,17 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
 
     const handleAddContact = async () => {
       try {
-        // In production, this would POST to /api/contacts
-        // For now, we'll add to local state
-        const contact = {
-          id: Date.now().toString(),
-          ...newContact,
-          email_status: 'pending'
-        };
+        const response = await fetch('/api/contacts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newContact)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to add contact');
+        }
+
+        const contact = await response.json();
         setContacts([contact, ...contacts]);
         setShowAddContactDialog(false);
         setNewContact({ name: '', role: '', organization: '', email: '', phone: '', city: '', notes: '' });
