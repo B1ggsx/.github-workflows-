@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-Comprehensive Backend API Testing for RIAA Certification Platform
-Tests all core endpoints after educational content and UI enhancements
+Comprehensive CRUD Testing for UUID-based MongoDB Persistence
+Tests contacts, wins, and releases endpoints with full CRUD operations
 """
 
 import requests
 import json
+import uuid
 import time
-import os
-from typing import Dict, List, Any
+from datetime import datetime, date
 
-# Get base URL from environment
-BASE_URL = os.getenv('NEXT_PUBLIC_BASE_URL', 'https://gold-record-app.preview.emergentagent.com')
-API_BASE = f"{BASE_URL}/api"
+# Configuration
+BASE_URL = "https://gold-record-app.preview.emergentagent.com/api"
+TIMEOUT = 30
 
-class BackendTester:
+class UUIDCRUDTester:
     def __init__(self):
         self.results = []
         self.total_tests = 0
