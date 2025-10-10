@@ -2972,10 +2972,10 @@ export async function GET(request, { params }) {
               ]);
             }
             
-            // Convert MongoDB ObjectId to string id
+            // Format contacts - _id is already UUID string
             const formattedContacts = contacts.map(contact => ({
               ...contact,
-              id: contact._id.toString(),
+              id: contact._id || contact.id,
               _id: undefined
             }));
             
