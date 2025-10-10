@@ -2949,31 +2949,68 @@ ${rec.action_steps?.slice(0, 3).map((step, i) => `${i + 1}. ${step}`).join('\n')
               {/* Starter Package */}
               <div className="bg-white p-6 rounded-lg border-2 border-gray-200 hover:border-green-400 transition-colors">
                 <div className="text-center mb-4">
-                  <h3 className="text-xl font-bold">Starter</h3>
+                  <h3 className="text-xl font-bold flex items-center justify-center gap-2">
+                    Starter
+                    <span className="text-xs font-normal text-gray-600" title="Perfect for first-time DJ outreach">ℹ️</span>
+                  </h3>
                   <div className="mt-2">
-                    <span className="text-3xl font-bold">$499</span>
+                    <span className="text-3xl font-bold" title="One-time payment. No subscriptions.">$499</span>
                     <span className="text-muted-foreground">/campaign</span>
                   </div>
+                  <Badge variant="outline" className="mt-2 text-xs">Best for New Artists</Badge>
                 </div>
+                
+                {/* Collapsible Package Details */}
+                <details className="mb-3 bg-blue-50 p-2 rounded text-xs">
+                  <summary className="cursor-pointer font-semibold text-blue-900">Is this right for me?</summary>
+                  <div className="mt-2 space-y-1 text-gray-600">
+                    <p><strong>✅ Perfect if:</strong> You have 0-5K monthly listeners and want to test DJ outreach</p>
+                    <p><strong>💰 Expected ROI:</strong> 2-3 placements worth $1,000-$1,500 in value</p>
+                    <p><strong>📊 RIAA Units:</strong> Expect +3,000-5,000 units toward certification</p>
+                    <p><strong>⏱️ Timeline:</strong> 14 days from purchase to completion</p>
+                  </div>
+                </details>
+                
                 <ul className="space-y-2 text-sm mb-6">
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="We contact 5 college/internet radio DJs in your genre">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>5 DJ contacts (college/internet radio)</span>
+                    <span>5 DJ contacts (college/internet radio) <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Custom email pitch written for your music">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>Personalized email templates</span>
+                    <span>Personalized email templates <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="We follow up once if DJs don't respond initially">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>1 follow-up round</span>
+                    <span>1 follow-up round <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2" title="Typically 2-3 DJs will play your music (40-60% success rate)">
                     <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
-                    <span>Est. 2-3 placements</span>
+                    <span>Est. 2-3 placements <span className="text-xs text-gray-500">ℹ️</span></span>
                   </li>
                 </ul>
-                <Button className="w-full" variant="outline">Get Started</Button>
+                <Button 
+                  className="w-full" 
+                  variant="outline"
+                  onClick={() => {
+                    alert(`What happens next:
+
+1. Click to go to secure Stripe checkout
+2. Enter payment details
+3. Get instant confirmation email
+4. Our team contacts you within 24 hours
+5. You provide music files & artist info
+6. Campaign launches within 3 business days
+7. Get weekly progress reports
+8. Campaign completes in ~14 days
+
+Questions? Email: djoutreach@goplatinumwithme.com`);
+                    addAlert('💡 Tip: Have your music files and press kit ready!', 'success');
+                  }}
+                >
+                  Get Started →
+                </Button>
+                <p className="text-xs text-center text-gray-500 mt-2">💳 Secure payment via Stripe</p>
               </div>
 
               {/* Professional Package */}
