@@ -803,11 +803,7 @@ metadata:
   run_ui: true
 
 test_plan:
-  current_focus:
-    - "Frontend Edit/Delete for Contacts with Details View"
-    - "Frontend Edit/Delete for Wins with Icon Mapping"
-    - "Frontend Edit/Delete for Releases with Details Modal"
-    - "CSV Export for Releases"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
