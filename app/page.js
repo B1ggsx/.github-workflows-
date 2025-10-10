@@ -727,7 +727,10 @@ export default function StreetsOSApp() {
           <div className="flex items-center gap-3">
             <div className="text-3xl">🏆</div>
             <div>
-              <h2 className="text-xl font-bold text-amber-900">From Data to Plaques</h2>
+              <h2 className="text-xl font-bold text-amber-900 flex items-center gap-2">
+                From Data to Plaques
+                <span className="text-xs font-normal text-amber-600" title="Track your progress toward official RIAA Gold, Platinum, and Diamond certifications">ℹ️</span>
+              </h2>
               <p className="text-amber-700">Turn streaming analytics into RIAA Gold & Platinum certifications</p>
             </div>
           </div>
@@ -735,6 +738,40 @@ export default function StreetsOSApp() {
             {data.riaaUnitsData?.summary?.is_demo_data ? 'Estimated Units' : 'RIAA Certified Tracking'}
           </Badge>
         </div>
+        
+        {/* Collapsible Help Guide for RIAA */}
+        <details className="mb-4 bg-blue-50 rounded-lg border border-blue-200">
+          <summary className="cursor-pointer p-3 font-semibold text-sm text-blue-900 hover:bg-blue-100 rounded-lg">
+            📚 Understanding RIAA Certifications (Click to learn)
+          </summary>
+          <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+            <div>
+              <strong className="text-blue-900">🏆 What are RIAA Certifications?</strong>
+              <p className="text-gray-600 mt-1">Official awards given by the Recording Industry Association of America when your music reaches certain milestones. Think of them like achievement trophies in a video game, but for real musicians!</p>
+            </div>
+            <div>
+              <strong className="text-blue-900">🎯 The Certification Levels:</strong>
+              <p className="text-gray-600 mt-1">
+                🥇 <strong>Gold:</strong> 500,000 units - Industry milestone, proves you're legit!<br/>
+                🥈 <strong>Platinum:</strong> 1,000,000 units - Elite status, top 1% of artists<br/>
+                💎 <strong>Diamond:</strong> 10,000,000 units - Legendary achievement, rare!
+              </p>
+            </div>
+            <div>
+              <strong className="text-blue-900">📊 What are "Units"?</strong>
+              <p className="text-gray-600 mt-1">
+                Units are points toward certification. You earn them through:<br/>
+                • <strong>Streams:</strong> 1,500 album streams = 1 unit (or 150 single streams)<br/>
+                • <strong>Sales:</strong> 1 download/CD sale = 1 unit<br/>
+                • <strong>Example:</strong> If you have 750,000 streams, that's 500 units!
+              </p>
+            </div>
+            <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+              <strong className="text-yellow-900">💡 Quick Math:</strong>
+              <p className="text-gray-700 mt-1">To go Gold (500K units), you need about 750 MILLION streams! That's why tracking your progress is so important.</p>
+            </div>
+          </div>
+        </details>
 
         {/* RIAA Units Counters */}
         {data.riaaUnitsData && (
