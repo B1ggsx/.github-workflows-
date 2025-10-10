@@ -696,9 +696,8 @@ export default function StreetsOSApp() {
     ],
   };
 
-  const DashboardPage = () => {
-    return (
-      <div className="space-y-6">
+  const DashboardPage = () => (
+    <div className="space-y-6">
       {/* Demo Data Notice */}
       {data.riaaUnitsData?.summary?.is_demo_data && (
         <Alert className="border-orange-200 bg-orange-50">
