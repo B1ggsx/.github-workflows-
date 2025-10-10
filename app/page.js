@@ -3944,69 +3944,6 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     </DialogContent>
                   </Dialog>
                 </div>
-                <div className="text-xs text-muted-foreground mb-2">
-                  Showing {contacts.filter(c => 
-                    c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                    c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                    (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
-                  ).length} of {contacts.length} contacts
-                </div>
-                <div className="space-y-3">
-                  {contacts
-                    .filter(c => 
-                      !contactSearchTerm || 
-                      c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
-                    )
-                    .slice(0, 10)
-                    .map((contact) => (
-                  <div key={contact.id} className="bg-white p-4 rounded-lg border">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-semibold">{contact.name}</h4>
-                          {contact.email_status === 'valid_basic' && (
-                            <Badge className="bg-green-100 text-green-800 text-xs">✓ Verified</Badge>
-                          )}
-                        </div>
-                        <p className="text-sm text-muted-foreground">{contact.role}</p>
-                        {contact.organization && (
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {contact.organization} {contact.city && `• ${contact.city}`}
-                          </p>
-                        )}
-                      </div>
-                      <div className="text-right">
-                        {contact.email && (
-                          <p className="text-xs text-muted-foreground">{contact.email}</p>
-                        )}
-                        {contact.alt_contact && (
-                          <p className="text-xs text-blue-600">{contact.alt_contact}</p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="mt-3 flex gap-2">
-                      <Button size="sm" variant="outline">Email</Button>
-                      <Button size="sm" variant="outline">Edit</Button>
-                      <Button size="sm" variant="outline">Notes</Button>
-                    </div>
-                  </div>
-                ))}
-                {contacts.filter(c => 
-                  !contactSearchTerm || 
-                  c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                  c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                  (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
-                ).length > 10 && (
-                  <Button variant="outline" className="w-full mt-3">
-                    View All Contacts
-                  </Button>
-                )}
-              </div>
-            ) : (
-              <div className="text-center py-8">
-                <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
                 <h3 className="font-medium mb-2">No contacts yet</h3>
                 <p className="text-sm text-muted-foreground mb-4">Start building your network</p>
                 <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
