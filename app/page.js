@@ -2587,12 +2587,54 @@ export default function StreetsOSApp() {
 
   const AIInsightsPage = () => (
     <div className="space-y-6">
+      {/* AI Insights Guide */}
+      <Card className="border-purple-200 bg-gradient-to-r from-purple-50 to-blue-50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Brain className="h-6 w-6 text-purple-600" />
+            AI-Powered Music Insights
+            <span className="text-xs font-normal text-muted-foreground ml-2" title="AI analyzes your data to predict future performance and recommend actions">ℹ️</span>
+          </CardTitle>
+          <details className="mt-3 bg-white rounded-lg border border-purple-200">
+            <summary className="cursor-pointer p-3 font-semibold text-sm text-purple-900 hover:bg-purple-50 rounded-lg">
+              🧠 How AI Insights Work (Click to expand)
+            </summary>
+            <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+              <div>
+                <strong className="text-purple-900">🔮 Predictive Analytics:</strong>
+                <p className="text-gray-600 mt-1">Our AI analyzes your historical data, current trends, and industry benchmarks to forecast your future performance with high confidence.</p>
+              </div>
+              <div>
+                <strong className="text-purple-900">📊 What Each Metric Means:</strong>
+                <p className="text-gray-600 mt-1">
+                  • <strong>Next Month Streams</strong> = Predicted play count based on your growth trajectory<br/>
+                  • <strong>Revenue Forecast</strong> = Estimated earnings from streams + sales next quarter<br/>
+                  • <strong>New Followers</strong> = Expected audience growth + retention rate<br/>
+                  • <strong>Optimal Release</strong> = Best date to drop new music for maximum impact
+                </p>
+              </div>
+              <div>
+                <strong className="text-purple-900">🎯 Platform Analytics:</strong>
+                <p className="text-gray-600 mt-1">Scroll down to see detailed breakdowns for each platform (Spotify, Apple Music, Bandcamp, TikTok, etc.) with revenue, engagement, and demographics.</p>
+              </div>
+              <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                <p className="text-gray-700 mt-1">Pay attention to the confidence % on predictions - anything above 75% is highly reliable and worth planning around!</p>
+              </div>
+            </div>
+          </details>
+        </CardHeader>
+      </Card>
+
       {/* Predictive Analytics */}
       {data.predictiveAnalytics && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Next Month Streams</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-1">
+                Next Month Streams
+                <span className="text-xs" title="AI predicts your play count for next 30 days based on trends">ℹ️</span>
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{data.predictiveAnalytics.next_month_streams?.predicted?.toLocaleString()}</div>
