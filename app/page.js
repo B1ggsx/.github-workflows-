@@ -3752,6 +3752,9 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [loadingContacts, setLoadingContacts] = useState(true);
     const [showAddContactDialog, setShowAddContactDialog] = useState(false);
     const [showAddWinDialog, setShowAddWinDialog] = useState(false);
+    const [showEditContactDialog, setShowEditContactDialog] = useState(false);
+    const [editingContact, setEditingContact] = useState(null);
+    const [deletingContact, setDeletingContact] = useState(null);
     const [contactSearchTerm, setContactSearchTerm] = useState('');
     const [newContact, setNewContact] = useState({
       name: '',
