@@ -7196,7 +7196,7 @@ export async function DELETE(request, { params }) {
       const winId = endpoint.split('/')[1];
       try {
         const db = await connectToDatabase();
-        const result = await db.collection('wins').deleteOne({ _id: new ObjectId(winId) });
+        const result = await db.collection('wins').deleteOne({ _id: winId });
         
         if (result.deletedCount === 0) {
           return NextResponse.json({ error: 'Win not found' }, { status: 404 });
