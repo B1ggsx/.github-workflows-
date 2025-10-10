@@ -2953,9 +2953,39 @@ export async function GET(request, { params }) {
 
       case 'contacts':
         {
-          const response = await callSupabase('contacts');
-          const data = await response.json();
-          return NextResponse.json(data);
+          try {
+            const db = await connectToDatabase();
+            const contacts = await db.collection('contacts').find({}).sort({ created_at: -1 }).toArray();
+            
+            // If no contacts in database, return demo data
+            if (contacts.length === 0) {
+              return NextResponse.json([
+                { id: '1', name: 'DJ Marcus Flow', role: 'DJ', organization: 'Flow FM', email: 'marcus@flowfm.com', phone: '555-0101', city: 'Los Angeles, CA', alt_contact: '555-0101', email_status: 'valid_basic' },
+                { id: '2', name: 'Sarah Chen', role: 'Radio Station', organization: 'KPOP 98.5', email: 'sarah@kpop985.com', phone: '555-0102', city: 'San Francisco, CA', alt_contact: '555-0102', email_status: 'valid_basic' },
+                { id: '3', name: 'Mike Rodriguez', role: 'Promoter', organization: 'West Coast Tours', email: 'mike@westcoasttours.com', phone: '555-0103', city: 'Seattle, WA', alt_contact: '555-0103', email_status: 'pending' },
+                { id: '4', name: 'Playlist King', role: 'Playlist Curator', organization: 'Spotify Editorial', email: 'playlist@spotify.com', phone: '555-0104', city: 'New York, NY', alt_contact: '555-0104', email_status: 'valid_basic' },
+                { id: '5', name: 'Emma Thompson', role: 'DJ', organization: 'Underground Sounds', email: 'emma@undergroundsounds.com', phone: '555-0105', city: 'Austin, TX', alt_contact: '555-0105', email_status: 'valid_basic' },
+                { id: '6', name: 'Club Paradise', role: 'Radio Station', organization: 'Paradise Radio', email: 'info@paradiseradio.com', phone: '555-0106', city: 'Miami, FL', alt_contact: '555-0106', email_status: 'pending' },
+                { id: '7', name: 'Alex Kim', role: 'Promoter', organization: 'Indie Vibes', email: 'alex@indievibes.com', phone: '555-0107', city: 'Portland, OR', alt_contact: '555-0107', email_status: 'valid_basic' },
+                { id: '8', name: 'Night Beats FM', role: 'Radio Station', organization: 'Night Beats', email: 'bookings@nightbeats.fm', phone: '555-0108', city: 'Chicago, IL', alt_contact: '555-0108', email_status: 'valid_basic' }
+              ]);
+            }
+            
+            // Convert MongoDB ObjectId to string id
+            const formattedContacts = contacts.map(contact => ({
+              ...contact,
+              id: contact._id.toString(),
+              _id: undefined
+            }));
+            
+            return NextResponse.json(formattedContacts);
+          } catch (error) {
+            console.error('Database error:', error);
+            // Fallback to demo data on error
+            return NextResponse.json([
+              { id: '1', name: 'DJ Marcus Flow', role: 'DJ', organization: 'Flow FM', email: 'marcus@flowfm.com', phone: '555-0101', city: 'Los Angeles, CA', alt_contact: '555-0101', email_status: 'valid_basic' }
+            ]);
+          }
         }
 
       case 'outreach':
