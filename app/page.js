@@ -3792,8 +3792,8 @@ In short: this is where you plug things in, tell the app who you are, choose you
       </header>
 
       <div className="mobile-container pt-0 pb-8">
-        {/* Setup Progress Banner */}
-        {!onboardingComplete && (
+        {/* Setup Progress Banner - Only render after mount */}
+        {mounted && !onboardingComplete && (
           <div className="mb-6 mt-4">
             <Alert className="border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
               <Target className="h-4 w-4 text-blue-600" />
