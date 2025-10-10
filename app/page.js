@@ -4818,6 +4818,133 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
         </Dialog>
 
 
+        {/* Contact Details Dialog */}
+        <Dialog open={showContactDetailsDialog} onOpenChange={setShowContactDetailsDialog}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>{viewingContact?.name}</DialogTitle>
+              <DialogDescription>Complete contact information and interaction history</DialogDescription>
+            </DialogHeader>
+            {viewingContact && (
+              <div className="space-y-4 py-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm font-semibold">Role</Label>
+                    <p className="text-sm">{viewingContact.role}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Organization</Label>
+                    <p className="text-sm">{viewingContact.organization || 'Not specified'}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Email</Label>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm">{viewingContact.email || 'Not provided'}</p>
+                      {viewingContact.email && (
+                        <Button 
+                          size="sm" 
+                          variant="ghost"
+                          onClick={() => window.location.href = `mailto:${viewingContact.email}`}
+                          className="h-6 px-2"
+                        >
+                          <Mail className="h-3 w-3" />
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Phone</Label>
+                    <p className="text-sm">{viewingContact.phone || viewingContact.alt_contact || 'Not provided'}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">City</Label>
+                    <p className="text-sm">{viewingContact.city || 'Not specified'}</p>
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Email Status</Label>
+                    <div>
+                      {viewingContact.email_status === 'valid_basic' ? (
+                        <Badge className="bg-green-100 text-green-800">✓ Verified</Badge>
+                      ) : viewingContact.email_status === 'pending' ? (
+                        <Badge className="bg-yellow-100 text-yellow-800">Pending</Badge>
+                      ) : (
+                        <Badge className="bg-gray-100 text-gray-800">Unknown</Badge>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {viewingContact.notes && (
+                  <div className="border-t pt-4">
+                    <Label className="text-sm font-semibold mb-2 block">Notes</Label>
+                    <p className="text-sm text-gray-600 whitespace-pre-wrap">{viewingContact.notes}</p>
+                  </div>
+                )}
+
+                <div className="border-t pt-4">
+                  <Label className="text-sm font-semibold mb-3 block">Quick Stats</Label>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="bg-blue-50 p-3 rounded-lg text-center">
+                      <p className="text-2xl font-bold text-blue-600">0</p>
+                      <p className="text-xs text-muted-foreground">Total Interactions</p>
+                    </div>
+                    <div className="bg-green-50 p-3 rounded-lg text-center">
+                      <p className="text-2xl font-bold text-green-600">0</p>
+                      <p className="text-xs text-muted-foreground">Successful Pitches</p>
+                    </div>
+                    <div className="bg-purple-50 p-3 rounded-lg text-center">
+                      <p className="text-2xl font-bold text-purple-600">0</p>
+                      <p className="text-xs text-muted-foreground">Days Since Last Contact</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t pt-4">
+                  <Label className="text-sm font-semibold mb-3 block">Contact Timeline</Label>
+                  <div className="bg-gray-50 p-4 rounded-lg text-center text-sm text-muted-foreground">
+                    No interaction history yet. Start building your relationship!
+                  </div>
+                </div>
+
+                <div className="border-t pt-4">
+                  <Label className="text-sm font-semibold mb-3 block">Quick Actions</Label>
+                  <div className="flex gap-2 flex-wrap">
+                    {viewingContact.email && (
+                      <Button 
+                        size="sm"
+                        onClick={() => window.location.href = `mailto:${viewingContact.email}`}
+                      >
+                        <Mail className="h-3 w-3 mr-1" />
+                        Send Email
+                      </Button>
+                    )}
+                    <Button 
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setShowContactDetailsDialog(false);
+                        handleEditContact(viewingContact);
+                      }}
+                    >
+                      Edit Contact
+                    </Button>
+                    <Button 
+                      size="sm"
+                      variant="outline"
+                    >
+                      Log Interaction
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowContactDetailsDialog(false)}>Close</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+
         {/* Wins & Achievements */}
         <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
           <CardHeader>
