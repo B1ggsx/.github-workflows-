@@ -4326,6 +4326,107 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
           </CardContent>
         </Card>
 
+        {/* Edit Contact Dialog */}
+        <Dialog open={showEditContactDialog} onOpenChange={setShowEditContactDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit Contact</DialogTitle>
+              <DialogDescription>Update contact information.</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="edit-contact-name">Name *</Label>
+                <Input 
+                  id="edit-contact-name" 
+                  placeholder="DJ Name or Station"
+                  value={newContact.name}
+                  onChange={(e) => setNewContact({...newContact, name: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-contact-role">Role *</Label>
+                <Select value={newContact.role} onValueChange={(value) => setNewContact({...newContact, role: value})}>
+                  <SelectTrigger id="edit-contact-role">
+                    <SelectValue placeholder="Select role..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="DJ">DJ</SelectItem>
+                    <SelectItem value="Radio Station">Radio Station</SelectItem>
+                    <SelectItem value="Promoter">Promoter</SelectItem>
+                    <SelectItem value="Playlist Curator">Playlist Curator</SelectItem>
+                    <SelectItem value="Label">Label</SelectItem>
+                    <SelectItem value="Manager">Manager</SelectItem>
+                    <SelectItem value="A&R">A&R</SelectItem>
+                    <SelectItem value="Producer">Producer</SelectItem>
+                    <SelectItem value="Other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-contact-org">Organization</Label>
+                <Input 
+                  id="edit-contact-org" 
+                  placeholder="Company or Station Name"
+                  value={newContact.organization}
+                  onChange={(e) => setNewContact({...newContact, organization: e.target.value})}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-contact-email">Email</Label>
+                  <Input 
+                    id="edit-contact-email" 
+                    type="email"
+                    placeholder="email@example.com"
+                    value={newContact.email}
+                    onChange={(e) => setNewContact({...newContact, email: e.target.value})}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-contact-phone">Phone</Label>
+                  <Input 
+                    id="edit-contact-phone" 
+                    type="tel"
+                    placeholder="(555) 123-4567"
+                    value={newContact.phone}
+                    onChange={(e) => setNewContact({...newContact, phone: e.target.value})}
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-contact-city">City</Label>
+                <Input 
+                  id="edit-contact-city" 
+                  placeholder="New York, NY"
+                  value={newContact.city}
+                  onChange={(e) => setNewContact({...newContact, city: e.target.value})}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-contact-notes">Notes</Label>
+                <Textarea 
+                  id="edit-contact-notes" 
+                  placeholder="Any additional information..."
+                  value={newContact.notes}
+                  onChange={(e) => setNewContact({...newContact, notes: e.target.value})}
+                  rows={3}
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => {
+                setShowEditContactDialog(false);
+                setEditingContact(null);
+                setNewContact({ name: '', role: '', organization: '', email: '', phone: '', city: '', notes: '' });
+              }}>Cancel</Button>
+              <Button onClick={handleUpdateContact} disabled={!newContact.name || !newContact.role}>
+                Update Contact
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+
         {/* Wins & Achievements */}
         <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
           <CardHeader>
