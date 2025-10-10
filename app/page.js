@@ -3875,6 +3875,66 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       }
     };
 
+    const handleEditContact = (contact) => {
+      setEditingContact(contact);
+      setNewContact({
+        name: contact.name || '',
+        role: contact.role || '',
+        organization: contact.organization || '',
+        email: contact.email || '',
+        phone: contact.phone || '',
+        city: contact.city || '',
+        notes: contact.notes || ''
+      });
+      setShowEditContactDialog(true);
+    };
+
+    const handleUpdateContact = async () => {
+      if (!editingContact) return;
+      
+      try {
+        const response = await fetch(`/api/contacts/${editingContact.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newContact)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to update contact');
+        }
+
+        // Update local state
+        setContacts(contacts.map(c => c.id === editingContact.id ? {...c, ...newContact} : c));
+        setShowEditContactDialog(false);
+        setEditingContact(null);
+        setNewContact({ name: '', role: '', organization: '', email: '', phone: '', city: '', notes: '' });
+        addAlert('✅ Contact updated successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to update contact', 'error');
+      }
+    };
+
+    const handleDeleteContact = async (contactId) => {
+      if (!confirm('Are you sure you want to delete this contact? This action cannot be undone.')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/contacts/${contactId}`, {
+          method: 'DELETE'
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to delete contact');
+        }
+
+        setContacts(contacts.filter(c => c.id !== contactId));
+        addAlert('✅ Contact deleted successfully!', 'success');
+      } catch (error) {
+        addAlert('❌ Failed to delete contact', 'error');
+      }
+    };
+
     const handleAddWin = async () => {
       try {
         const response = await fetch('/api/wins', {
