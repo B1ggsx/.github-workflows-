@@ -3587,8 +3587,42 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-6 w-6 text-green-600" />
               Wins & Milestones
+              <span className="text-xs font-normal text-muted-foreground ml-2" title="Track achievements and celebrate your journey to RIAA certification">ℹ️</span>
             </CardTitle>
             <CardDescription>Celebrate your achievements and track progress</CardDescription>
+            
+            {/* Collapsible Help Guide */}
+            <details className="mt-3 bg-white rounded-lg border border-green-200">
+              <summary className="cursor-pointer p-3 font-semibold text-sm text-green-900 hover:bg-green-50 rounded-lg">
+                🏆 Why Track Wins? (Click to expand)
+              </summary>
+              <div className="p-4 text-xs space-y-3 bg-white m-2 rounded">
+                <div>
+                  <strong className="text-green-900">🎯 Momentum Matters:</strong>
+                  <p className="text-gray-600 mt-1">Documenting wins keeps you motivated and helps you see what's working. Small wins compound into big success!</p>
+                </div>
+                <div>
+                  <strong className="text-green-900">🏅 Win Types:</strong>
+                  <p className="text-gray-600 mt-1">
+                    • <strong>Milestones</strong> = Quantifiable achievements (10K streams, 1K followers, etc.)<br/>
+                    • <strong>Achievements</strong> = Qualitative wins (radio play, playlist adds, press features)<br/>
+                    • <strong>Certifications</strong> = RIAA Gold/Platinum/Diamond status
+                  </p>
+                </div>
+                <div>
+                  <strong className="text-green-900">📊 What to Log:</strong>
+                  <p className="text-gray-600 mt-1">Radio airplay, playlist adds, social media milestones, shows/tours, press coverage, collaboration opportunities, sales milestones, streaming achievements.</p>
+                </div>
+                <div>
+                  <strong className="text-green-900">🚀 Use Wins For:</strong>
+                  <p className="text-gray-600 mt-1">Build your press kit, share on social media, pitch to new contacts, motivate your team, track what marketing works!</p>
+                </div>
+                <div className="bg-yellow-50 p-2 rounded border border-yellow-200">
+                  <strong className="text-yellow-900">💡 Pro Tip:</strong>
+                  <p className="text-gray-700 mt-1">Log wins as they happen (not later). Use wins in your email pitches - contacts respond better when you have momentum!</p>
+                </div>
+              </div>
+            </details>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
