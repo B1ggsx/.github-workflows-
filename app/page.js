@@ -5429,6 +5429,22 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 <CardDescription>Celebrate your achievements and track progress</CardDescription>
               </div>
               <div className="flex gap-2">
+                <input
+                  type="file"
+                  accept=".csv"
+                  onChange={handleImportWins}
+                  style={{ display: 'none' }}
+                  id="wins-csv-import"
+                />
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => document.getElementById('wins-csv-import').click()}
+                  title="Import wins from CSV file"
+                >
+                  <Upload className="h-4 w-4 mr-1" />
+                  Import CSV
+                </Button>
                 <Button 
                   variant="outline" 
                   size="sm"
