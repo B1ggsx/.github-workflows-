@@ -2766,15 +2766,33 @@ export default function StreetsOSApp() {
                 </CardTitle>
                 <CardDescription>Manage and track your music releases</CardDescription>
               </div>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={handleExportReleases}
-                title="Export all releases to CSV file"
-              >
-                <Download className="h-4 w-4 mr-1" />
-                Export CSV
-              </Button>
+              <div className="flex gap-2">
+                <input
+                  type="file"
+                  accept=".csv"
+                  onChange={handleImportReleases}
+                  style={{ display: 'none' }}
+                  id="releases-csv-import"
+                />
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => document.getElementById('releases-csv-import').click()}
+                  title="Import releases from CSV file"
+                >
+                  <Upload className="h-4 w-4 mr-1" />
+                  Import CSV
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={handleExportReleases}
+                  title="Export all releases to CSV file"
+                >
+                  <Download className="h-4 w-4 mr-1" />
+                  Export CSV
+                </Button>
+              </div>
             </div>
             
             {/* Collapsible Help Guide */}
