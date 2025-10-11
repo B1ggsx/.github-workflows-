@@ -5191,13 +5191,49 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             </details>
           </CardHeader>
           <CardContent>
+            {/* Filter and Sort Controls */}
+            {wins.length > 0 && (
+              <div className="mb-4 flex gap-2">
+                <Select value={winsFilterType} onValueChange={setWinsFilterType}>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Filter by type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Types</SelectItem>
+                    <SelectItem value="milestone">Milestone</SelectItem>
+                    <SelectItem value="achievement">Achievement</SelectItem>
+                    <SelectItem value="radio">Radio</SelectItem>
+                    <SelectItem value="playlist">Playlist</SelectItem>
+                    <SelectItem value="press">Press</SelectItem>
+                    <SelectItem value="show">Show</SelectItem>
+                    <SelectItem value="collab">Collaboration</SelectItem>
+                    <SelectItem value="certification">Certification</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={winsSortBy} onValueChange={setWinsSortBy}>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Sort by" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="recent">Most Recent</SelectItem>
+                    <SelectItem value="oldest">Oldest First</SelectItem>
+                    <SelectItem value="title">Title (A-Z)</SelectItem>
+                    <SelectItem value="type">Type (A-Z)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="flex-1"></div>
+                <p className="text-xs text-muted-foreground self-center">
+                  Showing {getSortedAndFilteredWins().length} of {wins.length} wins
+                </p>
+              </div>
+            )}
             {loadingWins ? (
               <div className="text-center py-8">
                 <p className="text-muted-foreground">Loading wins...</p>
               </div>
             ) : wins.length > 0 ? (
               <div className="space-y-3">
-                {wins.slice(0, 10).map((win) => {
+                {getSortedAndFilteredWins().slice(0, 15).map((win) => {
                   const iconMap = {
                     'milestone': '🎵',
                     'achievement': '🏆',
