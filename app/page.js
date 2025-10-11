@@ -4171,6 +4171,45 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       addAlert(`✅ ${filename} exported successfully!`, 'success');
     };
 
+    const getSortedAndFilteredContacts = () => {
+      let filtered = contacts;
+      
+      // Apply role filter
+      if (contactFilterRole !== 'all') {
+        filtered = filtered.filter(c => c.role === contactFilterRole);
+      }
+      
+      // Apply search filter
+      if (contactSearchTerm) {
+        filtered = filtered.filter(contact =>
+          contact.name?.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+          contact.role?.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+          contact.organization?.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
+          contact.city?.toLowerCase().includes(contactSearchTerm.toLowerCase())
+        );
+      }
+      
+      // Apply sorting
+      const sorted = [...filtered].sort((a, b) => {
+        switch (contactSortBy) {
+          case 'name':
+            return (a.name || '').localeCompare(b.name || '');
+          case 'role':
+            return (a.role || '').localeCompare(b.role || '');
+          case 'organization':
+            return (a.organization || '').localeCompare(b.organization || '');
+          case 'city':
+            return (a.city || '').localeCompare(b.city || '');
+          case 'recent':
+            return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+          default:
+            return 0;
+        }
+      });
+      
+      return sorted;
+    };
+
     const handleExportContacts = () => {
       const exportData = contacts.map(contact => ({
         Name: contact.name,
