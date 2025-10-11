@@ -5112,6 +5112,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     Import CSV
                   </Button>
                 </div>
+              </div>
             )}
           </CardContent>
         </Card>
