@@ -4133,6 +4133,8 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [editingWin, setEditingWin] = useState(null);
     const [showContactDetailsDialog, setShowContactDetailsDialog] = useState(false);
     const [viewingContact, setViewingContact] = useState(null);
+    const [winsSortBy, setWinsSortBy] = useState('recent');
+    const [winsFilterType, setWinsFilterType] = useState('all');
 
     // CSV Export utility function
     const exportToCSV = (data, filename) => {
