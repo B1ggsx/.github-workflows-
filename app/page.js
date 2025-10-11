@@ -4761,9 +4761,9 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                     </div>
                   </div>
                 ))}
-                {contacts.length > 10 && (
+                {getSortedAndFilteredContacts().length > 20 && (
                   <Button variant="outline" className="w-full">
-                    View All {contacts.length} Contacts
+                    View All {getSortedAndFilteredContacts().length} Contacts
                   </Button>
                 )}
               </div>
