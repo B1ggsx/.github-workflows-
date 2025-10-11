@@ -4423,6 +4423,86 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       setShowContactDetailsDialog(true);
     };
 
+    const handleImportContacts = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const text = e.target.result;
+          const lines = text.split('\n').filter(line => line.trim());
+          const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+          
+          let successCount = 0;
+          let errorCount = 0;
+          
+          for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+            const contact = {};
+            
+            headers.forEach((header, index) => {
+              const value = values[index] || '';
+              switch (header.toLowerCase()) {
+                case 'name':
+                  contact.name = value;
+                  break;
+                case 'role':
+                  contact.role = value;
+                  break;
+                case 'organization':
+                  contact.organization = value;
+                  break;
+                case 'email':
+                  contact.email = value;
+                  break;
+                case 'phone':
+                  contact.phone = value;
+                  break;
+                case 'city':
+                  contact.city = value;
+                  break;
+                case 'notes':
+                  contact.notes = value;
+                  break;
+              }
+            });
+            
+            if (contact.name && contact.role) {
+              try {
+                const response = await fetch('/api/contacts', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(contact)
+                });
+                
+                if (response.ok) {
+                  const newContact = await response.json();
+                  setContacts(prev => [newContact, ...prev]);
+                  successCount++;
+                } else {
+                  errorCount++;
+                }
+              } catch (error) {
+                errorCount++;
+              }
+            }
+          }
+          
+          if (successCount > 0) {
+            addAlert(`✅ Successfully imported ${successCount} contacts${errorCount > 0 ? ` (${errorCount} failed)` : ''}`, 'success');
+          } else {
+            addAlert('❌ No valid contacts found in CSV', 'error');
+          }
+        } catch (error) {
+          addAlert('❌ Failed to parse CSV file', 'error');
+        }
+      };
+      
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
     const handleAddWin = async () => {
       try {
         const response = await fetch('/api/wins', {
