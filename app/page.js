@@ -2556,6 +2556,39 @@ export default function StreetsOSApp() {
       setShowReleaseDetailsDialog(true);
     };
 
+    const getSortedAndFilteredReleases = () => {
+      let filtered = releases;
+      
+      // Apply type filter
+      if (releasesFilterType !== 'all') {
+        filtered = filtered.filter(r => r.type === releasesFilterType);
+      }
+      
+      // Apply sorting
+      const sorted = [...filtered].sort((a, b) => {
+        switch (releasesSortBy) {
+          case 'recent':
+            return new Date(b.release_date || b.created_at || 0) - new Date(a.release_date || a.created_at || 0);
+          case 'oldest':
+            return new Date(a.release_date || a.created_at || 0) - new Date(b.release_date || b.created_at || 0);
+          case 'title':
+            return (a.title || '').localeCompare(b.title || '');
+          case 'streams':
+            return (b.total_streams || 0) - (a.total_streams || 0);
+          case 'sales':
+            return (b.total_sales || 0) - (a.total_sales || 0);
+          case 'units':
+            const unitsA = Math.floor((a.total_streams || 0) / 150 + (a.total_sales || 0));
+            const unitsB = Math.floor((b.total_streams || 0) / 150 + (b.total_sales || 0));
+            return unitsB - unitsA;
+          default:
+            return 0;
+        }
+      });
+      
+      return sorted;
+    };
+
     const handleExportReleases = () => {
       const releases = [...(data?.releasesData || []), ...(data?.upcomingReleases || [])];
       
