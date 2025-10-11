@@ -4432,6 +4432,33 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       }
     };
 
+    const getSortedAndFilteredWins = () => {
+      let filtered = wins;
+      
+      // Apply type filter
+      if (winsFilterType !== 'all') {
+        filtered = filtered.filter(w => w.type === winsFilterType);
+      }
+      
+      // Apply sorting
+      const sorted = [...filtered].sort((a, b) => {
+        switch (winsSortBy) {
+          case 'recent':
+            return new Date(b.date || b.created_at || 0) - new Date(a.date || a.created_at || 0);
+          case 'oldest':
+            return new Date(a.date || a.created_at || 0) - new Date(b.date || b.created_at || 0);
+          case 'title':
+            return (a.title || '').localeCompare(b.title || '');
+          case 'type':
+            return (a.type || '').localeCompare(b.type || '');
+          default:
+            return 0;
+        }
+      });
+      
+      return sorted;
+    };
+
     return (
       <div className="space-y-6">
         {/* Summary Statistics */}
