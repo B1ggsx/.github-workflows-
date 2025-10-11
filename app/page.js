@@ -2557,6 +2557,81 @@ export default function StreetsOSApp() {
       setShowReleaseDetailsDialog(true);
     };
 
+    const handleImportReleases = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const text = e.target.result;
+          const lines = text.split('\n').filter(line => line.trim());
+          const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+          
+          let successCount = 0;
+          let errorCount = 0;
+          
+          for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+            const release = {};
+            
+            headers.forEach((header, index) => {
+              const value = values[index] || '';
+              switch (header.toLowerCase()) {
+                case 'title':
+                  release.title = value;
+                  break;
+                case 'type':
+                  release.type = value || 'single';
+                  break;
+                case 'release date':
+                case 'releasedate':
+                  release.releaseDate = value || new Date().toISOString().split('T')[0];
+                  break;
+                case 'platforms':
+                  release.platforms = value ? value.split(';').map(p => p.trim()) : [];
+                  break;
+                case 'notes':
+                  release.notes = value;
+                  break;
+              }
+            });
+            
+            if (release.title) {
+              try {
+                const response = await fetch('/api/releases', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(release)
+                });
+                
+                if (response.ok) {
+                  const newRelease = await response.json();
+                  setReleases(prev => [newRelease, ...prev]);
+                  successCount++;
+                } else {
+                  errorCount++;
+                }
+              } catch (error) {
+                errorCount++;
+              }
+            }
+          }
+          
+          if (successCount > 0) {
+            addAlert(`✅ Successfully imported ${successCount} releases${errorCount > 0 ? ` (${errorCount} failed)` : ''}`, 'success');
+          } else {
+            addAlert('❌ No valid releases found in CSV', 'error');
+          }
+        } catch (error) {
+          addAlert('❌ Failed to parse CSV file', 'error');
+        }
+      };
+      
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
     const getSortedAndFilteredReleases = () => {
       let filtered = releases;
       
