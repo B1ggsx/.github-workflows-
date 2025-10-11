@@ -4597,6 +4597,60 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       setShowContactDetailsDialog(true);
     };
 
+    const handleBulkDeleteContacts = async () => {
+      if (selectedContacts.length === 0) return;
+      
+      if (!confirm(`Are you sure you want to delete ${selectedContacts.length} contacts? This action cannot be undone.`)) {
+        return;
+      }
+
+      let successCount = 0;
+      let errorCount = 0;
+
+      for (const contactId of selectedContacts) {
+        try {
+          const response = await fetch(`/api/contacts/${contactId}`, {
+            method: 'DELETE'
+          });
+
+          if (response.ok) {
+            successCount++;
+          } else {
+            errorCount++;
+          }
+        } catch (error) {
+          errorCount++;
+        }
+      }
+
+      setContacts(contacts.filter(c => !selectedContacts.includes(c.id)));
+      setSelectedContacts([]);
+      setShowBulkActions(false);
+
+      if (successCount > 0) {
+        addAlert(`✅ Deleted ${successCount} contacts${errorCount > 0 ? ` (${errorCount} failed)` : ''}`, 'success');
+      } else {
+        addAlert('❌ Failed to delete contacts', 'error');
+      }
+    };
+
+    const toggleContactSelection = (contactId) => {
+      setSelectedContacts(prev => 
+        prev.includes(contactId) 
+          ? prev.filter(id => id !== contactId)
+          : [...prev, contactId]
+      );
+    };
+
+    const toggleSelectAll = () => {
+      const filteredContactIds = getSortedAndFilteredContacts().map(c => c.id);
+      if (selectedContacts.length === filteredContactIds.length) {
+        setSelectedContacts([]);
+      } else {
+        setSelectedContacts(filteredContactIds);
+      }
+    };
+
     const handleImportContacts = (event) => {
       const file = event.target.files[0];
       if (!file) return;
