@@ -5235,7 +5235,14 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                   .slice(0, 20)
                   .map((contact) => (
                   <div key={contact.id} className="bg-white p-4 rounded-lg border">
-                    <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-3">
+                      <input
+                        type="checkbox"
+                        checked={selectedContacts.includes(contact.id)}
+                        onChange={() => toggleContactSelection(contact.id)}
+                        className="mt-1 rounded"
+                        onClick={(e) => e.stopPropagation()}
+                      />
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-semibold">{contact.name}</h4>
