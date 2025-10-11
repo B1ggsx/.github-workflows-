@@ -2449,6 +2449,8 @@ export default function StreetsOSApp() {
     const [viewingRelease, setViewingRelease] = useState(null);
     const [releases, setReleases] = useState([]);
     const [loadingReleases, setLoadingReleases] = useState(true);
+    const [releasesSortBy, setReleasesSortBy] = useState('recent');
+    const [releasesFilterType, setReleasesFilterType] = useState('all');
     const [newRelease, setNewRelease] = useState({
       title: '',
       type: 'single',
