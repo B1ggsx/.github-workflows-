@@ -4723,9 +4723,10 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 )}
                 <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
                   <DialogTrigger asChild>
-                    <Button size="sm" title="Add new industry contact">
+                    <Button size="sm" title="Add new industry contact (Ctrl/Cmd + K)">
                       <Plus className="h-4 w-4 mr-1" />
                       Add Contact
+                      <Badge variant="outline" className="ml-2 text-xs">⌘K</Badge>
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-md">
