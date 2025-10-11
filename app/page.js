@@ -65,7 +65,8 @@ import {
   ShoppingCart,
   ExternalLink,
   Plus,
-  Award
+  Award,
+  Upload
 } from 'lucide-react';
 import {
   Chart as ChartJS,
