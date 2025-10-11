@@ -4666,6 +4666,22 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 <CardDescription>DJs, radio stations, promoters, and industry contacts</CardDescription>
               </div>
               <div className="flex gap-2">
+                <input
+                  type="file"
+                  accept=".csv"
+                  onChange={handleImportContacts}
+                  style={{ display: 'none' }}
+                  id="contact-csv-import"
+                />
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => document.getElementById('contact-csv-import').click()}
+                  title="Import contacts from CSV file"
+                >
+                  <Upload className="h-4 w-4 mr-1" />
+                  Import CSV
+                </Button>
                 {contacts.length > 0 && (
                   <Button 
                     variant="outline" 
