@@ -4337,6 +4337,33 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
         });
     }, []);
 
+    // Keyboard shortcuts
+    useEffect(() => {
+      const handleKeyPress = (e) => {
+        // Only trigger if not in an input field
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        
+        // Ctrl/Cmd + K: Add Contact
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          setShowAddContactDialog(true);
+        }
+        // Ctrl/Cmd + W: Add Win
+        if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
+          e.preventDefault();
+          setShowAddWinDialog(true);
+        }
+        // Ctrl/Cmd + E: Export Contacts
+        if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+          e.preventDefault();
+          if (contacts.length > 0) handleExportContacts();
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyPress);
+      return () => window.removeEventListener('keydown', handleKeyPress);
+    }, [contacts]);
+
     const handleAddContact = async () => {
       try {
         const response = await fetch('/api/contacts', {
