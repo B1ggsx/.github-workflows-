@@ -5095,6 +5095,22 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
+                  <input
+                    type="file"
+                    accept=".csv"
+                    onChange={handleImportContacts}
+                    style={{ display: 'none' }}
+                    id="contact-csv-import-empty"
+                  />
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => document.getElementById('contact-csv-import-empty').click()}
+                    title="Import contacts from CSV file"
+                  >
+                    <Upload className="h-4 w-4 mr-1" />
+                    Import CSV
+                  </Button>
                 </div>
             )}
           </CardContent>
