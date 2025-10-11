@@ -4110,6 +4110,8 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [editingContact, setEditingContact] = useState(null);
     const [deletingContact, setDeletingContact] = useState(null);
     const [contactSearchTerm, setContactSearchTerm] = useState('');
+    const [contactSortBy, setContactSortBy] = useState('name');
+    const [contactFilterRole, setContactFilterRole] = useState('all');
     const [newContact, setNewContact] = useState({
       name: '',
       role: '',
