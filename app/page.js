@@ -2740,13 +2740,47 @@ export default function StreetsOSApp() {
             </details>
           </CardHeader>
           <CardContent>
+            {/* Filter and Sort Controls */}
+            {releases.length > 0 && (
+              <div className="mb-4 flex gap-2">
+                <Select value={releasesFilterType} onValueChange={setReleasesFilterType}>
+                  <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Filter by type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Types</SelectItem>
+                    <SelectItem value="single">Single</SelectItem>
+                    <SelectItem value="ep">EP</SelectItem>
+                    <SelectItem value="album">Album</SelectItem>
+                    <SelectItem value="mixtape">Mixtape</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={releasesSortBy} onValueChange={setReleasesSortBy}>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Sort by" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="recent">Most Recent</SelectItem>
+                    <SelectItem value="oldest">Oldest First</SelectItem>
+                    <SelectItem value="title">Title (A-Z)</SelectItem>
+                    <SelectItem value="streams">Streams (High to Low)</SelectItem>
+                    <SelectItem value="sales">Sales (High to Low)</SelectItem>
+                    <SelectItem value="units">RIAA Units (High to Low)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="flex-1"></div>
+                <p className="text-xs text-muted-foreground self-center">
+                  Showing {getSortedAndFilteredReleases().length} of {releases.length} releases
+                </p>
+              </div>
+            )}
             {loadingReleases ? (
               <div className="text-center py-8">
                 <p className="text-muted-foreground">Loading releases...</p>
               </div>
             ) : releases.length > 0 ? (
               <div className="space-y-4">
-                {releases.slice(0, 10).map((release) => (
+                {getSortedAndFilteredReleases().slice(0, 10).map((release) => (
                   <div key={release.id} className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border">
                     <div className="flex items-start justify-between mb-3">
                       <div>
