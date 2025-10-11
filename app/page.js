@@ -4639,24 +4639,53 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             </details>
           </CardHeader>
           <CardContent>
-            {/* Search Bar */}
+            {/* Search and Filter Bar */}
             {contacts.length > 0 && (
-              <div className="mb-4">
-                <Input 
-                  placeholder="Search contacts by name, role, or organization..."
-                  value={contactSearchTerm}
-                  onChange={(e) => setContactSearchTerm(e.target.value)}
-                  className="w-full"
-                />
-                {contactSearchTerm && (
-                  <p className="text-xs text-muted-foreground mt-2">
-                    Showing {contacts.filter(c => 
-                      c.name.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      c.role.toLowerCase().includes(contactSearchTerm.toLowerCase()) ||
-                      (c.organization && c.organization.toLowerCase().includes(contactSearchTerm.toLowerCase()))
-                    ).length} of {contacts.length} contacts
-                  </p>
-                )}
+              <div className="mb-4 space-y-3">
+                <div className="flex gap-2">
+                  <div className="flex-1">
+                    <Input 
+                      placeholder="Search contacts by name, role, organization, or city..."
+                      value={contactSearchTerm}
+                      onChange={(e) => setContactSearchTerm(e.target.value)}
+                      className="w-full"
+                    />
+                  </div>
+                  <Select value={contactFilterRole} onValueChange={setContactFilterRole}>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="Filter by role" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Roles</SelectItem>
+                      <SelectItem value="DJ">DJ</SelectItem>
+                      <SelectItem value="Radio Station">Radio Station</SelectItem>
+                      <SelectItem value="Promoter">Promoter</SelectItem>
+                      <SelectItem value="Playlist Curator">Playlist Curator</SelectItem>
+                      <SelectItem value="Label">Label</SelectItem>
+                      <SelectItem value="Manager">Manager</SelectItem>
+                      <SelectItem value="A&R">A&R</SelectItem>
+                      <SelectItem value="Producer">Producer</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select value={contactSortBy} onValueChange={setContactSortBy}>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="name">Name (A-Z)</SelectItem>
+                      <SelectItem value="role">Role (A-Z)</SelectItem>
+                      <SelectItem value="organization">Organization (A-Z)</SelectItem>
+                      <SelectItem value="city">City (A-Z)</SelectItem>
+                      <SelectItem value="recent">Recently Added</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Showing {getSortedAndFilteredContacts().length} of {contacts.length} contacts
+                  {contactFilterRole !== 'all' && ` (filtered by ${contactFilterRole})`}
+                  {contactSearchTerm && ` (search: "${contactSearchTerm}")`}
+                </p>
               </div>
             )}
             {loadingContacts ? (
