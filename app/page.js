@@ -5146,7 +5146,40 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
             {/* Search and Filter Bar */}
             {contacts.length > 0 && (
               <div className="mb-4 space-y-3">
+                {selectedContacts.length > 0 && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Badge variant="secondary">{selectedContacts.length} selected</Badge>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setSelectedContacts([])}
+                      >
+                        Clear Selection
+                      </Button>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={handleBulkDeleteContacts}
+                      >
+                        Delete Selected
+                      </Button>
+                    </div>
+                  </div>
+                )}
                 <div className="flex gap-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={getSortedAndFilteredContacts().length > 0 && selectedContacts.length === getSortedAndFilteredContacts().length}
+                      onChange={toggleSelectAll}
+                      className="rounded"
+                      title="Select all contacts"
+                    />
+                    <span className="text-sm text-muted-foreground">Select All</span>
+                  </div>
                   <div className="flex-1">
                     <Input 
                       placeholder="Search contacts by name, role, organization, or city..."
