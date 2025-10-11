@@ -4609,6 +4609,77 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
       }
     };
 
+    const handleImportWins = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const text = e.target.result;
+          const lines = text.split('\n').filter(line => line.trim());
+          const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+          
+          let successCount = 0;
+          let errorCount = 0;
+          
+          for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+            const win = {};
+            
+            headers.forEach((header, index) => {
+              const value = values[index] || '';
+              switch (header.toLowerCase()) {
+                case 'title':
+                  win.title = value;
+                  break;
+                case 'type':
+                  win.type = value || 'milestone';
+                  break;
+                case 'date':
+                  win.date = value || new Date().toISOString().split('T')[0];
+                  break;
+                case 'description':
+                  win.description = value;
+                  break;
+              }
+            });
+            
+            if (win.title) {
+              try {
+                const response = await fetch('/api/wins', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(win)
+                });
+                
+                if (response.ok) {
+                  const newWin = await response.json();
+                  setWins(prev => [newWin, ...prev]);
+                  successCount++;
+                } else {
+                  errorCount++;
+                }
+              } catch (error) {
+                errorCount++;
+              }
+            }
+          }
+          
+          if (successCount > 0) {
+            addAlert(`✅ Successfully imported ${successCount} wins${errorCount > 0 ? ` (${errorCount} failed)` : ''}`, 'success');
+          } else {
+            addAlert('❌ No valid wins found in CSV', 'error');
+          }
+        } catch (error) {
+          addAlert('❌ Failed to parse CSV file', 'error');
+        }
+      };
+      
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
     const getSortedAndFilteredWins = () => {
       let filtered = wins;
       
