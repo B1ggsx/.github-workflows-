@@ -5266,7 +5266,7 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                         )}
                       </div>
                     </div>
-                        <div className="mt-3 flex gap-2 flex-wrap">
+                    <div className="mt-3 flex gap-2 flex-wrap">
                           <Button 
                             size="sm" 
                             variant="outline"
