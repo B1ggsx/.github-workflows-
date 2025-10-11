@@ -4458,6 +4458,35 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     }, [contacts]);
 
     const handleAddContact = async () => {
+      // Enhanced validation
+      if (!newContact.name.trim()) {
+        addAlert('❌ Name is required', 'error');
+        return;
+      }
+      if (!newContact.role) {
+        addAlert('❌ Role is required', 'error');
+        return;
+      }
+      
+      // Email validation
+      if (newContact.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newContact.email)) {
+        addAlert('❌ Please enter a valid email address', 'error');
+        return;
+      }
+      
+      // Check for duplicate
+      const duplicate = contacts.find(c => 
+        c.name.toLowerCase() === newContact.name.toLowerCase() && 
+        c.email && newContact.email &&
+        c.email.toLowerCase() === newContact.email.toLowerCase()
+      );
+      
+      if (duplicate) {
+        if (!confirm(`A contact with this name and email already exists. Add anyway?`)) {
+          return;
+        }
+      }
+
       try {
         const response = await fetch('/api/contacts', {
           method: 'POST',
