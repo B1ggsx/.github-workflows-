@@ -4991,15 +4991,17 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                 )}
               </div>
             ) : (
-              <div className="text-center py-8">
-                <Users className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
-                <h3 className="font-medium mb-2">No contacts yet</h3>
-                <p className="text-sm text-muted-foreground mb-4">Start building your network</p>
-                <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
-                  <DialogTrigger asChild>
-                      <Button size="sm" title="Add new industry contact">
+              <div className="text-center py-12 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border-2 border-dashed border-blue-200">
+                <Users className="h-16 w-16 mx-auto text-blue-400 mb-4" />
+                <h3 className="font-bold text-lg mb-2">Build Your Music Industry Network</h3>
+                <p className="text-sm text-muted-foreground mb-2">Connect with DJs, radio stations, and industry pros</p>
+                <p className="text-xs text-muted-foreground mb-6">Building relationships is key to RIAA certification success</p>
+                <div className="flex gap-3 justify-center">
+                  <Dialog open={showAddContactDialog} onOpenChange={setShowAddContactDialog}>
+                    <DialogTrigger asChild>
+                      <Button size="sm" title="Add new industry contact (Ctrl/Cmd + K)">
                         <Plus className="h-4 w-4 mr-1" />
-                        Add Contact
+                        Add Your First Contact
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-md">
