@@ -4654,6 +4654,16 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     };
 
     const handleAddWin = async () => {
+      // Enhanced validation
+      if (!newWin.title.trim()) {
+        addAlert('❌ Title is required', 'error');
+        return;
+      }
+      if (newWin.title.length < 3) {
+        addAlert('❌ Title must be at least 3 characters', 'error');
+        return;
+      }
+      
       try {
         const response = await fetch('/api/wins', {
           method: 'POST',
