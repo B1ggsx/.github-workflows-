@@ -5266,42 +5266,44 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                         )}
                       </div>
                     </div>
-                    <div className="mt-3 flex gap-2 flex-wrap">
-                      <Button 
-                        size="sm" 
-                        variant="outline"
-                        onClick={() => handleViewContactDetails(contact)}
-                        title="View detailed information"
-                      >
-                        View Details
-                      </Button>
-                      {contact.email && (
-                        <Button 
-                          size="sm" 
-                          variant="outline"
-                          onClick={() => window.location.href = `mailto:${contact.email}`}
-                          title="Send email to contact"
-                        >
-                          <Mail className="h-3 w-3 mr-1" />
-                          Email
-                        </Button>
-                      )}
-                      <Button 
-                        size="sm" 
-                        variant="outline"
-                        onClick={() => handleEditContact(contact)}
-                        title="Edit contact details"
-                      >
-                        Edit
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        variant="destructive"
-                        onClick={() => handleDeleteContact(contact.id)}
-                        title="Delete this contact"
-                      >
-                        Delete
-                      </Button>
+                        <div className="mt-3 flex gap-2 flex-wrap">
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleViewContactDetails(contact)}
+                            title="View detailed information"
+                          >
+                            View Details
+                          </Button>
+                          {contact.email && (
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => window.location.href = `mailto:${contact.email}`}
+                              title="Send email to contact"
+                            >
+                              <Mail className="h-3 w-3 mr-1" />
+                              Email
+                            </Button>
+                          )}
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleEditContact(contact)}
+                            title="Edit contact details"
+                          >
+                            Edit
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="destructive"
+                            onClick={() => handleDeleteContact(contact.id)}
+                            title="Delete this contact"
+                          >
+                            Delete
+                          </Button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ))}
