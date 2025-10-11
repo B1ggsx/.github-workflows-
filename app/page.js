@@ -4297,6 +4297,8 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
     const [contactSearchTerm, setContactSearchTerm] = useState('');
     const [contactSortBy, setContactSortBy] = useState('name');
     const [contactFilterRole, setContactFilterRole] = useState('all');
+    const [showBulkActions, setShowBulkActions] = useState(false);
+    const [selectedContacts, setSelectedContacts] = useState([]);
     const [newContact, setNewContact] = useState({
       name: '',
       role: '',
