@@ -2474,6 +2474,28 @@ export default function StreetsOSApp() {
     }, []);
 
     const handleAddRelease = async () => {
+      // Enhanced validation
+      if (!newRelease.title.trim()) {
+        addAlert('❌ Release title is required', 'error');
+        return;
+      }
+      if (newRelease.title.length < 2) {
+        addAlert('❌ Title must be at least 2 characters', 'error');
+        return;
+      }
+      
+      // Check for duplicate
+      const duplicate = releases.find(r => 
+        r.title.toLowerCase() === newRelease.title.toLowerCase() &&
+        r.type === newRelease.type
+      );
+      
+      if (duplicate) {
+        if (!confirm(`A ${newRelease.type} with this title already exists. Add anyway?`)) {
+          return;
+        }
+      }
+      
       try {
         const response = await fetch('/api/releases', {
           method: 'POST',
