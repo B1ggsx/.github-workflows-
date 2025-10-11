@@ -5303,7 +5303,6 @@ Ready to start? Check out the DJ Discovery tab for more details and pricing!`);
                             Delete
                           </Button>
                         </div>
-                    </div>
                   </div>
                 ))}
                 {getSortedAndFilteredContacts().length > 20 && (
