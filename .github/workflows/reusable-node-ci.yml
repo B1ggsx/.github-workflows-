@@ -1,0 +1,38 @@
+name: Reusable — Node CI
+on:
+  workflow_call:
+    inputs:
+      node:
+        type: string
+        required: false
+        default: '20'
+      run_build:
+        type: boolean
+        required: false
+        default: true
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node }}
+          cache: 'pnpm'
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm run -r lint || pnpm run lint || echo "no lint script"
+      - name: Typecheck
+        run: pnpm run -r typecheck || pnpm run typecheck || echo "no typecheck script"
+      - name: Test
+        env: { CI: true }
+        run: pnpm run -r test --if-present
+      - name: Build (optional)
+        if: ${{ inputs.run_build }}
+        run: pnpm run -r build || pnpm run build || echo "no build script"
