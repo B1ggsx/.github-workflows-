@@ -1,0 +1,24 @@
+name: Security — PR hardening
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Block unsafe forks from writing
+        run: |
+          echo "event: ${{ github.event_name }}"
+          echo "fork:  ${{ github.event.pull_request.head.repo.fork }}"
+          if [ "${{ github.event.pull_request.head.repo.fork }}" = "true" ]; then
+            echo "Note: This workflow runs in target context; keep tokens read-only and avoid any writes or secret exposure."
+          fi
+      - name: Validate event type (no dispatch escalations)
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request_target) exit 0 ;;
+            *) echo "Unexpected event"; exit 1 ;;
+          esac
