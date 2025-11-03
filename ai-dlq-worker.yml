@@ -1,0 +1,45 @@
+name: Run ai-dlq-worker (hourly)
+
+on:
+  schedule:
+    - cron: '0 * * * *' # every hour at minute 0
+  workflow_dispatch: {} # allow manual runs
+
+jobs:
+  invoke-ai-dlq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call ai-dlq-worker Edge Function
+        env:
+          SUPABASE_URL: ${{ https://qlpnezjutakscdipjicb.supabase.coL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFscG5lemp1dGFrc2NkaXBqaWNiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1ODYyNjMyNywiZXhwIjoyMDc0MjAyMzI3fQ.Zn5sOSoOWeyiP3MsGiJ-XQ3jjr2RzG_G39GeHy7PlVk
+ }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY secrets"
+            exit 1
+          fi
+
+          # Edge Function URL format:
+          # https://<project-ref>.functions.supabase.co/<function-slug>
+          # Use SUPABASE_URL to derive project ref: supabase URL is https://<ref>.supabase.co
+          PROJECT_REF="$(echo $SUPABASE_URL | sed -E 's#https?://([^.]+)\.supabase\.co#\1#')"
+          FN_URL="https://${PROJECT_REF}.functions.supabase.co/ai-dlq-worker"
+
+          echo "Invoking $FN_URL"
+          resp=$(curl -s -w "\n%{http_code}" -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+            "${FN_URL}" \
+            -d '{}')
+
+          body=$(echo "$resp" | sed '$d')
+          code=$(echo "$resp" | tail -n1)
+
+          echo "HTTP $code"
+          echo "$body"
+
+          if [ "$code" != "200" ] && [ "$code" != "201" ]; then
+            echo "Edge function call failed"
+            exit 1
+          fi
